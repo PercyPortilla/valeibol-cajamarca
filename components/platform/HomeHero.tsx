@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { Icon } from "@/components/ui/Icon";
 import type { PublicSport } from "@/lib/data/repositories/platformRepository";
 import { getHomeSportTheme, isNightSlot } from "@/lib/platform/homeHeroTheme";
-import { SportComplexVisual } from "@/components/platform/SportComplexVisual";
 import { platformConfig } from "@/config/platform";
 import { isCajamarcaLightingTime } from "@/lib/platform/cajamarcaLighting";
 
@@ -16,7 +15,7 @@ type Props = {
   onSportChange: (sportSlug: string) => void;
 };
 
-export function HomeHero({ sports, stats, sportCourtCounts, sportSlug, onSportChange }: Props) {
+export function HomeHero({ sports, stats, sportSlug, onSportChange }: Props) {
   const [selectedDate, setSelectedDate] = useState("");
   const [minDate, setMinDate] = useState("");
   const [selectedTime, setSelectedTime] = useState("17:00");
@@ -60,15 +59,6 @@ export function HomeHero({ sports, stats, sportCourtCounts, sportSlug, onSportCh
           <strong className="platform-home-hero__tagline">Todo el deporte de Cajamarca, en una sola plataforma.</strong>
           <a className="platform-home-hero__discover" href="#deportes">Descubre los deportes <span aria-hidden="true">↗</span></a>
         </div>
-        <aside className="platform-home-hero__aside" aria-label="Vista interactiva de espacios deportivos">
-          <div className="platform-home-hero__scene-meta"><span><i aria-hidden="true" /> COMPLEJO INTERACTIVO</span><small>Explora los escenarios deportivos</small></div>
-          <SportComplexVisual
-            theme={theme}
-            isNight={sceneNight}
-            onSportChange={onSportChange}
-            courtCounts={sportCourtCounts}
-          />
-        </aside>
         <div className="platform-home-hero__finder">
           <div className="platform-home-hero__finder-heading">
             <div><span>ENCUENTRA TU CANCHA</span><strong>Tu próximo partido empieza aquí.</strong></div>

@@ -104,8 +104,8 @@
   z-index: 2;
   min-height: 0;
   display: grid;
-  grid-template-areas: "copy scene" "finder finder";
-  grid-template-columns: minmax(0,.93fr) minmax(0,1.07fr);
+  grid-template-areas: "copy" "finder";
+  grid-template-columns: minmax(0,1fr);
   align-items: center;
   column-gap: clamp(22px,4vw,66px);
   row-gap: clamp(20px,2.8vw,38px);
@@ -670,7 +670,7 @@
 
 @media (max-width: 900px) {
   .platform-home .platform-home-hero__grid {
-    grid-template-areas: "copy" "scene" "finder";
+    grid-template-areas: "copy" "finder";
     grid-template-columns: minmax(0,1fr);
     row-gap: 28px;
   }
