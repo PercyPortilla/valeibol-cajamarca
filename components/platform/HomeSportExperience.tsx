@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { HomeHero } from "@/components/platform/HomeHero";
 import { SportEmblem } from "@/components/platform/SportEmblem";
 import type { PublicSport } from "@/lib/data/repositories/platformRepository";
+import { ADMIN_RECOVERY_PENDING_KEY, adminRecoveryLandingDestination } from "@/lib/auth/adminRecoveryLanding";
 
 type Props = {
   sports: PublicSport[];
@@ -14,6 +15,17 @@ type Props = {
 
 export function HomeSportExperience({ sports, stats, sportCourtCounts }: Props) {
   const [sportSlug, setSportSlug] = useState("");
+
+  useEffect(() => {
+    // Fallback para enlaces de recuperación que GoTrue entrega a SITE_URL (/).
+    // Nunca canjeamos el enlace en la portada ni cambiamos una contraseña aquí.
+    let pending: string | null = null;
+    try { pending = window.localStorage.getItem(ADMIN_RECOVERY_PENDING_KEY); } catch {}
+    const destination = adminRecoveryLandingDestination(window.location.search, window.location.hash, pending);
+    if (!destination) return;
+    try { window.localStorage.removeItem(ADMIN_RECOVERY_PENDING_KEY); } catch {}
+    window.location.replace(destination);
+  }, []);
 
   function selectSport(nextSportSlug: string, returnToHero = false) {
     setSportSlug(nextSportSlug);
@@ -48,7 +60,7 @@ export function HomeSportExperience({ sports, stats, sportCourtCounts }: Props) 
       <section className="platform-section platform-home-sports" id="deportes">
         <div className="shell">
           <div className="platform-section__heading">
-            <div><span className="eyebrow">ELIGE TU DISCIPLINA</span><h2>¿Qué quieres jugar?</h2><p>Selecciona un deporte para explorarlo en la vista 3D.</p></div>
+            <div><span className="eyebrow">ELIGE TU DISCIPLINA</span><h2>¿Qué quieres jugar?</h2><p>Selecciona un deporte para encontrar canchas disponibles.</p></div>
             <Link className="text-link" href="/buscar">Ver todas las canchas →</Link>
           </div>
           <div className="platform-sport-grid">
@@ -61,7 +73,7 @@ export function HomeSportExperience({ sports, stats, sportCourtCounts }: Props) 
                   key={sport.id}
                   type="button"
                   aria-pressed={active}
-                  aria-label={`Explorar ${sport.name} en la vista interactiva`}
+                  aria-label={`Explorar canchas de ${sport.name}`}
                   onClick={() => selectSport(sport.slug, true)}
                 >
                   <span className="platform-sport-card__emblem"><SportEmblem sportSlug={sport.slug} /></span>

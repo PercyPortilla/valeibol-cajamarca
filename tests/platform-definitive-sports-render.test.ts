@@ -42,7 +42,7 @@ test("B90 añade materiales arquitectónicos diferenciados sin fotografías giga
 test("B88-B90 mantienen estado de Hero sin remount y aíslan el render de la lógica comercial", () => {
   assert.doesNotMatch(hero, /key=\{theme\.visual\}|router\.push|window\.location/);
   assert.match(hero, /isCajamarcaLightingTime\(new Date\(\)\)/);
-  assert.match(hero, /courtCounts=\{sportCourtCounts\}/);
-  assert.match(hero, /onSportChange=\{onSportChange\}/);
+  assert.doesNotMatch(hero, /courtCounts=\{sportCourtCounts\}/);
+  assert.match(hero, /onClick=\{\(\) => onSportChange\(sport\.slug\)\}/);
   assert.doesNotMatch(hero, /isNight=\{reservationNeedsLighting\}/);
 });

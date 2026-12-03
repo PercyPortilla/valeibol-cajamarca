@@ -52,8 +52,8 @@ test("B94 las canchas son seleccionables y el hover no cambia estado por sí sol
 
 test("B95 comparte sportSlug e inventario real con la escena", () => {
   assert.match(experience, /sportCourtCounts=\{sportCourtCounts\}/);
-  assert.match(hero, /courtCounts=\{sportCourtCounts\}/);
-  assert.match(hero, /onSportChange=\{onSportChange\}/);
+  assert.doesNotMatch(hero, /courtCounts=\{sportCourtCounts\}/);
+  assert.match(hero, /onClick=\{\(\) => onSportChange\(sport\.slug\)\}/);
   assert.match(visual, /countForVisual/);
   assert.match(visual, /data-offer-state/);
   assert.match(visual, /sin oferta activa todavía/);

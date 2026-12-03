@@ -40,7 +40,7 @@ test("B84 integra deportes y estadísticas reales en el Hero", () => {
 
 test("B84 mantiene B80-B83 y cámara persistente", () => {
   assert.match(hero, /isCajamarcaLightingTime\(new Date\(\)\)/);
-  assert.match(hero, /<SportComplexVisual[\s\S]*?theme=\{theme\}[\s\S]*?isNight=\{sceneNight\}/);
+  assert.doesNotMatch(hero, /<SportComplexVisual/);
   assert.doesNotMatch(hero, /key=\{theme\.visual\}|router\.push|window\.location/);
   assert.match(visual, /data-camera-focus=\{theme\.visual\}/);
   assert.match(visual, /data-render-engine="dom-css-3d"/);
@@ -49,7 +49,7 @@ test("B84 mantiene B80-B83 y cámara persistente", () => {
 });
 
 test("B84 respeta orden móvil targets foco y reduced motion", () => {
-  assert.match(hero, /platform-home-hero__copy[\s\S]*?platform-home-hero__aside[\s\S]*?platform-home-hero__finder[\s\S]*?platform-home-search[\s\S]*?platform-home-hero__sports[\s\S]*?platform-market-stats/);
+  assert.match(hero, /platform-home-hero__copy[\s\S]*?platform-home-hero__finder[\s\S]*?platform-home-search[\s\S]*?platform-home-hero__sports[\s\S]*?platform-market-stats/);
   assert.match(css, /@media \(max-width: 900px\)[\s\S]*?platform-home-hero__aside[\s\S]*?position:\s*relative/);
   assert.match(css, /@media \(max-width: 680px\)[\s\S]*?platform-home-hero__sports \{ grid-template-columns:\s*repeat\(2,minmax\(0,1fr\)\)/);
   assert.match(css, /platform-home-hero__sport \{[\s\S]*?min-height:\s*52px/);

@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/Input";
 import { safeAdminRedirectPath } from "@/lib/auth";
 import { safeTenantAdminRedirectPath } from "@/lib/auth/tenantAccess";
 import { passwordRecoveryFailure } from "@/lib/auth/passwordRecoveryFeedback";
+import { ADMIN_RECOVERY_PENDING_KEY, pendingAdminRecovery } from "@/lib/auth/adminRecoveryLanding";
 import {
   createPublicBrowserSupabaseClient,
   hasPublicSupabaseConfig,
@@ -135,6 +136,14 @@ export function AdminLoginForm() {
         const feedback = passwordRecoveryFailure(error);
         setMessage(feedback.message);
         return;
+      }
+
+      // Si Auth regresa a la URL base, la portada puede recuperar el
+      // contexto de este intento reciente sin almacenar correo ni secretos.
+      try {
+        window.localStorage.setItem(ADMIN_RECOVERY_PENDING_KEY, pendingAdminRecovery(tenantTarget));
+      } catch {
+        // El almacenamiento privado no es requisito para enviar el correo.
       }
 
       setMessageKind("success");

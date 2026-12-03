@@ -4,12 +4,12 @@ import test from "node:test";
 
 const read = (file: string) => readFileSync(file, "utf8");
 
-test("la portada premium conserva búsqueda pública, visor 3D y diseño aislado", () => {
+test("la portada premium conserva búsqueda pública sin el complejo interactivo y diseño aislado", () => {
   const home = read("app/page.tsx");
   const hero = read("components/platform/HomeHero.tsx");
   const css = read("app/styles/caxas-premium-2026.css");
   assert.match(home, /<HomeSportExperience/);
-  assert.match(hero, /<SportComplexVisual/);
+  assert.doesNotMatch(hero, /<SportComplexVisual/);
   assert.match(hero, /action="\/buscar"/);
   assert.match(css, /\.platform-home \.platform-home-hero__grid/);
   assert.match(css, /@media \(max-width: 680px\)/);
