@@ -49,7 +49,6 @@ function PitchArt({ sport }: { sport: "futbol" | "voley" }) {
           </>}
         </svg>
       </div>
-      <span className="ss-cinema-pitch__north" aria-hidden="true">SS / SPORT</span>
     </div>
   );
 }
@@ -97,57 +96,52 @@ export function SanSebastianCinematic({
     setActiveIndex((current) => (current + direction + courts.length) % courts.length);
   };
 
+  const sportSelector = <div className="ss-cinema-sports__switch" role="group" aria-label="Ver deporte en la representación gráfica">
+            {sportChoices.map((option) => <button key={option.slug} type="button"
+              className={sport === option.slug ? "is-selected" : ""}
+              aria-pressed={sport === option.slug} onClick={() => setSport(option.slug)}>{option.label}</button>)}
+          </div>;
+
   return <div className="ss-cinema-experience">
     <section className="ss-cinema-hero" aria-labelledby="ss-cinema-title">
-      {coverImageUrl ? <Image className="ss-cinema-hero__photo" src={coverImageUrl} alt={coverAltText} fill sizes="100vw" priority /> : null}
-      <div className="ss-cinema-hero__lighting" aria-hidden="true" />
-      <div className="ss-cinema-hero__touchline" aria-hidden="true" />
+
       <div className="shell ss-cinema-hero__content">
         <div className="ss-cinema-hero__copy">
-          <div className="ss-cinema-hero__eyeline"><span className="ss-cinema-hero__live-dot" /> {businessName} <span className="ss-cinema-hero__eyeline-separator" /> {city ?? "Cajamarca"}</div>
-          <h1 id="ss-cinema-title"><span>El partido</span><span>empieza <em>aquí.</em></span></h1>
-          <p>Dos campos. Fútbol y vóley. Un lugar para vivir cada jugada.</p>
+          <div className="ss-cinema-hero__eyeline">{city ?? "Cajamarca"}, Perú</div>
+          <h1 id="ss-cinema-title">El partido empieza aquí.</h1>
+          <p>{businessName}: consulta los campos de fútbol y vóley y organiza tu próxima jugada.</p>
+          {!coverImageUrl ? <div className="ss-cinema-hero__sport-picker">{sportSelector}</div> : null}
           <div className="ss-cinema-hero__actions">
             <a className="ss-cinema-button ss-cinema-button--primary" href="#canchas">Explorar los campos <span aria-hidden="true">↗</span></a>
             <Link className="ss-cinema-button ss-cinema-button--outline" href={`${reservationRoot}&deporte=${encodeURIComponent(sport)}`}>Consultar horarios <span aria-hidden="true">→</span></Link>
           </div>
         </div>
-        <div className="ss-cinema-hero__emblem" aria-hidden="true">
-          <span className="ss-cinema-hero__emblem-frame"><span className="ss-cinema-hero__emblem-center" /></span>
-          <span className="ss-cinema-hero__emblem-copy">CAMPO / PASIÓN / JUEGO</span>
-        </div>
-        <a href="#experiencia" className="ss-cinema-hero__scroll">Desliza para descubrir <span aria-hidden="true">↓</span></a>
-        <span className="ss-cinema-hero__edition" aria-hidden="true">SAN SEBASTIÁN — CAJAMARCA</span>
+        <figure className="ss-cinema-hero__visual" id={!coverImageUrl ? "experiencia" : undefined}>
+          {coverImageUrl ? <Image className="ss-cinema-hero__photo" src={coverImageUrl} alt={coverAltText} fill sizes="(max-width: 700px) 100vw, 52vw" priority /> : <><PitchArt sport={sport} /><figcaption>Representación gráfica de la cancha</figcaption></>}
+        </figure>
       </div>
     </section>
 
-    <section className="ss-cinema-sports" id="experiencia" aria-labelledby="ss-cinema-sports-title">
+    {coverImageUrl ? <section className="ss-cinema-sports" id="experiencia" aria-labelledby="ss-cinema-sports-title">
       <div className="shell ss-cinema-sports__grid">
         <div className="ss-cinema-sports__copy" data-ss-reveal>
-          <span className="ss-cinema-overline">EL TERRENO ES EL PROTAGONISTA</span>
-          <h2 id="ss-cinema-sports-title">Dos deportes.<br /><em>La misma pasión.</em></h2>
-          <p>Una cancha que se transforma con el juego. Cambia entre fútbol y vóley para descubrir las dos maneras de disfrutar nuestros campos.</p>
-          <div className="ss-cinema-sports__switch" role="group" aria-label="Ver deporte en la representación gráfica">
-            {sportChoices.map((option) => <button key={option.slug} type="button"
-              className={sport === option.slug ? "is-selected" : ""}
-              aria-pressed={sport === option.slug} onClick={() => setSport(option.slug)}>{option.label}</button>)}
-          </div>
+          <h2 id="ss-cinema-sports-title">Fútbol y vóley</h2>
+          <p>Cambia de deporte para ver la representación de la cancha.</p>
+          {sportSelector}
           <small>Representación gráfica del deporte, no un plano de dimensiones reales.</small>
         </div>
         <div className="ss-cinema-sports__visual" data-ss-reveal>
           <div className="ss-cinema-sports__glow" aria-hidden="true" />
           <PitchArt sport={sport} />
-          <span className="ss-cinema-sports__index">{sport === "futbol" ? "01 / FÚTBOL" : "02 / VÓLEY"}</span>
         </div>
       </div>
-    </section>
+    </section> : null}
 
     <section className="ss-cinema-fields" id="canchas" aria-labelledby="ss-cinema-fields-title">
       <div className="shell ss-cinema-fields__inner">
         <div className="ss-cinema-fields__heading" data-ss-reveal>
-          <span className="ss-cinema-overline">SELECCIONA TU ESPACIO</span>
-          <h2 id="ss-cinema-fields-title">Elige tu <em>campo.</em></h2>
-          <p>Dos espacios físicos, ambos para fútbol y vóley. Conoce cada campo y consulta directamente su disponibilidad.</p>
+          <h2 id="ss-cinema-fields-title">Elige tu campo</h2>
+          <p>Selecciona el campo para conocer su estado y consultar disponibilidad.</p>
         </div>
         <div className="ss-cinema-fields__stage" data-ss-reveal>
           <div className="ss-cinema-fields__deck" role="group" aria-label="Seleccionar Campo 1 o Campo 2">
@@ -159,10 +153,9 @@ export function SanSebastianCinematic({
                 <span className="ss-cinema-field-card__art">
                   {index === 0 && coverImageUrl ? <Image src={coverImageUrl} fill sizes="(max-width: 720px) 85vw, 520px" alt="" /> : <span className="ss-cinema-field-card__synthetic" aria-hidden="true"><span /></span>}
                   <span className="ss-cinema-field-card__shade" />
-                  <span className="ss-cinema-field-card__number">{String(index + 1).padStart(2, "0")} <small>/ {String(courts.length).padStart(2, "0")}</small></span>
-                  <span className="ss-cinema-field-card__brand">{index === 0 ? "SAN SEBASTIÁN" : "VISTA ILUSTRATIVA"}</span>
+                  <span className="ss-cinema-field-card__brand">{index === 0 && coverImageUrl ? "Foto del complejo" : "Vista ilustrativa"}</span>
                   <span className="ss-cinema-field-card__title">{court.name}</span>
-                  <span className="ss-cinema-field-card__sports">{court.sports.map((entry, sportIndex) => <span key={entry.slug}>{sportIndex > 0 ? <i aria-hidden="true">•</i> : null}{entry.name.toLocaleUpperCase("es-PE")}</span>)}</span>
+                  <span className="ss-cinema-field-card__sports">{court.sports.map((entry, sportIndex) => <span key={entry.slug}>{sportIndex > 0 ? <i aria-hidden="true">•</i> : null}{entry.name}</span>)}</span>
                   <span className="ss-cinema-field-card__edge" aria-hidden="true" />
                 </span>
               </button>;
@@ -178,7 +171,7 @@ export function SanSebastianCinematic({
           <div>
             <span className="ss-cinema-fields__status">{activeCourt.bookable ? "AGENDA DISPONIBLE PARA CONSULTAR" : "HORARIOS POR CONFIRMAR"}</span>
             <h3>{activeCourt.name}</h3>
-            <p>{activeCourt.bookable ? "Elige el deporte, el día y cuántas horas deseas jugar. El negocio confirma la disponibilidad por WhatsApp." : "También puedes jugar fútbol y vóley en este campo. Todavía no hay horarios ni tarifas publicados; elige tu día preferido en la pizarra y consulta directamente por WhatsApp."}</p>
+            <p>{activeCourt.bookable ? "Elige el deporte, el día y cuántas horas deseas jugar." : "Todavía no hay horarios ni tarifas publicados. Puedes explorar la pizarra del campo."}{whatsappHref ? " Si necesitas confirmar la disponibilidad, consulta directamente por WhatsApp." : ""}</p>
             {activeCourt.priceText && activeCourt.bookable ? <span className="ss-cinema-fields__price">{activeCourt.priceText}</span> : null}
           </div>
           <Link className="ss-cinema-button ss-cinema-button--primary" href={reserveHref}>{activeCourt.bookable ? "Ver horarios del campo" : "Explorar su pizarra"} <span aria-hidden="true">↗</span></Link>
@@ -189,8 +182,7 @@ export function SanSebastianCinematic({
     <section className="ss-cinema-visit" id="contacto" aria-labelledby="ss-cinema-visit-title">
       <div className="shell ss-cinema-visit__grid" data-ss-reveal>
         <div>
-          <span className="ss-cinema-overline">EL ENCUENTRO ES EN SAN SEBASTIÁN</span>
-          <h2 id="ss-cinema-visit-title">La próxima jugada<br />nos encuentra <em>aquí.</em></h2>
+          <h2 id="ss-cinema-visit-title">Ubicación y contacto</h2>
           <address className="ss-cinema-visit__address">{address ?? "Dirección por confirmar"}{city ? <span> · {city}, Perú</span> : null}</address>
           <div className="ss-cinema-visit__actions">
             {mapHref ? <a className="ss-cinema-button ss-cinema-button--dark" href={mapHref} target="_blank" rel="noopener noreferrer">Cómo llegar <span aria-hidden="true">↗</span></a> : null}
@@ -199,7 +191,6 @@ export function SanSebastianCinematic({
         </div>
         <div className="ss-cinema-visit__seal" aria-hidden="true">
           {logoUrl ? <Image src={logoUrl} alt="" width={145} height={145} /> : <span>SS</span>}
-          <small>DONDE SE VIVE EL DEPORTE</small>
         </div>
       </div>
     </section>

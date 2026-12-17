@@ -30,7 +30,8 @@ test("rediseño bloque 2 neutraliza azul heredado en superficies principales de 
 });
 
 test("rediseño bloque 2 mantiene branding visible y navegación premium", () => {
-  assert.match(hero, /CAXAS SPORTCENTER/);
+  assert.match(hero, /platformConfig\.regionLabel/);
+  assert.match(header, /<CaxasChromeBrand \/>/);
   assert.match(header, /Plataforma deportiva · Cajamarca/);
   assert.match(header, /platform-header--premium/);
 });

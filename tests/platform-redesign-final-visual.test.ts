@@ -14,7 +14,8 @@ const completeness = readFileSync("scripts/validate-repository.mjs", "utf8");
 
 test("rediseño bloque 13 conserva identidad Caxas con logo cromo-violeta en la home", () => {
   assert.match(home, /platform-page platform-home/);
-  assert.match(hero, /CAXAS SPORTCENTER/);
+  assert.match(hero, /platformConfig\.regionLabel/);
+  assert.match(header, /<CaxasChromeBrand \/>/);
   assert.match(header, /<CaxasChromeBrand \/>/);
   assert.match(brand, /data-brand-asset="chrome-violet"/);
   assert.match(header, /platformConfig\.name/);

@@ -1,6 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import Image from "next/image";
+import { Button } from "@astryxdesign/core/Button";
+import { Theme } from "@astryxdesign/core/theme";
+import { themes, defaultThemeSlug } from "@/astryx-themes";
+import "@astryxdesign/core/astryx.css";
 import { Icon } from "@/components/ui/Icon";
 import type { PublicSport } from "@/lib/data/repositories/platformRepository";
 import { getHomeSportTheme, isNightSlot } from "@/lib/platform/homeHeroTheme";
@@ -47,22 +52,26 @@ export function HomeHero({ sports, stats, sportSlug, onSportChange }: Props) {
   return (
     <section
       id="platform-home-hero"
-      className={`platform-home-hero platform-home-hero--premium${sceneNight ? " is-night" : " is-day"}`}
+      className={`platform-home-hero platform-home-hero--premium platform-home-hero--editorial${sceneNight ? " is-night" : " is-day"}`}
       data-scene-lighting={sceneNight ? "on" : "off"}
       style={heroStyle}
     >
       <div className="shell platform-home-hero__grid">
         <div className="platform-home-hero__copy">
-          <span className="platform-live-label"><i aria-hidden="true" /> CAXAS SPORTCENTER <span className="platform-live-label__city">/ CAJAMARCA, PERÚ</span></span>
+          <span className="platform-live-label"><Icon name="location" size={16} /> {platformConfig.regionLabel}</span>
           <h1>Encuentra dónde jugar <span>en Cajamarca</span></h1>
           <p>Explora los espacios deportivos de la ciudad, conoce sus precios y coordina tu próximo partido directamente por WhatsApp.</p>
           <strong className="platform-home-hero__tagline">Todo el deporte de Cajamarca, en una sola plataforma.</strong>
-          <a className="platform-home-hero__discover" href="#deportes">Descubre los deportes <span aria-hidden="true">↗</span></a>
+          <a className="platform-home-hero__discover" href="#deportes">Descubre los deportes <span aria-hidden="true">↓</span></a>
         </div>
-        <div className="platform-home-hero__finder">
+        <figure className="platform-home-hero__photo">
+          <Image src="/images/caxas-sport-action.webp" alt="Jugadores de vóley en un partido recreativo" sizes="(max-width: 800px) 100vw, 56vw" fill preload />
+          <figcaption>Imagen ilustrativa</figcaption>
+        </figure>
+        <div className="platform-home-hero__finder" id="buscar-canchas">
           <div className="platform-home-hero__finder-heading">
-            <div><span>ENCUENTRA TU CANCHA</span><strong>Tu próximo partido empieza aquí.</strong></div>
-            <small>Consulta horarios y confirma directamente con el complejo.</small>
+            <div><strong>Encuentra tu cancha</strong></div>
+            <small>Fecha y hora orientativas</small>
           </div>
           <form className="platform-home-search" action="/buscar" method="get">
             <label>
@@ -89,7 +98,9 @@ export function HomeHero({ sports, stats, sportSlug, onSportChange }: Props) {
               <input name="hora" type="time" value={selectedTime} onChange={(event) => setSelectedTime(event.target.value)} />
             </label>
 
-            <button className="button platform-home-search__submit" type="submit">Explorar canchas <span aria-hidden="true">↗</span></button>
+            <div className="platform-home-search__action"><Theme theme={themes[defaultThemeSlug]} mode="dark">
+              <Button className="platform-home-search__submit" type="submit" label="Explorar canchas" variant="primary" size="lg" endContent={<span aria-hidden="true">→</span>} />
+            </Theme></div>
           </form>
 
           <div className={`platform-night-indicator${reservationNeedsLighting ? " is-active" : ""}`} aria-live="polite">
@@ -119,11 +130,11 @@ export function HomeHero({ sports, stats, sportSlug, onSportChange }: Props) {
           })}
         </div>
 
-        <div className="platform-market-stats" aria-label="Inventario disponible">
-          <div><strong>{stats.businesses}</strong><span>complejos</span></div>
-          <div><strong>{stats.venues}</strong><span>sedes</span></div>
-          <div><strong>{stats.courts}</strong><span>canchas</span></div>
-        </div>
+        {stats.businesses > 0 && <div className="platform-market-stats" aria-label="Inventario disponible">
+          <div><strong>{stats.businesses}</strong><span>{stats.businesses === 1 ? "complejo" : "complejos"}</span></div>
+          <div><strong>{stats.venues}</strong><span>{stats.venues === 1 ? "sede" : "sedes"}</span></div>
+          <div><strong>{stats.courts}</strong><span>{stats.courts === 1 ? "cancha" : "canchas"}</span></div>
+        </div>}
       </div>
     </section>
   );

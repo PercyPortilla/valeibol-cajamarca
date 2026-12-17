@@ -17,7 +17,8 @@ Desde la raíz del repositorio, `npm ci`. Las guías y React Bits están version
 ## Integración gradual
 
 - Primera pasada: portada sin rótulos repetidos ni numeración decorativa; estado de catálogo vacío con Hairline `Query` y React Bits `SpotlightCard` con intensidad discreta, sin movimiento autónomo ni animación con preferencia de movimiento reducido. El componente mantiene los mensajes y la acción existente.
-- Astryx: CLI, guía específica del proyecto, tema neutral generado y paquetes listos. **Su reset y sus estilos globales todavía no se importan en la aplicación:** evita alterar los sitios hijos y formularios existentes. Conectar el tema dentro del componente o área que vaya a migrarse e importar estilos al hacerlo; `doctor` avisará de estos estilos no conectados hasta entonces.
+- Astryx: CLI, guía específica del proyecto, tema neutral generado y paquetes listos. El botón de búsqueda de la portada utiliza Astryx y carga sus estilos de componente bajo un tema local, sin importar el reset global. Así se mantienen los estilos de los formularios y sitios hijos.
+- Segunda pasada: diseño editorial en portada, Valeibol y Polideportivo San Sebastián, con colores diferenciados, búsqueda adaptable, fotografías y paneles menos recargados. La imagen deportiva de la portada fue generada para ilustrar el concepto, no representa un local real; lleva su rótulo correspondiente.
 - Respetar marcas/paletas independientes de los complejos; no cambiar disponibilidad, precios, permisos ni flujos de reservas por motivos visuales. Priorizar tiempos de carga móvil, accesibilidad y funcionalidad antes de efectos.
 - Para cambios nuevos, seleccionar componentes con `npx astryx search <consulta>` y `npx astryx component <nombre>`, revisar la guía Hallmark/Unslop y validar `npm run typecheck`, `npm run lint`, `npm test`, `npm run build`. No ejecutar scripts externos de las guías sin revisar su contenido y confirmar que la operación tiene sentido para el proyecto.
 

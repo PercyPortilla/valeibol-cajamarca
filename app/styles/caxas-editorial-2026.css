@@ -1,0 +1,229 @@
+/* Hallmark: genre editorial; custom direction: night-court photography, graphite and the approved Caxas violet. */
+/* Critique: concentrate the public journey on a single court finder and real facility information; use a restrained visual system, not glowing chrome surfaces. Existing tenant palettes and booking logic are preserved. */
+.platform-home {
+  --editorial-bg: #101014;
+  --editorial-surface: #1b1a20;
+  --editorial-field: #151419;
+  --editorial-line: #36333e;
+  --editorial-text: #f4f2f5;
+  --editorial-muted: #bfb9c6;
+  --editorial-accent: #cba8f4;
+  --editorial-accent-hover: #e0c8fc;
+  --editorial-on-accent: #21152f;
+  --editorial-focus: #dcc4ff;
+  --editorial-photo-caption: #17141ddc;
+  --editorial-heading-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --editorial-width: 1180px;
+  background: var(--editorial-bg);
+  color: var(--editorial-text);
+}
+.platform-home .platform-header--premium { background: var(--editorial-bg); border-color: var(--editorial-line); box-shadow: none; }
+.platform-home .platform-header--premium .platform-header__inner { min-height: 76px; }
+.platform-home .platform-header--premium .platform-nav a { color: var(--editorial-muted); box-shadow: none; }
+.platform-home .platform-header--premium .platform-nav .platform-nav__primary { color: var(--editorial-on-accent); background: var(--editorial-accent); border: 1px solid var(--editorial-accent); border-radius: 8px; box-shadow: none; }
+.platform-home .platform-header--premium .platform-nav .platform-nav__primary:hover { background: var(--editorial-accent-hover); border-color: var(--editorial-accent-hover); }
+.platform-home .caxas-chrome-brand__wordmark { filter: none; }
+.platform-home .caxas-chrome-brand__tagline { letter-spacing: 0; text-transform: none; color: var(--editorial-muted); }
+.platform-home .platform-home-hero--editorial { position: relative; isolation: isolate; min-height: 0; padding: 32px 0 24px; background: var(--editorial-bg); border: 0; color: var(--editorial-text); overflow: clip; }
+.platform-home .platform-home-hero--editorial::before,
+.platform-home .platform-home-hero--editorial::after { content: none; display: none; }
+.platform-home .platform-home-hero--editorial .platform-home-hero__grid {
+  width: min(calc(100% - 48px), var(--editorial-width));
+  position: relative; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  grid-template-areas: "copy photo" "finder finder"; align-items: center; min-height: 0; gap: 24px 36px; margin-inline: auto; padding: 0;
+}
+.platform-home .platform-home-hero--editorial .platform-home-hero__copy { grid-area: copy; display: block; min-width: 0; width: auto; padding: 12px 0; max-width: none; }
+.platform-home .platform-home-hero--editorial .platform-live-label { border: 0; border-radius: 0; padding: 0; min-height: 24px; display: inline-flex; align-items: center; background: transparent; gap: 8px; color: var(--editorial-accent); letter-spacing: 0; font-size: 13px; font-weight: 600; text-transform: none; box-shadow: none; }
+.platform-home .platform-home-hero--editorial .platform-home-hero__copy h1 { font-family: var(--editorial-heading-font); color: var(--editorial-text); font-size: clamp(40px, 5.15vw, 68px); line-height: 1.03; font-weight: 760; letter-spacing: -.052em; font-style: normal; text-shadow: none; margin: 16px 0 20px; max-width: 600px; min-width: 0; overflow-wrap: break-word; text-wrap: balance; }
+.platform-home .platform-home-hero--editorial .platform-home-hero__copy h1::after { content: none; }
+.platform-home .platform-home-hero--editorial .platform-home-hero__copy h1 span { font: inherit; color: var(--editorial-accent); display: block; background: none; text-shadow: none; -webkit-text-fill-color: currentColor; }
+.platform-home .platform-home-hero--editorial .platform-home-hero__copy > p { color: var(--editorial-muted); font-size: 16px; font-weight: 450; line-height: 1.55; margin: 0; max-width: 44ch; }
+.platform-home .platform-home-hero--editorial .platform-home-hero__tagline { color: var(--editorial-muted); font-size: 13px; font-weight: 500; margin: 12px 0 0; }
+.platform-home .platform-home-hero--editorial .platform-home-hero__discover { border: 0; color: var(--editorial-text); min-height: 44px; margin: 12px 0 0; border-radius: 0; font-size: 14px; font-weight: 600; }
+.platform-home .platform-home-hero--editorial .platform-home-hero__discover:hover { color: var(--editorial-accent); text-decoration: underline; text-underline-offset: 4px; }
+.platform-home .platform-home-hero__photo { grid-area: photo; margin: 0; aspect-ratio: 1.64; position: relative; isolation: isolate; border-radius: 12px; overflow: hidden; min-width: 0; background: var(--editorial-surface); }
+.platform-home .platform-home-hero__photo img { object-fit: cover; object-position: 56% 46%; }
+.platform-home .platform-home-hero__photo figcaption { position: absolute; bottom: 12px; right: 12px; font-size: 11px; color: var(--editorial-text); background: var(--editorial-photo-caption); padding: 4px 8px; border-radius: 4px; }
+.platform-home .platform-home-hero--editorial .platform-home-hero__finder { grid-area: finder; margin: 0; width: 100%; padding: 20px 24px 16px; border: 1px solid var(--editorial-line); border-radius: 12px; background: var(--editorial-surface); box-shadow: none; }
+.platform-home .platform-home-hero--editorial .platform-home-hero__finder-heading { align-items: center; flex-direction: row; gap: 12px; }
+.platform-home .platform-home-hero--editorial .platform-home-hero__finder-heading strong { color: var(--editorial-text); font-size: 20px; font-weight: 650; letter-spacing: -.025em; }
+.platform-home .platform-home-hero--editorial .platform-home-hero__finder-heading small { font-size: 12px; color: var(--editorial-muted); text-align: right; }
+.platform-home .platform-home-hero--editorial .platform-home-search { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1.1fr) minmax(0,1fr) minmax(0,.7fr) minmax(0,1.08fr); align-items: end; gap: 12px; margin: 12px 0 0; }
+.platform-home .platform-home-hero--editorial .platform-home-search label, .platform-home .platform-home-hero--editorial .platform-home-search__coverage { min-width: 0; gap: 6px; }
+.platform-home .platform-home-hero--editorial .platform-home-search label > span, .platform-home .platform-home-hero--editorial .platform-home-search__coverage small { color: var(--editorial-muted); font-size: 12px; font-weight: 550; letter-spacing: 0; text-transform: none; }
+.platform-home .platform-home-hero--editorial .platform-home-search select,
+.platform-home .platform-home-hero--editorial .platform-home-search input,
+.platform-home .platform-home-hero--editorial .platform-home-search__coverage strong { box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0; min-height: 48px; padding: 0 12px; color-scheme: dark; background: var(--editorial-field); border: 1px solid var(--editorial-line); color: var(--editorial-text); font-size: 14px; font-weight: 550; border-radius: 8px; box-shadow: none; }
+.platform-home .platform-home-hero--editorial .platform-home-search__coverage strong { display: flex; align-items: center; overflow-wrap: anywhere; }
+.platform-home .platform-home-search__action { min-width: 0; width: 100%; }
+.platform-home .platform-home-hero--editorial .platform-home-search__submit { width: 100%; min-height: 48px; min-width: 0; background: var(--editorial-accent); color: var(--editorial-on-accent); border: 1px solid var(--editorial-accent); box-shadow: none; border-radius: 8px; font: 650 14px/1.25 var(--editorial-heading-font); white-space: normal; }
+.platform-home .platform-home-hero--editorial .platform-home-search__submit span { font-size: inherit; }
+.platform-home .platform-home-hero--editorial .platform-home-search__submit:hover { background: var(--editorial-accent-hover); border-color: var(--editorial-accent-hover); color: var(--editorial-on-accent); transform: none; box-shadow: none; }
+.platform-home .platform-home-hero--editorial .platform-night-indicator { color: var(--editorial-muted); margin-top: 12px; font-weight: 450; font-size: 12px; }
+.platform-home .platform-home-hero--editorial .platform-night-indicator.is-active { color: var(--editorial-accent); }
+.platform-home .platform-home-hero--editorial .platform-home-hero__footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 16px auto 0; width: min(calc(100% - 48px), var(--editorial-width)); }
+.platform-home .platform-home-hero--editorial .platform-home-hero__sports { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.platform-home .platform-home-hero--editorial .platform-home-hero__sport { min-height: 44px; padding: 8px 12px; font-size: 13px; font-weight: 550; background: transparent; border: 1px solid var(--editorial-line); color: var(--editorial-muted); border-radius: 8px; box-shadow: none; }
+.platform-home .platform-home-hero--editorial .platform-home-hero__sport:hover,
+.platform-home .platform-home-hero--editorial .platform-home-hero__sport.is-active { color: var(--editorial-accent); border-color: var(--editorial-accent); background: var(--editorial-surface); transform: none; box-shadow: none; }
+.platform-home .platform-home-hero--editorial .platform-market-stats { width: auto; display: flex; gap: 8px; }
+.platform-home .platform-home-hero--editorial .platform-market-stats div { display: flex; flex-direction: row; align-items: baseline; gap: 4px; min-height: 0; padding: 4px 8px; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.platform-home .platform-home-hero--editorial .platform-market-stats strong { color: var(--editorial-text); font-size: 18px; font-variant-numeric: tabular-nums; font-weight: 650; }
+.platform-home .platform-home-hero--editorial .platform-market-stats span { color: var(--editorial-muted); font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.platform-home .platform-proof-strip { color: var(--editorial-text); border-color: var(--editorial-line); background: var(--editorial-surface); }
+.platform-home .platform-proof-strip__inner > div { min-height: 76px; padding: 12px 24px; border-color: var(--editorial-line); }
+.platform-home .platform-proof-strip__inner > div::before { content: none; }
+.platform-home .platform-proof-strip__inner > div > span { width: 36px; height: 36px; background: transparent; border: 0; box-shadow: none; color: var(--editorial-accent); border-radius: 0; }
+.platform-home .platform-proof-strip strong { color: var(--editorial-text); font-weight: 650; font-size: 14px; }
+.platform-home .platform-proof-strip small { color: var(--editorial-muted); font-weight: 450; font-size: 12px; }
+.platform-home .platform-home-sports, .platform-home .platform-home-featured { padding: 48px 0; border: 0; background: var(--editorial-bg); }
+.platform-home .platform-home-featured { border-top: 1px solid var(--editorial-line); padding-top: 40px; padding-bottom: 64px; }
+.platform-home .platform-section__heading { align-items: end; margin: 0 0 24px; gap: 12px; }
+.platform-home .platform-section__heading h2 { font-family: var(--editorial-heading-font); color: var(--editorial-text); font-size: clamp(28px, 3vw, 40px); line-height: 1.1; font-weight: 700; letter-spacing: -.035em; margin: 0 0 8px; overflow-wrap: break-word; }
+.platform-home .platform-section__heading p { color: var(--editorial-muted); font-size: 14px; line-height: 1.5; margin: 0; }
+.platform-home .platform-section__heading .text-link { color: var(--editorial-accent); font-size: 14px; min-height: 44px; align-content: center; }
+.platform-home .platform-sport-grid { gap: 12px; }
+.platform-home .platform-sport-card { display: grid; grid-template-columns: minmax(0,1fr) auto; grid-template-rows: auto 1fr; min-width: 0; min-height: 168px; height: auto; padding: 20px; gap: 12px; border: 1px solid var(--editorial-line); border-radius: 12px; background: var(--editorial-surface); box-shadow: none; text-align: left; }
+.platform-home .platform-sport-card::before,.platform-home .platform-sport-card::after { content: none; }
+.platform-home .platform-sport-card > .platform-sport-card__emblem { width: 48px; height: 48px; padding: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; color: var(--caxas-sport-color,var(--editorial-accent)); }
+.platform-home .platform-sport-card .caxas-sport-emblem { width: 40px; height: 40px; filter: none; }
+.platform-home .platform-sport-card > div { grid-column: 1 / -1; grid-row: 2; display: grid; align-content: end; gap: 4px; min-width: 0; }
+.platform-home .platform-sport-card strong { color: var(--editorial-text); font-size: 21px; line-height: 1.2; font-weight: 650; letter-spacing: -.02em; }
+.platform-home .platform-sport-card small { color: var(--editorial-muted); font-size: 12px; line-height: 1.4; font-weight: 450; }
+.platform-home .platform-sport-card b { grid-column: 2; grid-row: 1; align-self: start; justify-self: end; color: var(--editorial-muted); font-size: 20px; }
+.platform-home .platform-sport-card:hover,.platform-home .platform-sport-card.is-active { background: var(--editorial-field); border-color: var(--editorial-accent); box-shadow: none; transform: none; }
+.platform-home .platform-sport-card:focus-visible,.platform-home :is(a,button,input,select):focus-visible { outline: 2px solid var(--editorial-focus); outline-offset: 3px; }
+.platform-home .platform-business-card--premium { background: var(--editorial-surface); border: 1px solid var(--editorial-line); border-radius: 12px; box-shadow: none; }
+.platform-home .platform-business-card--premium:hover { border-color: var(--editorial-accent); transform: none; box-shadow: none; }
+.platform-home .platform-business-card__visual--image .platform-business-card__court-lines { display: none; }
+.platform-home .platform-business-card--premium .platform-business-card__body { background: transparent; }
+.platform-home .platform-business-card--premium .button--primary { border: 1px solid var(--editorial-accent); background: var(--editorial-accent); color: var(--editorial-on-accent); border-radius: 8px; box-shadow: none; }
+.platform-home .platform-footer { background: var(--editorial-bg); border-color: var(--editorial-line); }
+
+/* Valeibol: existing blue/red/gold identity and real court photography. */
+.site-theme--caxas-child { --valeibol-hero-text: #f8fafc; --valeibol-hero-muted: #d5dfeb; --valeibol-heading: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+.site-theme--caxas-child .commercial-main .hero--commercial { background: var(--brand-navy); min-height: 0; padding: 32px 0 48px; overflow: clip; }
+.site-theme--caxas-child .commercial-main .hero-commercial__inner { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: 36px; align-items: center; padding: 0; min-height: 0; width: min(calc(100% - 48px),1180px); }
+.site-theme--caxas-child .hero-commercial__copy { width: auto; max-width: none; min-width: 0; padding: 12px 0; }
+.site-theme--caxas-child .hero-commercial__eyebrow { display: inline-flex; gap: 8px; align-items: center; color: var(--brand-yellow); font-size: 13px; font-weight: 600; text-transform: none; letter-spacing: 0; }
+.site-theme--caxas-child .hero-commercial__copy h1 { font-family: var(--valeibol-heading); color: var(--valeibol-hero-text); font-size: clamp(38px,4.8vw,62px); line-height: 1.06; font-weight: 740; letter-spacing: -.04em; text-shadow: none; min-width: 0; overflow-wrap: break-word; margin: 16px 0; }
+.site-theme--caxas-child .hero-commercial__copy h1 span { color: var(--brand-yellow); text-shadow: none; }
+.site-theme--caxas-child .hero-commercial__copy > p { color: var(--valeibol-hero-muted); font-size: 16px; line-height: 1.6; max-width: 44ch; }
+.site-theme--caxas-child .hero-commercial__media { position: relative; inset: auto; width: 100%; min-width: 0; aspect-ratio: 1.42; min-height: 0; border-radius: 12px; overflow: hidden; }
+.site-theme--caxas-child .hero-commercial__media .court-visual { position: absolute; inset: 0; min-height: 0; width: 100%; height: 100%; border-radius: 12px; background: var(--brand-navy); }
+.site-theme--caxas-child .hero-commercial__media .court-visual__photo { object-fit: cover; object-position: center; filter: none; }
+.site-theme--caxas-child .hero-commercial__media .court-visual::after { content: none; }
+.site-theme--caxas-child .commercial-main .hero-commercial__actions .button { min-height: 48px; border-radius: 8px; box-shadow: none; }
+.site-theme--caxas-child .trust-strip { margin-block: 0; padding-block: 16px; border-radius: 0; border-width: 0 0 1px; box-shadow: none; }
+.site-theme--caxas-child .commercial-main .section-heading--commercial h2 { font-weight: 700; letter-spacing: -.035em; }
+.site-theme--caxas-child .commercial-main .section--commercial { padding-block: clamp(36px,5vw,64px); }
+.site-theme--caxas-child .commercial-main .availability-app,
+.site-theme--caxas-child .commercial-main .service-card,
+.site-theme--caxas-child .commercial-main .price-card--commercial { box-shadow: none; border-radius: 12px; }
+
+/* San Sebastián: light lime pitch lines on its own forest-green identity. */
+.ss-cinema-world { --ss-editorial-bg: #11291d; --ss-editorial-deep: #0d2117; --ss-editorial-board: #173a28; --ss-editorial-ink: #f3f7eb; --ss-editorial-muted: #c3d5bf; --ss-editorial-line: #41634a; --ss-editorial-paper: #f1f5e9; --ss-editorial-dark: #163725; --ss-editorial-caption: #102d1fdc; }
+.ss-cinema-world .ss-cinema-hero { min-height: 0; background: var(--ss-editorial-bg); }
+.ss-cinema-world .ss-cinema-hero::before { content: none; }
+.ss-cinema-world .ss-cinema-hero__content { min-height: 0; display: grid; grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr); gap: 36px; align-items: center; padding-block: 44px; width: min(calc(100% - 48px),1180px); }
+.ss-cinema-world .ss-cinema-hero__copy { min-width: 0; width: 100%; }
+.ss-cinema-world .ss-cinema-hero__eyeline { color: var(--ss-lime); font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; animation: none; }
+.ss-cinema-world .ss-cinema-hero h1 { color: var(--ss-editorial-ink); font-size: clamp(44px,5.9vw,78px); letter-spacing: -.05em; font-weight: 740; text-transform: none; line-height: 1.02; margin: 16px 0 20px; overflow-wrap: break-word; min-width: 0; }
+.ss-cinema-world .ss-cinema-hero__copy > p { font-size: 16px; font-weight: 450; line-height: 1.55; color: var(--ss-editorial-muted); margin: 0 0 24px; animation: none; }
+.ss-cinema-world .ss-cinema-hero__actions { animation: none; }
+.ss-cinema-world .ss-cinema-button { border-radius: 8px; min-height: 48px; font-size: 14px; font-weight: 650; box-shadow: none; gap: 12px; }
+.ss-cinema-world .ss-cinema-button:hover { transform: none; box-shadow: none; }
+.ss-cinema-world .ss-cinema-hero__visual { position: relative; display: grid; place-items: center; min-width: 0; width: 100%; aspect-ratio: 1.5; overflow: hidden; margin: 0; background: var(--ss-editorial-board); border-radius: 12px; border: 1px solid var(--ss-editorial-line); }
+.ss-cinema-world .ss-cinema-hero__visual .ss-cinema-hero__photo { z-index: 0; animation: none; object-fit: cover; }
+.ss-cinema-world .ss-cinema-hero__visual .ss-cinema-pitch__board { width: 84%; margin-inline: auto; animation: none; }
+.ss-cinema-world .ss-cinema-hero__visual figcaption { position: absolute; bottom: 12px; right: 12px; padding: 4px 8px; border-radius: 4px; font-size: 11px; color: var(--ss-editorial-ink); background: var(--ss-editorial-caption); }
+.ss-cinema-world .ss-cinema-sports { min-height: 0; padding: 48px 0; background: var(--ss-editorial-paper); }
+.ss-cinema-world .ss-cinema-sports__grid { gap: 28px; }
+.ss-cinema-world .ss-cinema-sports__copy h2, .ss-cinema-world .ss-cinema-fields__heading h2, .ss-cinema-world .ss-cinema-visit h2 { font-size: clamp(32px,4.2vw,52px); font-weight: 700; letter-spacing: -.035em; line-height: 1.1; margin: 0 0 16px; text-transform: none; }
+.ss-cinema-world .ss-cinema-sports__copy h2, .ss-cinema-world .ss-cinema-sports__copy small { color: var(--ss-editorial-dark); }
+.ss-cinema-world .ss-cinema-sports__copy p { color: var(--ss-editorial-dark); font-size: 16px; line-height: 1.55; }
+.ss-cinema-world .ss-cinema-hero__sport-picker { margin-bottom: 20px; }
+.ss-cinema-world .ss-cinema-hero__sport-picker .ss-cinema-sports__switch { margin: 0; }
+.ss-cinema-world .ss-cinema-sports__visual { min-height: 300px; }
+.ss-cinema-world .ss-cinema-sports__glow { display: none; }
+.ss-cinema-world .ss-cinema-fields { padding: 56px 0; background: var(--ss-editorial-deep); }
+.ss-cinema-world .ss-cinema-fields__heading { text-align: left; max-width: none; margin: 0 0 24px; }
+.ss-cinema-world .ss-cinema-fields__heading p { margin: 0; }
+.ss-cinema-world .ss-cinema-fields__deck { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); position: relative; gap: 16px; width: 100%; max-width: 920px; height: auto; margin: 0 auto; perspective: none; }
+.ss-cinema-world .ss-cinema-field-card, .ss-cinema-world .ss-cinema-field-card:is(.is-front,.is-before,.is-after) { position: relative; inset: auto; display: block; width: 100%; min-width: 0; height: clamp(220px,28vw,330px); transform: none; opacity: 1; box-shadow: none; border: 1px solid var(--ss-editorial-line); border-radius: 12px; overflow: hidden; }
+.ss-cinema-world .ss-cinema-field-card.is-front { border-color: var(--ss-lime); outline: 2px solid var(--ss-lime); outline-offset: 2px; }
+.ss-cinema-world .ss-cinema-field-card__brand { text-transform: none; letter-spacing: 0; font-size: 11px; }
+.ss-cinema-world .ss-cinema-field-card__title { font-size: clamp(24px,3.1vw,42px); font-weight: 700; letter-spacing: -.025em; bottom: 64px; }
+.ss-cinema-world .ss-cinema-field-card__sports { letter-spacing: 0; bottom: 28px; font-size: 12px; font-weight: 600; }
+.ss-cinema-world .ss-cinema-field-card__edge { height: 3px; }
+.ss-cinema-world .ss-cinema-fields__controls { margin-top: 20px; }
+.ss-cinema-world .ss-cinema-fields__detail { margin-top: 24px; }
+.ss-cinema-world .ss-cinema-fields__status { font-size: 12px; letter-spacing: 0; font-weight: 600; }
+.ss-cinema-world .ss-cinema-fields__detail h3 { font-size: 30px; font-weight: 700; }
+.ss-cinema-world .ss-cinema-visit { padding-block: 48px; background: var(--ss-editorial-paper); }
+.ss-cinema-world .ss-cinema-visit__seal { width: 160px; box-shadow: none; border: 1px solid var(--ss-editorial-line); background: transparent; }
+.ss-cinema-world :is(a,button):focus-visible { outline: 3px solid var(--ss-lime); outline-offset: 3px; }
+
+/* Other configured business pages: quieter typography and panels, retaining tenant variables. */
+.platform-public-premium--complex:not(.ss-cinema-world) .platform-complex-title-row h1 { font-weight: 740; letter-spacing: -.045em; line-height: 1.06; }
+.platform-public-premium--complex:not(.ss-cinema-world) .platform-complex-hero__copy { box-shadow: none; border-radius: 12px; }
+.platform-public-premium--complex:not(.ss-cinema-world) .platform-court-card,
+.platform-public-premium--complex:not(.ss-cinema-world) .platform-venue-card,
+.platform-public-premium--complex:not(.ss-cinema-world) .platform-service-card { box-shadow: none; border-radius: 12px; }
+
+@media (max-width: 960px) {
+  .platform-home .platform-home-hero--editorial .platform-home-hero__grid { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 20px; }
+  .platform-home .platform-home-hero--editorial .platform-home-search { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .platform-home .platform-home-hero--editorial .platform-home-search__action { grid-column: 1 / -1; }
+  .platform-home .platform-home-hero--editorial .platform-home-hero__copy h1 { font-size: clamp(38px,5.5vw,54px); }
+  .site-theme--caxas-child .commercial-main .hero-commercial__inner,.ss-cinema-world .ss-cinema-hero__content { gap: 24px; }
+}
+@media (max-width: 700px) {
+  .platform-home .platform-home-hero--editorial { padding: 20px 0; }
+  .platform-home .platform-home-hero--editorial .platform-home-hero__grid { width: calc(100% - 32px); grid-template-columns: minmax(0,1fr); grid-template-areas: "copy" "finder" "photo"; gap: 16px; }
+  .platform-home .platform-home-hero--editorial .platform-home-hero__copy { padding: 0; }
+  .platform-home .platform-home-hero--editorial .platform-home-hero__copy h1 { font-size: clamp(38px,9.5vw,52px); margin-block: 12px 16px; }
+  .platform-home .platform-home-hero--editorial .platform-home-hero__copy > p { font-size: 15px; }
+  .platform-home .platform-home-hero--editorial .platform-home-hero__tagline { font-size: 12px; }
+  .platform-home .platform-home-hero--editorial .platform-home-hero__discover { margin-top: 4px; }
+  .platform-home .platform-home-hero--editorial .platform-home-hero__finder { padding: 16px; }
+  .platform-home .platform-home-hero--editorial .platform-home-hero__finder-heading { align-items: flex-start; }
+  .platform-home .platform-home-hero--editorial .platform-home-hero__finder-heading strong { font-size: 18px; }
+  .platform-home .platform-home-hero--editorial .platform-home-search { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  .platform-home .platform-home-hero--editorial .platform-home-search__action { grid-column: 1 / -1; }
+  .platform-home .platform-home-hero--editorial .platform-home-search select,.platform-home .platform-home-hero--editorial .platform-home-search input,.platform-home .platform-home-hero--editorial .platform-home-search__coverage strong { padding: 0 8px; font-size: 16px; }
+  .platform-home .platform-home-hero--editorial .platform-home-hero__footer { width: calc(100% - 32px); }
+  .platform-home .platform-home-hero--editorial .platform-home-hero__sports { width: 100%; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .platform-home .platform-home-hero--editorial .platform-market-stats { width: 100%; justify-content: space-between; }
+  .platform-home .platform-home-hero--editorial .platform-market-stats div { padding-inline: 0; }
+  .platform-home .platform-home-sports,.platform-home .platform-home-featured { padding-block: 32px; }
+  .platform-home .platform-sport-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  .platform-home .platform-sport-card { padding: 16px; min-height: 150px; }
+  .platform-home .platform-sport-card strong { font-size: 18px; }
+  .platform-home .platform-proof-strip__inner > div { padding: 12px 0; min-height: 60px; }
+  .site-theme--caxas-child .commercial-main .hero--commercial { padding-block: 24px; }
+  .site-theme--caxas-child .commercial-main .hero-commercial__inner,.ss-cinema-world .ss-cinema-hero__content { grid-template-columns: minmax(0,1fr); width: calc(100% - 32px); gap: 24px; }
+  .site-theme--caxas-child .hero-commercial__copy { padding: 0; }
+  .site-theme--caxas-child .hero-commercial__copy h1,.ss-cinema-world .ss-cinema-hero h1 { font-size: clamp(36px,9vw,52px); }
+  .site-theme--caxas-child .hero-commercial__media { aspect-ratio: 1.5; }
+  .ss-cinema-world .ss-cinema-hero__content { padding-block: 28px; }
+  .ss-cinema-world .ss-cinema-hero__visual { aspect-ratio: 1.5; }
+  .ss-cinema-world .ss-cinema-sports,.ss-cinema-world .ss-cinema-fields,.ss-cinema-world .ss-cinema-visit { padding-block: 32px; }
+  .ss-cinema-world .ss-cinema-sports__visual { min-height: 220px; }
+  .ss-cinema-world .ss-cinema-fields__deck { gap: 8px; }
+  .ss-cinema-world .ss-cinema-field-card,.ss-cinema-world .ss-cinema-field-card:is(.is-front,.is-before,.is-after) { height: 208px; }
+  .ss-cinema-world .ss-cinema-field-card__brand { top: 16px; left: 12px; right: 8px; font-size: 10px; text-align: left; }
+  .ss-cinema-world .ss-cinema-field-card__title { bottom: 55px; left: 12px; right: 8px; font-size: 25px; overflow-wrap: break-word; }
+  .ss-cinema-world .ss-cinema-field-card__sports { bottom: 18px; left: 12px; right: 8px; flex-wrap: wrap; font-size: 10px; gap: 4px; }
+  .ss-cinema-world .ss-cinema-visit__seal { display: none; }
+}
+@media (max-width: 375px) {
+  .platform-home .platform-home-hero--editorial .platform-home-search { grid-template-columns: minmax(0,1fr); }
+  .platform-home .platform-home-hero--editorial .platform-home-hero__finder-heading { flex-direction: column; }
+  .platform-home .platform-sport-grid { grid-template-columns: minmax(0,1fr); }
+  .ss-cinema-world .ss-cinema-fields__deck { grid-template-columns: minmax(0,1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .platform-home .platform-home-hero--editorial *, .platform-home .platform-sport-card,
+  .site-theme--caxas-child .hero--commercial *, .ss-cinema-world .ss-cinema-experience * { transition-duration: 0s; animation-duration: 0s; scroll-behavior: auto; }
+}

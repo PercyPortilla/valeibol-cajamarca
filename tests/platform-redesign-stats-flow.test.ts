@@ -19,9 +19,9 @@ test("rediseño bloque 10 mantiene estadísticas derivadas del catálogo", () =>
 });
 
 test("rediseño bloque 10 explica explorar, conocer y coordinar por WhatsApp", () => {
-  assert.match(experience, /<span>01<\/span><p><strong>Explora<\/strong><small>Elige el deporte y encuentra tu espacio\.<\/small>/);
-  assert.match(experience, /<span>02<\/span><p><strong>Conoce<\/strong><small>Descubre canchas, precios y horarios\.<\/small>/);
-  assert.match(experience, /<span>03<\/span><p><strong>Coordina<\/strong><small>Habla por WhatsApp con el complejo\.<\/small>/);
+  assert.match(experience, /<span aria-hidden="true"><Icon name="court" size=\{22\} \/><\/span><p><strong>Explora<\/strong><small>Elige el deporte y encuentra tu espacio\.<\/small>/);
+  assert.match(experience, /<span aria-hidden="true"><Icon name="clock" size=\{22\} \/><\/span><p><strong>Conoce<\/strong><small>Descubre canchas, precios y horarios\.<\/small>/);
+  assert.match(experience, /<span aria-hidden="true"><Icon name="whatsapp" size=\{22\} \/><\/span><p><strong>Coordina<\/strong><small>Habla por WhatsApp con el complejo\.<\/small>/);
 });
 
 test("rediseño bloque 10 usa tarjetas estadísticas metálicas minimalistas", () => {

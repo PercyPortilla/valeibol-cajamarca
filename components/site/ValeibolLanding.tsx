@@ -66,13 +66,9 @@ export async function ValeibolLanding() {
       <Header logoUrl={businessLogoUrl} showGallery={galleryItems.length > 0} showServices={services.length > 0} />
       <main className="commercial-main" id="valeibol-main" tabIndex={-1}>
         <section className="hero hero--commercial" id="inicio">
-          <div className="hero-commercial__media">
-            <CourtVisual />
-          </div>
-          <div className="hero-commercial__shade" aria-hidden="true" />
           <div className="shell hero-commercial__inner">
             <div className="hero-commercial__copy">
-              <span className="hero-commercial__eyebrow">VÓLEY EN CAJAMARCA · VALEIBOL</span>
+              <span className="hero-commercial__eyebrow"><Icon name="location" size={16} /> Vóley en Cajamarca</span>
               <h1>Tu próxima partida <span>de vóley</span> empieza aquí</h1>
               <p>
                 Revisa horarios y tarifas, y consulta tu reserva directamente por WhatsApp. No necesitas registrarte.
@@ -91,6 +87,9 @@ export async function ValeibolLanding() {
                   WhatsApp
                 </a> : null}
               </div>
+            </div>
+            <div className="hero-commercial__media">
+              <CourtVisual />
             </div>
           </div>
         </section>
@@ -118,7 +117,7 @@ export async function ValeibolLanding() {
           <div className="shell">
             <div className="section-heading section-heading--commercial section-heading--availability">
               <div>
-                <span className="eyebrow">HORARIOS</span>
+                
                 <h2>Explora los horarios</h2>
                 <p>Selecciona un día y consulta por WhatsApp el horario que más te convenga.</p>
               </div>
@@ -139,7 +138,7 @@ export async function ValeibolLanding() {
           <div className="shell">
             <div className="section-heading section-heading--commercial">
               <div>
-                <span className="eyebrow">SERVICIOS</span>
+                
                 <h2>Servicios incluidos</h2>
                 <p>Más comodidad, mejor ambiente y todo lo necesario para disfrutar tu turno.</p>
               </div>
@@ -160,7 +159,7 @@ export async function ValeibolLanding() {
           <div className="shell price-layout">
             <div className="section-heading section-heading--commercial price-layout__intro">
               <div>
-                <span className="eyebrow">PRECIOS</span>
+                
                 <h2>Tarifas por hora</h2>
                 <p>
                   {pricing.source === "supabase"
@@ -208,7 +207,7 @@ export async function ValeibolLanding() {
           <div className="shell">
             <div className="section-heading section-heading--commercial gallery-heading">
               <div>
-                <span className="eyebrow">GALERÍA</span>
+                
                 <h2>Conoce nuestras instalaciones</h2>
                 <p>Mira algunos espacios y detalles reales de la cancha.</p>
               </div>
@@ -232,7 +231,7 @@ export async function ValeibolLanding() {
         <section className="section section--commercial location-section" id="ubicacion">
           <div className="shell location-layout">
             <div className="location-copy">
-              <span className="eyebrow">UBICACIÓN Y CONTACTO</span>
+              
               <h2>Encuéntranos en Cajamarca</h2>
               <p>Consulta un horario disponible y contáctanos directamente si necesitas ayuda antes de reservar.</p>
 

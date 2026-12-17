@@ -3,6 +3,7 @@ import test from "node:test";
 import { readFileSync } from "node:fs";
 
 const premium = readFileSync("app/styles/caxas-premium-2026.css", "utf8");
+const editorial = readFileSync("app/styles/caxas-editorial-2026.css", "utf8");
 const mobile = readFileSync("app/styles/caxas-mobile-forms-2026.css", "utf8");
 const globals = readFileSync("app/globals.css", "utf8");
 const home = readFileSync("components/platform/HomeHero.tsx", "utf8");
@@ -24,7 +25,9 @@ test("los inputs y los CTA de madre e hijas se acotan al ancho de su celda", () 
   assert.match(mobile, /min-width: 0;\s*width: 100%;\s*max-width: 100%;\s*box-sizing: border-box;/);
   assert.match(mobile, /\.business-site-header__nav\.business-site-header__primary|\.business-site-header__nav \.business-site-header__primary/);
   assert.match(mobile, /\.business-site-header__nav\s*\{\s*display: grid;\s*grid-template-columns: repeat\(2,minmax\(0,1fr\)\)/);
-  assert.ok(globals.trimEnd().endsWith('@import "./styles/caxas-mobile-forms-2026.css";'));
+  assert.ok(globals.indexOf("caxas-mobile-forms-2026.css") < globals.indexOf("caxas-editorial-2026.css"));
+  assert.match(editorial.slice(editorial.indexOf("@media (max-width: 375px)")), /platform-home-search \{ grid-template-columns: minmax\(0,1fr\)/);
+  assert.match(editorial, /box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0;/);
 });
 
 test("la corrección visual preserva selección, datos y navegación originales", () => {

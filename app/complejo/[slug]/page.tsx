@@ -137,7 +137,7 @@ export default async function ComplexPage({ params }: { params: Params }) {
   const serviceSection = services.length > 0 ? (
     <section className="platform-section platform-section--tenant-content" aria-labelledby="tenant-services-title" key="services" id="servicios">
       <div className="shell">
-        <div className="platform-section__heading"><div><span className="eyebrow">SERVICIOS</span><h2 id="tenant-services-title">{siteContent.theme.servicesHeading || `Lo que ofrece ${business.name}`}</h2></div></div>
+        <div className="platform-section__heading"><div><h2 id="tenant-services-title">{siteContent.theme.servicesHeading || `Lo que ofrece ${business.name}`}</h2></div></div>
         <div className="platform-service-grid">
           {services.map((service) => <article className="platform-service-card" key={service.id}><span className="platform-service-card__icon" aria-hidden="true"><Icon name={service.icon} size={24} /></span><h3>{service.title}</h3><p>{service.description}</p></article>)}
         </div>
@@ -147,7 +147,7 @@ export default async function ComplexPage({ params }: { params: Params }) {
   const gallerySection = galleryItems.length > 0 ? (
     <section className="platform-section platform-section--tenant-gallery" aria-labelledby="tenant-gallery-title" key="gallery" id="galeria">
       <div className="shell">
-        <div className="platform-section__heading"><div><span className="eyebrow">GALERÍA</span><h2 id="tenant-gallery-title">{siteContent.theme.galleryHeading || "Conoce las instalaciones"}</h2></div></div>
+        <div className="platform-section__heading"><div><h2 id="tenant-gallery-title">{siteContent.theme.galleryHeading || "Conoce las instalaciones"}</h2></div></div>
         <div className="platform-gallery-grid">
           {galleryItems.map((item) => <figure className="platform-gallery-card" key={item.id}><div className="platform-gallery-card__image" style={{ backgroundImage: `url(${item.imageUrl})` }} role="img" aria-label={item.altText || item.title} /><figcaption><strong>{item.title}</strong>{item.altText ? <small>{item.altText}</small> : null}</figcaption></figure>)}
         </div>
@@ -164,7 +164,7 @@ export default async function ComplexPage({ params }: { params: Params }) {
         <div className="shell">
           <div className="platform-custom-section__panel">
             <div className="platform-custom-section__copy">
-              <span className="eyebrow">CONOCE MÁS</span>
+              
               <h2>{section.title}</h2>
               {section.description ? <p>{section.description}</p> : null}
               {section.buttonLabel && section.buttonUrl ? <a href={section.buttonUrl} target="_blank" rel="noopener noreferrer" className="button button--primary">{section.buttonLabel} ↗</a> : null}
@@ -210,7 +210,7 @@ export default async function ComplexPage({ params }: { params: Params }) {
           ) : null}
           <div className="shell platform-complex-hero__grid">
             <div className="platform-complex-hero__copy">
-              <span className="platform-live-label"><i aria-hidden="true" /> TU PRÓXIMO PARTIDO EMPIEZA AQUÍ</span>
+              
               <div className="platform-complex-title-row">
                 {business.logoUrl ? <span className="platform-complex-logo"><Image src={business.logoUrl} alt={`Logo de ${business.name}`} width={72} height={72} /></span> : null}
                 <h1>{siteContent.theme.pageHeadline || business.name}</h1>
@@ -236,7 +236,7 @@ export default async function ComplexPage({ params }: { params: Params }) {
 
         <section className="platform-section platform-complex-venues" id="canchas" aria-labelledby="complex-venues-title">
           <div className="shell">
-            <div className="platform-section__heading"><div><span className="eyebrow">NUESTROS CAMPOS</span><h2 id="complex-venues-title">Tu próximo partido empieza aquí</h2><p>Elige un campo para fútbol o vóley y consulta sus horarios directamente.</p></div></div>
+            <div className="platform-section__heading"><div><h2 id="complex-venues-title">Canchas y horarios</h2><p>Elige el campo y consulta directamente sus horarios.</p></div></div>
             <div className="platform-venue-list">
               {displayVenues.map((venue) => (
                 <section className="platform-venue-card" key={venue.id}>
