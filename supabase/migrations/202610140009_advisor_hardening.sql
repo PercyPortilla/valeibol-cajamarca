@@ -51,5 +51,4 @@ create index if not exists schedule_blocks_created_by_idx
 create index if not exists schedule_blocks_last_modified_by_idx
   on public.schedule_blocks (last_modified_by);
 
-create index if not exists whatsapp_outbox_business_idx
-  on public.whatsapp_outbox (business_id);
+

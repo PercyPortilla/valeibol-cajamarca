@@ -1,3 +1,9 @@
+// La rama de migración falla antes de compilar si Vercel aún hereda la base anterior.
+if (process.env.VERCEL && process.env.VERCEL_GIT_COMMIT_REF === "base-nueva" &&
+    process.env.NEXT_PUBLIC_SUPABASE_URL !== "https://kumlhcrrnqmlejsswgsj.supabase.co") {
+  throw new Error("La vista previa requiere la nueva base de Caxas SportCenter.");
+}
+
 const supabaseImagePatterns = [];
 try {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL) : null;
@@ -16,26 +22,6 @@ try {
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  async redirects() {
-    const legacyHost = [{ type: "host", value: "valeibol-cajamarca-live.vercel.app" }];
-    const newOrigin = "https://caxas-sportcenter.vercel.app";
-    return [
-      {
-        source: "/",
-        has: legacyHost,
-        destination: newOrigin,
-        permanent: true,
-      },
-      {
-        // Auth/PKCE mantiene provisionalmente el origen antiguo hasta
-        // actualizar la lista permitida en Supabase Authentication.
-        source: "/:path((?!admin/login|admin/activar|auth/callback).*)",
-        has: legacyHost,
-        destination: `${newOrigin}/:path`,
-        permanent: true,
-      },
-    ];
-  },
   images: {
     remotePatterns: supabaseImagePatterns,
   },

@@ -54,8 +54,8 @@ test("dueño conserva su tenant y ADMIN global entra solo al negocio seleccionad
   assert.match(ownerPortal, /Cada propietario administra únicamente su propio negocio/);
 });
 
-test("la restricción histórica de un solo ADMIN se retira para el equipo de plataforma", () => {
+test("la restricción de un solo ADMIN global se conserva", () => {
   assert.match(migration, /create unique index if not exists user_accounts_single_active_platform_admin/i);
   assert.match(migration, /on public\.user_accounts \(\(1\)\)[\s\S]*?where role = 'admin' and is_active/i);
-  assert.match(teamAccessMigration, /drop index if exists public\.user_accounts_single_active_platform_admin/i);
+  assert.doesNotMatch(teamAccessMigration, /drop index if exists public\.user_accounts_single_active_platform_admin/i);
 });

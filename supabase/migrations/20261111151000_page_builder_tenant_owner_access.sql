@@ -3,7 +3,7 @@
 -- and cannot access drafts, revisions or publishing operations.
 create or replace function private.platform_page_builder_assert_actor(p_business_id uuid)
 returns void language plpgsql stable security definer
-set search_path = public, private, pg_temp
+set search_path = public, pg_temp
 as $$
 declare
   v_is_global boolean := coalesce(public.is_platform_admin(), false);

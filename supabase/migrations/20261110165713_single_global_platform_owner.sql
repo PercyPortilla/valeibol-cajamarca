@@ -11,9 +11,10 @@ begin
 end
 $$;
 
-create unique index if not exists user_accounts_single_active_platform_admin
-  on public.user_accounts ((1))
-  where role = 'admin' and is_active;
-
-comment on index public.user_accounts_single_active_platform_admin is
-  'SportCenter Caxas: una sola cuenta ADMIN global activa; propietarios y staff son perfiles por negocio.';
+-- El índice único ya está instalado desde la migración de alcance global.
+do $$
+begin
+  if to_regclass('public.user_accounts_single_active_platform_admin') is null then
+    raise exception 'single_global_admin_index_missing';
+  end if;
+end $$;

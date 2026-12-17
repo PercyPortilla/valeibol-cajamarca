@@ -14,13 +14,9 @@ type Profile = {
   user_id: string; business_id: string; role: Role;
   display_name: string | null; is_active: boolean; created_at: string;
 };
-const PROD = "https://caxas-sportcenter.vercel.app";
-const LEGACY = "https://valeibol-cajamarca-live.vercel.app";
+const PROD = new URL(Deno.env.get("CAXAS_SITE_URL")?.trim() || "http://localhost:3000").origin;
 const ORIGINS = new Set([
-  PROD, LEGACY,
-  // Aliases estables de producción que Vercel asigna a este mismo proyecto.
-  "https://caxas-sportcenter-jan1diaz-5594.vercel.app",
-  "https://caxas-sportcenter-git-main-jan1diaz-5594.vercel.app",
+  PROD,
   "http://localhost:3000", "http://127.0.0.1:3000",
 ]);
 // Las versiones actuales de supabase-js / supabase-ssr añaden cabeceras de
@@ -261,7 +257,7 @@ Deno.serve(async (request) => {
       const { error } = await admin.auth.resetPasswordForEmail(authUser.email,{redirectTo});
       if (error) deliveryError = error.status===429 ? "rate_limited" : "mail_delivery_failed";
     } else {
-      const redirectTo = Deno.env.get("ADMIN_INVITE_REDIRECT_URL")?.trim() || `${LEGACY}/admin/activar`;
+      const redirectTo = Deno.env.get("ADMIN_INVITE_REDIRECT_URL")?.trim() || `${PROD}/admin/activar`;
       // Supabase envía el enlace SOLO al correo del titular. No entregar una
       // credencial passwordless al administrador ni crear usuarios duplicados.
       const { error } = await admin.auth.signInWithOtp({
@@ -287,7 +283,7 @@ Deno.serve(async (request) => {
     }
     let link = await linkExisting();
     if (link.error && code(link.error) === "existing_account_not_found") {
-      const redirectTo = Deno.env.get("ADMIN_INVITE_REDIRECT_URL")?.trim() || `${LEGACY}/admin/activar`;
+      const redirectTo = Deno.env.get("ADMIN_INVITE_REDIRECT_URL")?.trim() || `${PROD}/admin/activar`;
       const { data: invited, error: inviteError } = await admin.auth.admin.inviteUserByEmail(body.email!,{redirectTo});
       if (inviteError || !invited.user) {
         if (code(inviteError) === "email_in_use") {

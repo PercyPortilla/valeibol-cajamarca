@@ -41,7 +41,7 @@ test("admin global no hereda lectura directa de PII tenant", () => {
 test("scope explícito sigue separando la administración tenant del equipo ADMIN global", () => {
   assert.match(scopeMigration, /user_accounts_single_active_platform_admin/i);
   assert.match(scopeMigration, /where role = 'admin' and is_active/i);
-  assert.match(teamAccessMigration, /drop index if exists public\.user_accounts_single_active_platform_admin/i);
+  assert.doesNotMatch(teamAccessMigration, /drop index if exists public\.user_accounts_single_active_platform_admin/i);
   assert.match(scopeMigration, /platform_admin_selected_business_id/i);
   assert.match(scopeMigration, /current_setting\('request\.headers', true\)/i);
   assert.match(scopeMigration, /x-platform-business-id/i);

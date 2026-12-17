@@ -4,10 +4,7 @@ import { createClient } from "npm:@supabase/supabase-js@2.117.3";
 // perfil tenant. No acepta businessId ni userId del cliente: ambos se derivan
 // del JWT validado y de app_metadata creada por el ADMIN global.
 const ALLOWED_ORIGINS = new Set([
-  "https://caxas-sportcenter.vercel.app",
-  "https://valeibol-cajamarca-live.vercel.app",
-  "https://caxas-sportcenter-jan1diaz-5594.vercel.app",
-  "https://caxas-sportcenter-git-main-jan1diaz-5594.vercel.app",
+  new URL(Deno.env.get("CAXAS_SITE_URL")?.trim() || "http://localhost:3000").origin,
   "http://localhost:3000",
   "http://127.0.0.1:3000",
 ]);

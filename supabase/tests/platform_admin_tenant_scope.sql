@@ -56,17 +56,17 @@ end $$;
 
 do $$
 begin
-  if exists (
+  if not exists (
     select 1
     from pg_indexes
     where schemaname = 'public'
       and tablename = 'user_accounts'
       and indexname = 'user_accounts_single_active_platform_admin'
   ) then
-    raise exception 'FAIL: la plataforma todavía limita el equipo a un único ADMIN global';
+    raise exception 'FAIL: falta la restricción de un ADMIN global';
   end if;
-  if exists (
-    select 1
+  if 3 <> (
+    select count(*)
     from pg_trigger
     where not tgisinternal
       and tgname in (
@@ -75,7 +75,7 @@ begin
         'businesses_block_platform_admin_primary_owner'
       )
   ) then
-    raise exception 'FAIL: siguen activos guards legacy que impiden separar rol global y rol tenant';
+    raise exception 'FAIL: faltan protecciones que separan ADMIN global y OWNER tenant';
   end if;
 end $$;
 

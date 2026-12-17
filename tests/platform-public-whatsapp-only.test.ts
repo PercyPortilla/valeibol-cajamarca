@@ -52,7 +52,7 @@ test("los accesos privados de madre e hijas permanecen diferenciados", () => {
 
 test("una sola cuenta administradora global activa; los perfiles hijas son independientes", () => {
   const migration = read("supabase/migrations/20261110165713_single_global_platform_owner.sql");
-  assert.match(migration, /create unique index if not exists user_accounts_single_active_platform_admin/);
+  assert.match(migration, /single_global_admin_index_missing/);
   assert.match(migration, /where role = 'admin' and is_active/);
   assert.match(migration, /multiple_active_platform_admins_need_review/);
   assert.doesNotMatch(migration, /update public\.profiles|delete from public\.profiles/i);

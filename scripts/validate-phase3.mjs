@@ -52,7 +52,7 @@ assert.match(calendar, /Modo demostración|sourceLabel/);
 assert.match(repository, /get_public_availability/);
 assert.match(browserClient, /NEXT_PUBLIC_SUPABASE_ANON_KEY/);
 assert.equal(browserClient.includes("SERVICE_ROLE"), false, "El cliente browser no debe conocer service-role");
-assert.match(envExample, /SUPABASE_SERVICE_ROLE_KEY/);
+assert.doesNotMatch(envExample, /SUPABASE_SERVICE_ROLE_KEY/);
 assert.match(envExample, /NO versionar ni exponer/);
 assert.equal(seed.includes("insert into public.customers"), false, "El seed no debe inventar clientes");
 assert.equal(seed.includes("insert into public.reservations"), false, "El seed no debe inventar reservas");

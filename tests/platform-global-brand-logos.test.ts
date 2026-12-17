@@ -46,11 +46,10 @@ test("B61 permite al tenant administrar su logo sin business_id del navegador", 
   assert.doesNotMatch(adminFn, /p_business_id/);
 });
 
-test("B61 siembra logo Valeibol y repara nombres deportivos sin mojibake", () => {
-  assert.match(migration, /valeibol-logo\.webp/);
-  assert.match(migration, /when 'voley' then 'V' \|\| chr\(243\) \|\| 'ley'/);
-  assert.match(migration, /when 'futbol' then 'F' \|\| chr\(250\) \|\| 'tbol'/);
-  assert.match(migration, /when 'basquet' then 'B' \|\| chr\(225\) \|\| 'squet'/);
+test("B61 conserva datos iniciales sin modificar marcas o deportes históricos", () => {
+  const initial = readFileSync("supabase/migrations/20261023085123_global_multitenant_schema.sql", "utf8");
+  for (const sport of ["Vóley", "Fútbol", "Básquet"]) assert.ok(initial.includes(sport));
+  assert.doesNotMatch(migration, /update public\.business_site_content c|update public\.sports/i);
 });
 
 test("B61 registra migración, contrato SQL, test y prompt", () => {

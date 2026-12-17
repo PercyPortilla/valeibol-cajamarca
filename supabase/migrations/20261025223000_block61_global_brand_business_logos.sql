@@ -18,24 +18,7 @@ alter table public.business_site_content
     )
   );
 
-update public.business_site_content c
-set logo_url = '/images/valeibol-logo.webp',
-    updated_at = now()
-from public.businesses b
-where b.id = c.business_id
-  and b.slug = 'valeibol-cajamarca'
-  and nullif(btrim(c.logo_url), '') is null;
-
--- Repara mojibake histórico sin depender de la codificación del archivo SQL.
-update public.sports
-set name = case slug
-  when 'voley' then 'V' || chr(243) || 'ley'
-  when 'futbol' then 'F' || chr(250) || 'tbol'
-  when 'basquet' then 'B' || chr(225) || 'squet'
-  else name
-end,
-updated_at = now()
-where slug in ('voley', 'futbol', 'basquet');
+-- La instalación nueva conserva los nombres de deportes del catálogo inicial.
 
 drop function if exists public.get_public_site_content(text);
 create function public.get_public_site_content(p_business_slug text)

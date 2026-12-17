@@ -42,9 +42,7 @@ test("un campo físico que admite fútbol y vóley cuenta como UNA cancha y DOS 
   assert.deepEqual(card.sports, ["Fútbol", "Vóley"]);
 });
 
-test("San Sebastián creó dos campos físicos y conserva su relación multideporte", () => {
-  assert.match(migration, /set name='Campo 1'/);
-  assert.match(migration, /'campo-2','Campo 2',2,false,'provisional'/);
+test("Esquema nuevo permite múltiples deportes por campo sin importar datos históricos", () => {
   assert.match(migration, /create table if not exists public.court_extra_sports/);
   assert.match(migration, /create table if not exists public.court_public_showcase/);
   assert.match(migration, /get_public_business_showcase/);
@@ -55,17 +53,9 @@ test("San Sebastián creó dos campos físicos y conserva su relación multidepo
   assert.doesNotMatch(migration, /insert into public\.pricing_rules|insert into public\.operating_hours/);
 });
 
-test("Campo 2 replica reglas auténticas de Campo 1 sin duplicar la agenda", () => {
-  assert.match(campo2Migration, /v_source constant uuid := 'd86214c0-03bb-4104-a848-af70e34cbab7'/);
-  assert.match(campo2Migration, /v_target constant uuid := 'b8b5bffe-189d-4490-8671-0591a642be36'/);
-  assert.match(campo2Migration, /campo2_has_preexisting_configuration_no_overwrite/);
-  assert.match(campo2Migration, /campo1_rules_changed_review_before_copy/);
-  assert.match(campo2Migration, /insert into public\.operating_hours/);
-  assert.match(campo2Migration, /insert into public\.pricing_rules/);
-  assert.match(campo2Migration, /select v_target, weekday, is_open, opens_at, closes_at/);
-  assert.match(campo2Migration, /select v_target, lighting, label, hourly_rate/);
-  assert.match(campo2Migration, /set is_active=true, configuration_status='confirmed'/);
-  assert.doesNotMatch(campo2Migration, /insert into public\.(?:courts|reservations|schedule_blocks)/);
+test("Una base nueva no copia canchas, horarios ni precios de San Sebastián", () => {
+  assert.doesNotMatch(migration + campo2Migration, /73426eb7|d86214c0|b8b5bffe/);
+  assert.doesNotMatch(campo2Migration, /insert into|update public|delete from/i);
 });
 
 test("sitio y consulta conservan logotipo propio y no muestran el header de CAXAS", () => {

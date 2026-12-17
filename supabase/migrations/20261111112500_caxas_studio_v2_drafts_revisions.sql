@@ -29,7 +29,7 @@ revoke all on private.platform_page_builder_revisions from public, anon, authent
 -- Exact-business scope comes from server validated request header; a global admin
 -- cannot call the RPC for an unrelated businessId from the client.
 create or replace function private.platform_page_builder_assert_actor(p_business_id uuid)
-returns void language plpgsql stable security definer set search_path = public, private, pg_temp
+returns void language plpgsql stable security definer set search_path = public, pg_temp
 as $$
 begin
   if auth.uid() is null or not public.is_platform_admin()
@@ -43,7 +43,7 @@ $$;
 revoke all on function private.platform_page_builder_assert_actor(uuid) from public, anon, authenticated;
 
 create or replace function public.platform_page_builder_get_state(p_business_id uuid)
-returns jsonb language plpgsql stable security definer set search_path = public, private, pg_temp
+returns jsonb language plpgsql stable security definer set search_path = public, pg_temp
 as $$
 declare
   v_draft private.platform_page_builder_drafts%rowtype;
@@ -96,7 +96,7 @@ $$;
 create or replace function public.platform_page_builder_save_draft(
   p_business_id uuid, p_content jsonb, p_expected_version bigint, p_expected_published_at timestamptz
 )
-returns jsonb language plpgsql volatile security definer set search_path = public, private, pg_temp
+returns jsonb language plpgsql volatile security definer set search_path = public, pg_temp
 as $$
 declare
   v_draft private.platform_page_builder_drafts%rowtype;
@@ -150,7 +150,7 @@ $$;
 create or replace function public.platform_page_builder_publish_draft(
   p_business_id uuid, p_expected_version bigint
 )
-returns jsonb language plpgsql volatile security definer set search_path = public, private, pg_temp
+returns jsonb language plpgsql volatile security definer set search_path = public, pg_temp
 as $$
 declare
   v_draft private.platform_page_builder_drafts%rowtype;
@@ -215,7 +215,7 @@ $$;
 create or replace function public.platform_page_builder_restore_revision(
   p_business_id uuid, p_revision_id bigint, p_expected_version bigint
 )
-returns jsonb language plpgsql volatile security definer set search_path = public, private, pg_temp
+returns jsonb language plpgsql volatile security definer set search_path = public, pg_temp
 as $$
 declare
   v_snapshot jsonb;
@@ -252,7 +252,7 @@ $$;
 create or replace function public.platform_page_builder_discard_draft(
   p_business_id uuid, p_expected_version bigint
 )
-returns boolean language plpgsql volatile security definer set search_path = public, private, pg_temp
+returns boolean language plpgsql volatile security definer set search_path = public, pg_temp
 as $$
 declare
   v_version bigint;

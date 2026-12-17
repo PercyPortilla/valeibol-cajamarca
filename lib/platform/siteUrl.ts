@@ -11,6 +11,10 @@ function normalizeSiteUrl(value: string | undefined) {
 }
 
 export function resolveSiteUrl() {
+  if (process.env.VERCEL_ENV === "preview") {
+    const previewUrl = process.env.VERCEL_BRANCH_URL || process.env.VERCEL_URL;
+    if (previewUrl) return normalizeSiteUrl(`https://${previewUrl.replace(/\/$/, "")}`);
+  }
   const explicit = normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
   if (explicit) return explicit;
 

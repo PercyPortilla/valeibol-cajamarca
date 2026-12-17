@@ -8,12 +8,12 @@
 alter function public.platform_admin_team_attach(uuid,uuid,uuid,public.app_role,text)
   security definer;
 alter function public.platform_admin_team_attach(uuid,uuid,uuid,public.app_role,text)
-  set search_path = pg_catalog, public, auth, pg_temp;
+  set search_path = public, pg_temp;
 
 alter function public.platform_admin_team_link_email(uuid,uuid,text,public.app_role,text)
   security definer;
 alter function public.platform_admin_team_link_email(uuid,uuid,text,public.app_role,text)
-  set search_path = pg_catalog, public, auth, pg_temp;
+  set search_path = public, pg_temp;
 
 -- La cuenta creada con una contraseña provisional permanece inactiva: no puede
 -- acceder a los RPC del panel hasta sustituirla desde el flujo de activación.
@@ -22,7 +22,7 @@ create or replace function public.platform_admin_team_attach_pending(
   p_role public.app_role, p_display_name text default null
 )
 returns jsonb language plpgsql volatile security definer
-set search_path = pg_catalog, public, auth, pg_temp as $$
+set search_path = public, pg_temp as $$
 declare
   v_name text := nullif(btrim(p_display_name),'');
   v_existing public.profiles%rowtype;
@@ -68,7 +68,7 @@ create or replace function public.platform_admin_team_update(
   p_display_name text default null
 )
 returns jsonb language plpgsql volatile security definer
-set search_path = pg_catalog, public, auth, pg_temp as $$
+set search_path = public, pg_temp as $$
 declare
   v_primary uuid;
   v_current public.profiles%rowtype;
