@@ -14,7 +14,7 @@ type Profile = {
   user_id: string; business_id: string; role: Role;
   display_name: string | null; is_active: boolean; created_at: string;
 };
-const PROD = new URL(Deno.env.get("CAXAS_SITE_URL")?.trim() || "http://localhost:3000").origin;
+const PROD = new URL(Deno.env.get("CAXAS_SITE_URL")?.trim() || "https://caxas-sportcenter-git-base-nueva-jan1diaz-5594.vercel.app").origin;
 const ORIGINS = new Set([
   PROD,
   "http://localhost:3000", "http://127.0.0.1:3000",

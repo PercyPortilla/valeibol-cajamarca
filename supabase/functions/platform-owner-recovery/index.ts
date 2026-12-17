@@ -11,7 +11,7 @@ type RecoveryRow = {
   owner_user_id: string;
 };
 
-const PROD_ORIGIN = new URL(Deno.env.get("CAXAS_SITE_URL")?.trim() || "http://localhost:3000").origin;
+const PROD_ORIGIN = new URL(Deno.env.get("CAXAS_SITE_URL")?.trim() || "https://caxas-sportcenter-git-base-nueva-jan1diaz-5594.vercel.app").origin;
 // URL heredada permitida actualmente por Supabase Auth; conservar hasta actualizar su allowlist.
 const DEFAULT_INVITE_REDIRECT = `${PROD_ORIGIN}/admin/activar`;
 const ALLOWED_ORIGINS = new Set([
