@@ -60,11 +60,11 @@ export function HomeSportExperience({ sports, stats, sportCourtCounts }: Props) 
       <section className="platform-section platform-home-sports" id="deportes">
         <div className="shell">
           <div className="platform-section__heading">
-            <div><span className="eyebrow">ELIGE TU DISCIPLINA</span><h2>¿Qué quieres jugar?</h2><p>Selecciona un deporte para encontrar canchas disponibles.</p></div>
+            <div><h2>¿Qué quieres jugar?</h2><p>Selecciona un deporte para encontrar canchas disponibles.</p></div>
             <Link className="text-link" href="/buscar">Ver todas las canchas →</Link>
           </div>
           <div className="platform-sport-grid">
-            {sports.map((sport, index) => {
+            {sports.map((sport) => {
               const courtCount = sportCourtCounts[sport.slug] ?? 0;
               const active = sportSlug === sport.slug;
               return (
@@ -78,7 +78,6 @@ export function HomeSportExperience({ sports, stats, sportCourtCounts }: Props) 
                 >
                   <span className="platform-sport-card__emblem"><SportEmblem sportSlug={sport.slug} /></span>
                   <div>
-                    <span className="platform-sport-card__index">{String(index + 1).padStart(2, "0")} / DEPORTE</span>
                     <strong>{sport.name}</strong>
                     <small>{courtCount > 0 ? `${courtCount} ${courtCount === 1 ? "cancha disponible" : "canchas disponibles"}` : "Sin oferta activa todavía"}</small>
                   </div>

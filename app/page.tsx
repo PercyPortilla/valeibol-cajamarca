@@ -51,7 +51,7 @@ export default async function PlatformHomePage() {
         <section className="platform-section platform-home-featured" id="complejos">
           <div className="shell">
             <div className="platform-section__heading">
-              <div><span className="eyebrow">CANCHAS CON IDENTIDAD LOCAL</span><h2>Complejos disponibles</h2><p>Explora los espacios de Cajamarca, conoce sus instalaciones y contacta al negocio que elijas.</p></div>
+              <div><h2>Complejos disponibles</h2><p>Conoce las instalaciones, precios y horarios de cada complejo.</p></div>
             </div>
             <PlatformResults businesses={businesses} premium loadFailed={catalogResult.failed} retryHref="/" />
             {allBusinesses.length > businesses.length ? (
