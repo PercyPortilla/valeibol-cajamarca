@@ -53,18 +53,20 @@ test("interacciones 3D, fútbol/vóley, scroll y accesibilidad respetan movimien
 test("conserva servicios, galería, ubicación, reseñas y contacto del negocio", () => {
   assert.match(page, /getPublicSiteContent/);
   assert.match(page, /getPublicBusinessShowcase/);
-  assert.match(page, /googleMapsSearchHref\(displayVenues\[0\]\)/);
+  assert.match(page, /SAN_SEBASTIAN_MAP_HREF/);
+  assert.match(page, /SAN_SEBASTIAN_MAP_EMBED_HREF/);
   assert.match(page, /contentSections\.get\(sectionId\)/);
   assert.match(page, /<PublicReviewsSection/);
   assert.match(scene, /id="canchas"/);
   assert.match(scene, /id="contacto"/);
   assert.match(scene, /mapHref/);
+  assert.match(scene, /mapEmbedHref/);
   assert.match(scene, /whatsappHref/);
-  assert.match(scene, /ss-cinema-visit__address/);
+  assert.match(scene, /ss-cinema-map-card/);
   assert.match(scene, /Dirección por confirmar/);
 });
 
-test("ubicación correcta: el mapa utiliza dirección y ciudad, nunca una dirección fija antigua", () => {
+test("ubicación correcta: conserva la dirección publicada y el enlace exacto de Maps", () => {
   const venue = { address: "Jirón Silva Santisteban 1182", city: "Cajamarca", latitude: null, longitude: null };
   assert.equal(mapQuery(venue), "Jirón Silva Santisteban 1182, Cajamarca");
   const url = googleMapsSearchHref(venue);
@@ -72,5 +74,7 @@ test("ubicación correcta: el mapa utiliza dirección y ciudad, nunca una direcc
   const parsed = new URL(url);
   assert.equal(parsed.searchParams.get("query"), "Jirón Silva Santisteban 1182, Cajamarca");
   assert.match(page, /address=\{displayVenues\[0\]\?\.address \?\? null\}/);
+  assert.match(page, /https:\/\/maps\.app\.goo\.gl\/B9bKSB5uE6N2ZTHF9/);
+  assert.match(page, /-7\.164249,-78\.5113263/);
   assert.doesNotMatch(page + scene, /Prolongación Los Leones 460/);
 });

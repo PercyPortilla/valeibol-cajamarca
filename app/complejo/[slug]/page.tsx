@@ -28,6 +28,10 @@ import { SanSebastianCinematic } from "@/components/platform/SanSebastianCinemat
 
 type Params = Promise<{ slug: string }>;
 
+// Enlace compartido por el negocio y coordenadas verificadas en Google Maps.
+const SAN_SEBASTIAN_MAP_HREF = "https://maps.app.goo.gl/B9bKSB5uE6N2ZTHF9";
+const SAN_SEBASTIAN_MAP_EMBED_HREF = "https://www.google.com/maps?q=-7.164249,-78.5113263&z=18&output=embed";
+
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
   const catalogResult = await getPublicPlatformCatalogResult({ businessSlug: slug });
@@ -190,9 +194,10 @@ export default async function ComplexPage({ params }: { params: Params }) {
           businessName={business.name} businessSlug={business.slug}
           city={business.city} coverImageUrl={business.coverImageUrl}
           coverAltText={business.coverAltText ?? `Instalaciones de ${business.name}`}
-          logoUrl={business.logoUrl}
           address={displayVenues[0]?.address ?? null}
-          mapHref={displayVenues[0] ? googleMapsSearchHref(displayVenues[0]) : null}
+          mapHref={SAN_SEBASTIAN_MAP_HREF}
+          mapEmbedHref={SAN_SEBASTIAN_MAP_EMBED_HREF}
+          contactPhone={publicContact.phoneE164}
           whatsappHref={whatsappHref} courts={cinematicCourts}
         /> : <>
         <section

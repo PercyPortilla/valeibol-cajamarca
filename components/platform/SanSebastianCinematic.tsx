@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { Icon } from "@/components/ui/Icon";
 
 type Sport = { slug: string; name: string };
 type Court = {
@@ -19,9 +20,10 @@ type Props = {
   city: string | null;
   coverImageUrl: string | null;
   coverAltText: string;
-  logoUrl: string | null;
   address: string | null;
   mapHref: string | null;
+  mapEmbedHref: string | null;
+  contactPhone: string | null;
   whatsappHref: string | null;
   courts: Court[];
 };
@@ -54,8 +56,8 @@ function PitchArt({ sport }: { sport: "futbol" | "voley" }) {
 }
 
 export function SanSebastianCinematic({
-  businessName, businessSlug, city, coverImageUrl, coverAltText, logoUrl,
-  address, mapHref, whatsappHref, courts,
+  businessName, businessSlug, city, coverImageUrl, coverAltText,
+  address, mapHref, mapEmbedHref, contactPhone, whatsappHref, courts,
 }: Props) {
   const [sport, setSport] = useState<"futbol" | "voley">("futbol");
   const [activeIndex, setActiveIndex] = useState(0);
@@ -181,16 +183,27 @@ export function SanSebastianCinematic({
 
     <section className="ss-cinema-visit" id="contacto" aria-labelledby="ss-cinema-visit-title">
       <div className="shell ss-cinema-visit__grid" data-ss-reveal>
-        <div>
-          <h2 id="ss-cinema-visit-title">Ubicación y contacto</h2>
-          <address className="ss-cinema-visit__address">{address ?? "Dirección por confirmar"}{city ? <span> · {city}, Perú</span> : null}</address>
+        <div className="ss-cinema-visit__copy">
+          <p className="ss-cinema-visit__eyeline">Polideportivo San Sebastián · Cajamarca</p>
+          <h2 id="ss-cinema-visit-title">Ven a jugar con tu equipo</h2>
+          <p className="ss-cinema-visit__intro">Revisa los horarios de los dos campos y coordina tu turno directamente con el polideportivo.</p>
+          <div className="ss-cinema-visit__facts">
+            <div><span aria-hidden="true"><Icon name="location" size={20} /></span><p><small>Ubicación</small><strong>{address ?? "Dirección por confirmar"}{city ? `, ${city}` : ""}</strong></p></div>
+            {contactPhone ? <a href={`tel:${contactPhone}`}><span aria-hidden="true"><Icon name="phone" size={20} /></span><p><small>Teléfono</small><strong>{contactPhone}</strong></p></a> : null}
+            {whatsappHref ? <a href={whatsappHref} target="_blank" rel="noopener noreferrer"><span aria-hidden="true"><Icon name="whatsapp" size={20} /></span><p><small>WhatsApp</small><strong>Consulta disponibilidad</strong></p></a> : null}
+          </div>
           <div className="ss-cinema-visit__actions">
-            {mapHref ? <a className="ss-cinema-button ss-cinema-button--dark" href={mapHref} target="_blank" rel="noopener noreferrer">Cómo llegar <span aria-hidden="true">↗</span></a> : null}
-            {whatsappHref ? <a className="ss-cinema-button ss-cinema-button--line" href={whatsappHref} target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp <span aria-hidden="true">↗</span></a> : null}
+            <a className="ss-cinema-button ss-cinema-button--dark" href="#canchas">Ver horarios <span aria-hidden="true">→</span></a>
+            {mapHref ? <a className="ss-cinema-button ss-cinema-button--line" href={mapHref} target="_blank" rel="noopener noreferrer">Abrir en Google Maps <span aria-hidden="true">↗</span></a> : null}
           </div>
         </div>
-        <div className="ss-cinema-visit__seal" aria-hidden="true">
-          {logoUrl ? <Image src={logoUrl} alt="" width={145} height={145} /> : <span>SS</span>}
+        <div className="ss-cinema-map-card">
+          {mapEmbedHref ? <iframe src={mapEmbedHref} title={`Mapa de ${businessName} en Cajamarca`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /> : null}
+          <a className="ss-cinema-map-card__label" href={mapHref ?? undefined} target="_blank" rel="noopener noreferrer">
+            <span aria-hidden="true"><Icon name="location" size={20} /></span>
+            <p><strong>{businessName}</strong><small>{address ?? "Cajamarca"}</small></p>
+            <b aria-hidden="true">↗</b>
+          </a>
         </div>
       </div>
     </section>
