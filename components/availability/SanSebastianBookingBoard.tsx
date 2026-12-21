@@ -74,6 +74,7 @@ export function SanSebastianBookingBoard({
       ? `Hola, quisiera consultar cuándo estará disponible ${chosenCourt?.courtName} de ${businessName} para ${sport.name}. Me interesan ${durationHours} ${durationHours === 1 ? "hora" : "horas"}${preferredDate ? `, preferentemente el ${preferredDate}` : ""}. ¿Podrían informarme horarios y tarifas reales?`
       : null;
   const chatHref = details && contactPhoneE164 ? buildWhatsAppChatHref(contactPhoneE164, details) : null;
+  const contactStatus = contactPhoneE164 ? "Coordinación directa por WhatsApp" : "Contacto del negocio por configurar";
   const availableCount = !pendingCourt && day
     ? day.slots.filter((slot) => slot.status === "available" &&
         !isPastLocalStart(slot.date, slot.start, operationalCourt!.timezone) &&
@@ -89,10 +90,10 @@ export function SanSebastianBookingBoard({
       !!consecutiveAvailableEnd(date.slots, slot.start, durationMinutes)).length;
   }
 
-  return <div className="ss-booking-board" aria-label="Pizarra de horarios de San Sebastián">
+  return <div className="ss-booking-board" aria-label="Pizarra de horarios de San Sebastián" data-contact-ready={contactPhoneE164 ? "true" : "false"}>
     <div className="ss-booking-board__top">
       <div><h3>La pizarra de San Sebastián</h3><p>Tu cancha, tu deporte, tu próximo partido. Elige cómo quieres jugar.</p></div>
-      <span className="ss-booking-board__tag"><span className="ss-booking-board__tag-dot" aria-hidden="true" /> Coordinación directa por WhatsApp</span>
+      <span className="ss-booking-board__tag"><span className="ss-booking-board__tag-dot" aria-hidden="true" /> {contactStatus}</span>
     </div>
     <div className="ss-booking-board__progress" aria-label="Pasos de la consulta">
       {["Cancha", "Deporte", "Duración", "Horario"].map((step, index) => <div key={step}
@@ -203,6 +204,6 @@ export function SanSebastianBookingBoard({
           : <span className="ss-booking-board__cta ss-booking-board__cta--disabled" aria-disabled="true">{!contactPhoneE164 ? "WhatsApp no configurado" : "Elige un horario libre"}</span>}
       </div>
     </>
-    <p className="ss-booking-board__disclaimer">Horarios sujetos a confirmación del negocio. Esta consulta no bloquea el campo ni crea una reserva o pago automático.</p>
+    <p className="ss-booking-board__disclaimer">Los horarios están sujetos a confirmación del negocio. Esta consulta no bloquea el campo ni crea una reserva o pago automático.</p>
   </div>;
 }

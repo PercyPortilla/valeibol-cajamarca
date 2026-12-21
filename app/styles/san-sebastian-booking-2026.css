@@ -161,6 +161,8 @@
 .ss-booking-board__top p { color: #dcf1d0; margin-top: 8px; max-width: 58ch; line-height: 1.5; }
 .ss-booking-board__tag { display: inline-flex; align-items: center; gap: 9px; background: rgba(246, 255, 229, .11); border: 1px solid rgba(203, 239, 159, .26); color: #ecffce; }
 .ss-booking-board__tag-dot { display: inline-block; width: 7px; height: 7px; background: #c7ef70; border-radius: 50%; box-shadow: 0 0 0 4px rgba(199, 239, 112, .12); }
+.ss-booking-board[data-contact-ready="false"] .ss-booking-board__tag { border-color: rgba(246, 255, 229, .21); color: #edf2e9; }
+.ss-booking-board[data-contact-ready="false"] .ss-booking-board__tag-dot { background: #d8dfd4; box-shadow: 0 0 0 4px rgba(216, 223, 212, .12); }
 .ss-booking-board__choices { background: #fff; padding-block: 28px; }
 .ss-booking-board__choice legend { font-size: 13px; font-weight: 820; margin-bottom: 13px; color: #1a4128; }
 .ss-booking-board__choice:first-child .ss-booking-board__buttons { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
@@ -265,6 +267,7 @@
 .ss-booking-board__unconfigured strong { font-size: 17px; }
 .ss-booking-board__unconfigured p { margin: 0; max-width: 52ch; font-size: 13px; line-height: 1.6; color: #526b56; }
 .ss-booking-board__summary { border-top: 1px solid rgba(179, 231, 110, .24); }
+.ss-booking-board__disclaimer { border-top: 1px solid #dce7d7; }
 .tenant-reservation .ss-booking-board__cta {
   display: inline-flex; align-items: center; gap: 16px;
   box-shadow: 0 7px 18px rgba(0, 0, 0, .11);
