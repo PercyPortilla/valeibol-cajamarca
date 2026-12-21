@@ -8,6 +8,14 @@ import { businessTodayDateKey } from "../../../lib/availability.ts";
 import { formatMoney } from "../../../lib/admin/reservations.ts";
 import { createPhase7Repository } from "../../../lib/data/phase7Service.ts";
 import { getAdminBusinessStructure } from "../../../lib/data/inventoryService.ts";
+import { createAdminOperationsRepository } from "../../../lib/data/adminOperationsService.ts";
+import type { AdminScheduleEntry } from "../../../lib/admin/schedule.ts";
+
+type TodayEntry = { courtName: string; entry: AdminScheduleEntry };
+
+function timeInBusiness(iso: string, timezone: string) {
+  return new Intl.DateTimeFormat("es-PE", { timeZone: timezone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(iso));
+}
 
 export default async function AdminDashboardPage() {
   const context = await requireAdminContext();
@@ -15,6 +23,7 @@ export default async function AdminDashboardPage() {
   const monthFrom = `${today.slice(0, 7)}-01`;
   let metrics = null;
   let setup = null;
+  let todayEntries: TodayEntry[] = [];
   try {
     metrics = await createPhase7Repository({ local: isLocalDevAdminUserId(context.userId) }).getOperationalMetrics(monthFrom, today);
   } catch {
@@ -23,25 +32,46 @@ export default async function AdminDashboardPage() {
   if (!isLocalDevAdminUserId(context.userId) && context.role !== "staff") {
     try { setup = await getAdminBusinessStructure(); } catch { /* El panel conserva accesos seguros sin esta RPC. */ }
   }
+  try {
+    const schedule = await createAdminOperationsRepository({ local: isLocalDevAdminUserId(context.userId) }).getSchedule(today, today, context.timezone);
+    todayEntries = schedule.courts.flatMap((court) => (court.days[0]?.entries ?? []).map((entry) => ({ courtName: court.courtName, entry })))
+      .filter(({ entry }) => entry.entryKind === "block" ? entry.status === "active" : entry.status === "pending" || entry.status === "confirmed")
+      .sort((left, right) => left.entry.startAt.localeCompare(right.entry.startAt));
+  } catch {
+    // El resumen conserva sus accesos incluso si la agenda no está disponible.
+  }
+  const pendingToday = todayEntries.filter(({ entry }) => entry.entryKind === "reservation" && entry.status === "pending").length;
+  const schedulePreview = todayEntries.slice(0, 5);
 
   return (
     <>
       <header className="admin-topbar">
         <div>
-          <span className="eyebrow">TU PANEL / {context.businessName}</span>
-          <h1>¿Qué necesitas hacer hoy?</h1>
-          <p className="admin-subtitle">Gestiona las canchas y reservas de {context.businessName} desde aquí. Los importes muestran valor de reservas, no dinero cobrado.</p>
+          <span className="eyebrow">CENTRO DE CONTROL / {context.businessName}</span>
+          <h1>Tu operación, bajo control.</h1>
+          <p className="admin-subtitle">Agenda, reservas y acciones importantes del día en un solo lugar.</p>
         </div>
         <Badge tone="success">{context.roleLabel}</Badge>
       </header>
 
-      <section className="admin-start-panel" aria-label="Accesos principales">
-        <div><span className="eyebrow">ACCESOS PRINCIPALES</span><h2>Las tareas importantes, a un clic.</h2>
-          <p>La pizarra y las reservas conservan las funciones de operación de Valeibol, con datos exclusivos de tu negocio.</p></div>
-        <div className="admin-start-panel__links">
-          <Link className="button button--primary" href="/admin/disponibilidad">Abrir pizarra semanal ↗</Link>
-          <Link className="button button--secondary" href="/admin/reservas">Gestionar reservas ↗</Link>
-          {context.role !== "staff" ? <Link className="button button--secondary" href="/admin/centro">Configurar y diseñar negocio ↗</Link> : null}
+      <section className="admin-command" aria-label="Operación de hoy">
+        <div className="admin-command__intro">
+          <span className="eyebrow">OPERACIÓN DE HOY</span><h2>Agenda de {context.businessName}</h2>
+          <p>{pendingToday ? `Tienes ${pendingToday} solicitud${pendingToday === 1 ? "" : "es"} pendiente${pendingToday === 1 ? "" : "s"} por revisar.` : "No tienes solicitudes pendientes por revisar."}</p>
+          <div className="admin-command__actions">
+            <Link className="button button--primary" href={`/admin/disponibilidad?day=${today}`}>Abrir agenda de hoy <span>→</span></Link>
+            <Link className="button button--secondary" href="/admin/reservas">Nueva / gestionar reserva</Link>
+          </div>
+        </div>
+        <div className="admin-command__agenda">
+          <div className="admin-command__agenda-heading"><span>HOY</span><Link href={`/admin/disponibilidad?day=${today}`}>Ver agenda completa →</Link></div>
+          {schedulePreview.length ? <div className="admin-command__agenda-list">{schedulePreview.map(({ courtName, entry }) => (
+            <div key={`${courtName}-${entry.id}`}>
+              <time>{timeInBusiness(entry.startAt, context.timezone)}</time>
+              <span><strong>{courtName}</strong><small>{entry.entryKind === "block" ? "Horario bloqueado" : entry.customerName ?? "Reserva sin nombre"}</small></span>
+              <b className={entry.entryKind === "block" ? "is-blocked" : entry.status === "pending" ? "is-pending" : "is-confirmed"}>{entry.entryKind === "block" ? "Bloqueo" : entry.status === "pending" ? "Pendiente" : "Confirmada"}</b>
+            </div>
+          ))}</div> : <div className="admin-command__empty"><strong>La agenda está despejada.</strong><span>Crea una reserva manual o revisa los horarios publicados.</span></div>}
         </div>
       </section>
       {setup?.configurationStatus === "provisional" && context.role !== "staff" ? (
@@ -52,21 +82,21 @@ export default async function AdminDashboardPage() {
       ) : null}
 
       {metrics ? (
-        <div className="admin-status-grid phase7-summary-grid">
-          <Card className="admin-status-card"><span className="metric-label">Valor confirmado · mes</span><strong>{formatMoney(metrics.confirmedValue, metrics.currency)}</strong><small>No equivale a cobro recibido.</small></Card>
-          <Card className="admin-status-card"><span className="metric-label">Valor completado · mes</span><strong>{formatMoney(metrics.completedValue, metrics.currency)}</strong><small>Reservas completed; no acredita cobro recibido.</small></Card>
-          <Card className="admin-status-card"><span className="metric-label">Horas reservadas · mes</span><strong>{metrics.reservedHours.toFixed(1)} h</strong><small>Confirmed + completed.</small></Card>
-          <Card className="admin-status-card"><span className="metric-label">Ocupación de agenda · mes</span><strong>{metrics.occupancyPercent.toFixed(1)}%</strong><small>Incluye intervalos que bloquean agenda.</small></Card>
+        <div className="admin-status-grid phase7-summary-grid admin-kpi-grid">
+          <Card className="admin-status-card"><span className="metric-label">Solicitudes pendientes</span><strong>{metrics.pendingCount}</strong><small>Requieren una decisión.</small></Card>
+          <Card className="admin-status-card"><span className="metric-label">Horas reservadas · mes</span><strong>{metrics.reservedHours.toFixed(1)} h</strong><small>Confirmadas y completadas.</small></Card>
+          <Card className="admin-status-card"><span className="metric-label">Ocupación · mes</span><strong>{metrics.occupancyPercent.toFixed(1)}%</strong><small>Sobre la capacidad configurada.</small></Card>
+          <Card className="admin-status-card"><span className="metric-label">Valor de reservas · mes</span><strong>{formatMoney(metrics.confirmedValue + metrics.completedValue, metrics.currency)}</strong><small>No equivale a dinero cobrado.</small></Card>
         </div>
       ) : (
         <Card className="admin-status-card"><span className="metric-label">Resumen</span><strong>No disponible</strong><small>No pudimos cargar las métricas operativas en este momento.</small></Card>
       )}
 
-      <div className="admin-dashboard-actions phase7-dashboard-actions">
-        <Card className="admin-board admin-readonly-callout"><div><Badge tone="success">Operativa</Badge><h2>Pizarra semanal</h2><p>Agenda, pending, confirmaciones, cancelaciones y bloqueos.</p></div><Link className="button button--primary" href="/admin/disponibilidad">Abrir pizarra</Link></Card>
-        <Card className="admin-board admin-readonly-callout"><div><Badge tone="info">Clientes</Badge><h2>Clientes</h2><p>Datos privados, historial y agregados derivados de reservas reales.</p></div><Link className="button button--secondary" href="/admin/clientes">Ver clientes</Link></Card>
-        <Card className="admin-board admin-readonly-callout"><div><Badge tone="info">Precios</Badge><h2>Precios</h2><p>Tarifas vigentes/versionadas. {canPerformPhase7Operation(context.role, "manage_pricing") ? "Tu rol puede administrar vigencias." : "Tu rol mantiene permisos limitados."}</p></div><Link className="button button--secondary" href="/admin/precios">Ver precios</Link></Card>
-        <Card className="admin-board admin-readonly-callout"><div><Badge tone="info">Operativo</Badge><h2>Actividad y valor</h2><p>Métricas por periodo con semántica operativa rigurosa.</p></div><Link className="button button--secondary" href="/admin/ingresos">Ver actividad</Link></Card>
+      <div className="admin-dashboard-actions phase7-dashboard-actions admin-next-actions">
+        <Card className="admin-board admin-readonly-callout"><div><Badge tone="success">AGENDA</Badge><h2>Planifica la semana</h2><p>Bloquea horas, registra reservas manuales y confirma solicitudes.</p></div><Link className="button button--primary" href="/admin/disponibilidad">Abrir agenda</Link></Card>
+        <Card className="admin-board admin-readonly-callout"><div><Badge tone="info">CLIENTES</Badge><h2>Revisa el historial</h2><p>Encuentra clientes, sus reservas y su actividad real.</p></div><Link className="button button--secondary" href="/admin/clientes">Ver clientes</Link></Card>
+        <Card className="admin-board admin-readonly-callout"><div><Badge tone="info">NEGOCIO</Badge><h2>Actualiza tarifas</h2><p>{canPerformPhase7Operation(context.role, "manage_pricing") ? "Programa precios vigentes para cada cancha." : "Consulta las tarifas vigentes de tus canchas."}</p></div><Link className="button button--secondary" href="/admin/precios">Administrar precios</Link></Card>
+        <Card className="admin-board admin-readonly-callout"><div><Badge tone="info">RENDIMIENTO</Badge><h2>Entiende tu ocupación</h2><p>Revisa reservas, horas y valor operativo por periodo.</p></div><Link className="button button--secondary" href="/admin/ingresos">Ver rendimiento</Link></Card>
       </div>
     </>
   );
