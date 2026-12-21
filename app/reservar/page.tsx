@@ -14,6 +14,8 @@ import { themeCssVariables } from "@/lib/siteContent";
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 
+const SAN_SEBASTIAN_LOGO_URL = "/images/san-sebastian-logo.webp";
+
 export const metadata: Metadata = {
   title: "Consultar horarios por WhatsApp",
   robots: { index: false, follow: true },
@@ -85,12 +87,14 @@ export default async function ReservationPage({ searchParams }: { searchParams: 
     getPublicSiteContent(selectedCourt.businessSlug),
   ]);
   const consultationChannel = publicContact.phoneE164 ? "por WhatsApp" : "directamente con el negocio";
+  const siteLogoUrl = isSanSebastian ? SAN_SEBASTIAN_LOGO_URL : selectedCourt.logoUrl;
 
   return (
     <div className="platform-page site-theme platform-public-premium platform-public-premium--reservation tenant-reservation"
       style={themeCssVariables(siteContent.theme) as CSSProperties} data-business-slug={selectedCourt.businessSlug}>
       <BusinessSiteHeader businessName={selectedCourt.businessName} businessSlug={selectedCourt.businessSlug}
-        logoUrl={selectedCourt.logoUrl} sports={sportNames} reservation />
+        logoUrl={siteLogoUrl} sports={sportNames} reservation contactPhone={publicContact.phoneE164}
+        primaryLabel="Volver al complejo" />
       <main id="platform-main" tabIndex={-1}>
         <section className="platform-reservation-hero">
           <div className="shell platform-reservation-hero__grid">
@@ -136,7 +140,7 @@ export default async function ReservationPage({ searchParams }: { searchParams: 
         </section>
       </main>
       <BusinessSiteFooter businessName={selectedCourt.businessName} businessSlug={selectedCourt.businessSlug}
-        logoUrl={selectedCourt.logoUrl} sports={sportNames} />
+        logoUrl={siteLogoUrl} sports={sportNames} />
     </div>
   );
 }

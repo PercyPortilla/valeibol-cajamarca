@@ -191,7 +191,8 @@ export default async function ComplexPage({ params }: { params: Params }) {
         <StructuredData data={buildBusinessJsonLd(business)} />
         <BusinessSiteHeader businessName={business.name} businessSlug={business.slug} logoUrl={isSanSebastian ? SAN_SEBASTIAN_LOGO_URL : business.logoUrl}
           sports={sportNames} hasServices={services.length > 0} hasGallery={galleryItems.length > 0}
-          contactPhone={isSanSebastian ? publicContact.phoneE164 : null} primaryLabel={isSanSebastian ? "Reservar ahora" : undefined} />
+          contactPhone={isSanSebastian ? publicContact.phoneE164 : null} primaryLabel={isSanSebastian ? "Reservar ahora" : undefined}
+          sportsLanding={isSanSebastian} />
         <main id="platform-main" tabIndex={-1}>
         {isSanSebastian ? <SanSebastianCinematic
           businessName={business.name} businessSlug={business.slug}

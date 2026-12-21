@@ -110,8 +110,8 @@ export function SanSebastianCinematic({
       <div className="shell ss-cinema-hero__content">
         <div className="ss-cinema-hero__copy">
           <div className="ss-cinema-hero__eyeline">{city ?? "Cajamarca"}, Perú</div>
-          <h1 id="ss-cinema-title">El partido empieza aquí.</h1>
-          <p>{businessName}: consulta los campos de fútbol y vóley y organiza tu próxima jugada.</p>
+          <h1 id="ss-cinema-title">El partido empieza <em>aquí.</em></h1>
+          <p>Canchas de fútbol y vóley para organizar tu próximo partido con amigos.</p>
           {!coverImageUrl ? <div className="ss-cinema-hero__sport-picker">{sportSelector}</div> : null}
           <div className="ss-cinema-hero__actions">
             <a className="ss-cinema-button ss-cinema-button--primary" href="#canchas">Explorar los campos <span aria-hidden="true">↗</span></a>
@@ -121,6 +121,15 @@ export function SanSebastianCinematic({
         <figure className="ss-cinema-hero__visual" id={!coverImageUrl ? "experiencia" : undefined}>
           {coverImageUrl ? <Image className="ss-cinema-hero__photo" src={coverImageUrl} alt={coverAltText} fill sizes="(max-width: 700px) 100vw, 52vw" priority /> : <><PitchArt sport={sport} /><figcaption>Representación gráfica de la cancha</figcaption></>}
         </figure>
+      </div>
+    </section>
+
+    <section className="ss-cinema-proof" aria-label="Información principal">
+      <div className="shell ss-cinema-proof__grid">
+        <div><span><Icon name="court" size={25} /></span><p><strong>Dos campos</strong><small>Elige Campo 1 o Campo 2</small></p></div>
+        <div><span><Icon name="ball" size={25} /></span><p><strong>Fútbol y vóley</strong><small>Organiza el deporte que prefieras</small></p></div>
+        <div><span><Icon name="clock" size={25} /></span><p><strong>De 08:00 a 23:00</strong><small>Atención de lunes a domingo</small></p></div>
+        <div><span><Icon name="whatsapp" size={25} /></span><p><strong>Consulta directa</strong><small>Coordina tu turno por WhatsApp</small></p></div>
       </div>
     </section>
 

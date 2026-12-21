@@ -202,6 +202,46 @@
 .ss-cinema-world .platform-service-card p { color: #526650; font-size: 13px; line-height: 1.5; }
 .ss-cinema-world :is(a,button):focus-visible { outline: 3px solid var(--ss-lime); outline-offset: 3px; }
 
+/* Dirección de arte propia de San Sebastián: referencia deportiva nocturna, no plantilla genérica. */
+.ss-cinema-world { background: #061b12; }
+.ss-cinema-world .business-site-header__nav { gap: 13px; }
+.ss-cinema-world .business-site-header__nav > a:not(.business-site-header__primary):not(.business-site-header__phone) { font-size: 12px; }
+.ss-cinema-world .ss-cinema-hero { position: relative; overflow: hidden; min-height: 518px; background: linear-gradient(105deg,#03170f 0%,#08281a 48%,#0b251b 100%); }
+.ss-cinema-world .ss-cinema-hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg,rgba(3,23,15,.98) 0%,rgba(4,26,16,.93) 36%,rgba(4,26,16,.24) 68%,rgba(4,26,16,.10)); }
+.ss-cinema-world .ss-cinema-hero__content { position: relative; z-index: 1; min-height: 518px; grid-template-columns: minmax(330px,.86fr) minmax(0,1.14fr); gap: 0; padding-block: 0; }
+.ss-cinema-world .ss-cinema-hero__copy { position: relative; z-index: 2; align-self: center; padding: 54px 0; }
+.ss-cinema-world .ss-cinema-hero__eyeline { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid rgba(187,227,94,.42); border-radius: 999px; color: #f1ffd5; background: rgba(11,49,27,.64); }
+.ss-cinema-world .ss-cinema-hero__eyeline::before { content: "●"; color: #b4e540; font-size: 10px; }
+.ss-cinema-world .ss-cinema-hero h1 { max-width: 8.5ch; font-size: clamp(52px,6vw,84px); line-height: .94; margin-block: 20px; }
+.ss-cinema-world .ss-cinema-hero h1 em { color: #b4e540; font-style: normal; text-shadow: 0 2px 0 #426f1d; }
+.ss-cinema-world .ss-cinema-hero__copy > p { max-width: 43ch; color: #d4e2cb; font-size: 17px; }
+.ss-cinema-world .ss-cinema-hero__actions { gap: 12px; }
+.ss-cinema-world .ss-cinema-hero__actions .ss-cinema-button--primary { color: #0b2918; background: #b4e540; border-color: #b4e540; }
+.ss-cinema-world .ss-cinema-hero__visual { align-self: stretch; width: calc(100% + 72px); min-height: 518px; aspect-ratio: auto; border: 0; border-radius: 0; background: #102a1c; clip-path: polygon(13% 0,100% 0,100% 100%,0 100%); }
+.ss-cinema-world .ss-cinema-hero__visual .ss-cinema-hero__photo { object-position: 50% 38%; filter: saturate(.92) contrast(1.05) brightness(.82); }
+.ss-cinema-world .ss-cinema-hero__visual::after { right: 20px; bottom: 20px; }
+.ss-cinema-world .ss-cinema-proof { position: relative; z-index: 3; margin-top: -47px; padding-bottom: 58px; background: linear-gradient(#061b12 0 48px,#061b12 48px); }
+.ss-cinema-world .ss-cinema-proof__grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); overflow: hidden; border: 1px solid rgba(185,224,104,.25); border-radius: 15px; background: rgba(9,42,25,.96); box-shadow: 0 18px 40px rgba(0,0,0,.22); }
+.ss-cinema-world .ss-cinema-proof__grid > div { display: grid; grid-template-columns: 42px minmax(0,1fr); align-items: center; gap: 12px; min-height: 92px; padding: 16px 18px; border-right: 1px solid rgba(185,224,104,.16); }
+.ss-cinema-world .ss-cinema-proof__grid > div:last-child { border-right: 0; }
+.ss-cinema-world .ss-cinema-proof__grid > div > span { color: #b4e540; }
+.ss-cinema-world .ss-cinema-proof__grid p { display: grid; gap: 4px; margin: 0; }
+.ss-cinema-world .ss-cinema-proof__grid strong { color: #f7fff1; font-size: 14px; }
+.ss-cinema-world .ss-cinema-proof__grid small { color: #bcd0b9; font-size: 11px; line-height: 1.35; }
+
+/* La agenda conserva exactamente el mismo escudo, paleta y jerarquía de la página pública. */
+.tenant-reservation[data-business-slug="polideportivo-san-sebastian"] { background: #061b12; }
+.tenant-reservation[data-business-slug="polideportivo-san-sebastian"] .business-site-header { background: #071b12; border-bottom-color: rgba(180,229,64,.24); }
+.tenant-reservation[data-business-slug="polideportivo-san-sebastian"] .business-site-header__logo { width: 66px; height: 66px; border-radius: 50%; border-color: #a9d543; background: #071b12; }
+.tenant-reservation[data-business-slug="polideportivo-san-sebastian"] .business-site-header__logo img { object-fit: cover; }
+.tenant-reservation[data-business-slug="polideportivo-san-sebastian"] .business-site-header__phone { border-color: rgba(169,213,67,.42); border-radius: 999px; color: #f3f7eb; }
+.tenant-reservation[data-business-slug="polideportivo-san-sebastian"] .business-site-header__phone::before { content: "WhatsApp"; margin-right: 7px; color: #a9d543; font-size: 10px; font-weight: 800; }
+.tenant-reservation[data-business-slug="polideportivo-san-sebastian"] .platform-reservation-hero { position: relative; isolation: isolate; padding-block: 58px 52px; background: radial-gradient(circle at 78% 0%,rgba(180,229,64,.2),transparent 32%),linear-gradient(115deg,#041c12,#0b3420); }
+.tenant-reservation[data-business-slug="polideportivo-san-sebastian"] .platform-reservation-hero::after { content: ""; position: absolute; z-index: -1; inset: auto 6% 0 auto; width: min(50vw,560px); height: 100%; opacity: .17; background: url('/images/san-sebastian-voley-real.webp') center 37%/cover; clip-path: polygon(28% 0,100% 0,100% 100%,0 100%); }
+.tenant-reservation[data-business-slug="polideportivo-san-sebastian"] .platform-reservation-hero h1 { color: #f5fff0; max-width: 12ch; }
+.tenant-reservation[data-business-slug="polideportivo-san-sebastian"] .platform-reservation-hero__lead { color: #b4e540; font-weight: 800; }
+.tenant-reservation[data-business-slug="polideportivo-san-sebastian"] .platform-reservation-section { background: #edf4e8; }
+
 /* Other configured business pages: quieter typography and panels, retaining tenant variables. */
 .platform-public-premium--complex:not(.ss-cinema-world) .platform-complex-title-row h1 { font-weight: 740; letter-spacing: -.045em; line-height: 1.06; }
 .platform-public-premium--complex:not(.ss-cinema-world) .platform-complex-hero__copy { box-shadow: none; border-radius: 12px; }
@@ -259,6 +299,16 @@
   .ss-cinema-world .platform-section--tenant-content { padding-block: 36px; }
   .ss-cinema-world .platform-service-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .ss-cinema-world .platform-service-card { min-height: 170px; padding: 18px 14px; }
+  .ss-cinema-world .ss-cinema-hero,.ss-cinema-world .ss-cinema-hero__content { min-height: 0; }
+  .ss-cinema-world .ss-cinema-hero__content { grid-template-columns: minmax(0,1fr); padding-block: 38px 0; }
+  .ss-cinema-world .ss-cinema-hero__copy { padding: 0 0 28px; }
+  .ss-cinema-world .ss-cinema-hero h1 { max-width: 9ch; }
+  .ss-cinema-world .ss-cinema-hero__visual { width: 100%; min-height: 300px; clip-path: none; }
+  .ss-cinema-world .ss-cinema-proof { margin-top: 0; padding: 0 0 32px; }
+  .ss-cinema-world .ss-cinema-proof__grid { grid-template-columns: repeat(2,minmax(0,1fr)); border-radius: 0; }
+  .ss-cinema-world .ss-cinema-proof__grid > div { min-height: 82px; padding: 14px 11px; }
+  .ss-cinema-world .ss-cinema-proof__grid > div:nth-child(2) { border-right: 0; }
+  .tenant-reservation[data-business-slug="polideportivo-san-sebastian"] .business-site-header__phone { display: none; }
 }
 @media (max-width: 375px) {
   .platform-home .platform-home-hero--editorial .platform-home-search { grid-template-columns: minmax(0,1fr); }

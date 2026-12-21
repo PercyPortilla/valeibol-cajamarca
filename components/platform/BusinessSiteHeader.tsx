@@ -11,12 +11,13 @@ type Props = {
   reservation?: boolean;
   contactPhone?: string | null;
   primaryLabel?: string;
+  sportsLanding?: boolean;
 };
 
 /** Identidad exclusiva de la página hija: no incorpora el logo ni menú de CAXAS. */
 export function BusinessSiteHeader({
   businessName, businessSlug, logoUrl, sports = [], hasServices = false, hasGallery = false, reservation = false,
-  contactPhone = null, primaryLabel,
+  contactPhone = null, primaryLabel, sportsLanding = false,
 }: Props) {
   const root = `/complejo/${encodeURIComponent(businessSlug)}`;
   return (
@@ -32,10 +33,18 @@ export function BusinessSiteHeader({
           </span>
         </Link>
         <nav aria-label={`Secciones de ${businessName}`} className="business-site-header__nav">
-          <Link href={`${root}#canchas`}>Campos</Link>
-          {!reservation && hasServices ? <a href="#servicios">Servicios</a> : null}
-          {!reservation && hasGallery ? <a href="#galeria">Galería</a> : null}
-          {!reservation && contactPhone ? <a className="business-site-header__phone" href={`tel:${contactPhone}`}>{contactPhone.replace(/^\+51/, "")} </a> : null}
+          {sportsLanding && !reservation ? <>
+            <Link href={root}>Inicio</Link>
+            <a href="#canchas">Canchas</a>
+            <Link href={`/reservar?negocio=${encodeURIComponent(businessSlug)}`}>Reservas</Link>
+            <a href="#servicios">Tarifas y servicios</a>
+            <a href="#contacto">Contacto</a>
+          </> : <>
+            <Link href={`${root}#canchas`}>Campos</Link>
+            {!reservation && hasServices ? <a href="#servicios">Servicios</a> : null}
+            {!reservation && hasGallery ? <a href="#galeria">Galería</a> : null}
+          </>}
+          {contactPhone ? <a className="business-site-header__phone" href={`tel:${contactPhone}`}>{contactPhone.replace(/^\+51/, "")}</a> : null}
           <Link className="business-site-header__primary" href={reservation ? root : `/reservar?negocio=${encodeURIComponent(businessSlug)}`}>
             {reservation ? "Volver al complejo" : primaryLabel ?? "Consultar horarios"} <span aria-hidden="true">↗</span>
           </Link>
