@@ -133,17 +133,31 @@ export function SanSebastianCinematic({
       </div>
     </section>
 
-    {coverImageUrl ? <section className="ss-cinema-sports" id="experiencia" aria-labelledby="ss-cinema-sports-title">
-      <div className="shell ss-cinema-sports__grid">
-        <div className="ss-cinema-sports__copy" data-ss-reveal>
-          <h2 id="ss-cinema-sports-title">Fútbol y vóley</h2>
-          <p>Cambia de deporte para ver la representación de la cancha.</p>
-          {sportSelector}
-          <small>Representación gráfica del deporte, no un plano de dimensiones reales.</small>
+    {coverImageUrl ? <section className="ss-cinema-sports ss-cinema-sports--cards" id="experiencia" aria-labelledby="ss-cinema-sports-title">
+      <div className="shell">
+        <header className="ss-cinema-sports__heading" data-ss-reveal>
+          <p>POLIDEPORTIVO SAN SEBASTIÁN</p>
+          <h2 id="ss-cinema-sports-title">Dos canchas. <em>Un solo lugar para competir.</em></h2>
+          <span>Escoge tu deporte, revisa los horarios disponibles y reserva tu turno.</span>
+        </header>
+        <div className="ss-cinema-sports__cards" data-ss-reveal>
+          {sportChoices.map((option) => {
+            const sportName = option.label;
+            const imageSrc = option.slug === "voley" ? "/images/san-sebastian-voley-real.webp" : coverImageUrl;
+            const matchingCourt = courts.find((court) => court.sports.some((entry) => entry.slug === option.slug));
+            const href = matchingCourt
+              ? `${reservationRoot}&cancha=${encodeURIComponent(matchingCourt.id)}&deporte=${encodeURIComponent(option.slug)}`
+              : `${reservationRoot}&deporte=${encodeURIComponent(option.slug)}`;
+            return <Link className="ss-cinema-sport-card" href={href} key={option.slug}>
+              <Image src={imageSrc} alt={`Cancha de ${sportName} en ${businessName}`} fill sizes="(max-width: 700px) 100vw, 50vw" />
+              <span className="ss-cinema-sport-card__shade" aria-hidden="true" />
+              <span className="ss-cinema-sport-card__top"><Icon name={option.slug === "futbol" ? "ball" : "court"} size={25} /> {sportName}</span>
+              <span className="ss-cinema-sport-card__bottom"><span><b>Desde S/30</b><small>Ver horarios</small></span><i aria-hidden="true">→</i></span>
+            </Link>;
+          })}
         </div>
-        <div className="ss-cinema-sports__visual" data-ss-reveal>
-          <div className="ss-cinema-sports__glow" aria-hidden="true" />
-          <PitchArt sport={sport} />
+        <div className="ss-cinema-sports__action" data-ss-reveal>
+          <Link className="ss-cinema-button ss-cinema-button--primary" href={reservationRoot}>Reservar ahora <span aria-hidden="true">→</span></Link>
         </div>
       </div>
     </section> : null}
