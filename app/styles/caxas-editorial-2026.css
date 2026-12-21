@@ -123,6 +123,14 @@
 
 /* San Sebastián: light lime pitch lines on its own forest-green identity. */
 .ss-cinema-world { --ss-editorial-bg: #11291d; --ss-editorial-deep: #0d2117; --ss-editorial-board: #173a28; --ss-editorial-ink: #f3f7eb; --ss-editorial-muted: #c3d5bf; --ss-editorial-line: #41634a; --ss-editorial-paper: #f1f5e9; --ss-editorial-dark: #163725; --ss-editorial-caption: #102d1fdc; }
+.ss-cinema-world .business-site-header { background: #071b12; border-bottom-color: rgba(171,211,64,.22); box-shadow: none; }
+.ss-cinema-world .business-site-header__inner { min-height: 82px; }
+.ss-cinema-world .business-site-header__logo { width: 66px; height: 66px; border: 2px solid #a9d543; border-radius: 50%; background: #071b12; box-shadow: 0 0 0 4px rgba(169,213,67,.12); }
+.ss-cinema-world .business-site-header__logo img { object-fit: cover; }
+.ss-cinema-world .business-site-header__identity small { color: #c6d7bb; letter-spacing: .02em; text-transform: none; }
+.ss-cinema-world .business-site-header__phone { padding: 9px 13px; border: 1px solid rgba(169,213,67,.42); border-radius: 999px; color: #f3f7eb; }
+.ss-cinema-world .business-site-header__phone::before { content: "WhatsApp"; margin-right: 7px; color: #a9d543; font-size: 10px; font-weight: 800; }
+.ss-cinema-world .business-site-header__nav .business-site-header__primary { background: #a9d543; color: #092919; box-shadow: none; }
 .ss-cinema-world .ss-cinema-hero { min-height: 0; background: var(--ss-editorial-bg); }
 .ss-cinema-world .ss-cinema-hero::before { content: none; }
 .ss-cinema-world .ss-cinema-hero__content { min-height: 0; display: grid; grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr); gap: 36px; align-items: center; padding-block: 44px; width: min(calc(100% - 48px),1180px); }
@@ -135,6 +143,7 @@
 .ss-cinema-world .ss-cinema-button:hover { transform: none; box-shadow: none; }
 .ss-cinema-world .ss-cinema-hero__visual { position: relative; display: grid; place-items: center; min-width: 0; width: 100%; aspect-ratio: 1.5; overflow: hidden; margin: 0; background: var(--ss-editorial-board); border-radius: 12px; border: 1px solid var(--ss-editorial-line); }
 .ss-cinema-world .ss-cinema-hero__visual .ss-cinema-hero__photo { z-index: 0; animation: none; object-fit: cover; }
+.ss-cinema-world .ss-cinema-hero__visual::after { content: "Cancha real · San Sebastián"; position: absolute; z-index: 1; right: 12px; bottom: 12px; padding: 5px 8px; border-radius: 4px; background: rgba(4,20,12,.82); color: #f3f7eb; font-size: 11px; font-weight: 650; }
 .ss-cinema-world .ss-cinema-hero__visual .ss-cinema-pitch__board { width: 84%; margin-inline: auto; animation: none; }
 .ss-cinema-world .ss-cinema-hero__visual figcaption { position: absolute; bottom: 12px; right: 12px; padding: 4px 8px; border-radius: 4px; font-size: 11px; color: var(--ss-editorial-ink); background: var(--ss-editorial-caption); }
 .ss-cinema-world .ss-cinema-sports { min-height: 0; padding: 48px 0; background: var(--ss-editorial-paper); }
@@ -236,6 +245,7 @@
   .site-theme--caxas-child .hero-commercial__copy h1,.ss-cinema-world .ss-cinema-hero h1 { font-size: clamp(36px,9vw,52px); }
   .site-theme--caxas-child .hero-commercial__media { aspect-ratio: 1.5; }
   .ss-cinema-world .ss-cinema-hero__content { padding-block: 28px; }
+  .ss-cinema-world .business-site-header__phone { display: none; }
   .ss-cinema-world .ss-cinema-hero__visual { aspect-ratio: 1.5; }
   .ss-cinema-world .ss-cinema-sports,.ss-cinema-world .ss-cinema-fields,.ss-cinema-world .ss-cinema-visit { padding-block: 32px; }
   .ss-cinema-world .ss-cinema-sports__visual { min-height: 220px; }

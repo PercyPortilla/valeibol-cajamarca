@@ -31,6 +31,8 @@ type Params = Promise<{ slug: string }>;
 // Enlace compartido por el negocio y coordenadas verificadas en Google Maps.
 const SAN_SEBASTIAN_MAP_HREF = "https://maps.app.goo.gl/B9bKSB5uE6N2ZTHF9";
 const SAN_SEBASTIAN_MAP_EMBED_HREF = "https://www.google.com/maps?q=-7.164249,-78.5113263&z=18&output=embed";
+const SAN_SEBASTIAN_LOGO_URL = "/images/san-sebastian-logo.webp";
+const SAN_SEBASTIAN_COURT_IMAGE_URL = "/images/san-sebastian-voley-real.webp";
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
@@ -187,13 +189,14 @@ export default async function ComplexPage({ params }: { params: Params }) {
         data-tenant-style={siteContent.theme.visualStyle ?? "signature"}
         data-business-slug={business.slug}>
         <StructuredData data={buildBusinessJsonLd(business)} />
-        <BusinessSiteHeader businessName={business.name} businessSlug={business.slug} logoUrl={business.logoUrl}
-          sports={sportNames} hasServices={services.length > 0} hasGallery={galleryItems.length > 0} />
+        <BusinessSiteHeader businessName={business.name} businessSlug={business.slug} logoUrl={isSanSebastian ? SAN_SEBASTIAN_LOGO_URL : business.logoUrl}
+          sports={sportNames} hasServices={services.length > 0} hasGallery={galleryItems.length > 0}
+          contactPhone={isSanSebastian ? publicContact.phoneE164 : null} primaryLabel={isSanSebastian ? "Reservar ahora" : undefined} />
         <main id="platform-main" tabIndex={-1}>
         {isSanSebastian ? <SanSebastianCinematic
           businessName={business.name} businessSlug={business.slug}
-          city={business.city} coverImageUrl={business.coverImageUrl}
-          coverAltText={business.coverAltText ?? `Instalaciones de ${business.name}`}
+          city={business.city} coverImageUrl={business.coverImageUrl ?? SAN_SEBASTIAN_COURT_IMAGE_URL}
+          coverAltText={business.coverImageUrl ? business.coverAltText ?? `Instalaciones de ${business.name}` : "Partido de vóley en una cancha real de Polideportivo San Sebastián"}
           address={displayVenues[0]?.address ?? null}
           mapHref={SAN_SEBASTIAN_MAP_HREF}
           mapEmbedHref={SAN_SEBASTIAN_MAP_EMBED_HREF}
@@ -279,7 +282,7 @@ export default async function ComplexPage({ params }: { params: Params }) {
         {(siteContent.theme.sectionLayout ?? ["services", "gallery"]).map((sectionId) => contentSections.get(sectionId) ?? null)}
         <section className="platform-section platform-section--reviews"><div className="shell"><PublicReviewsSection reviews={reviewResult.reviews} ratingAverage={business.ratingAverage} reviewCount={business.reviewCount} loadFailed={reviewResult.loadFailed} /></div></section>
         </main>
-        <BusinessSiteFooter businessName={business.name} businessSlug={business.slug} logoUrl={business.logoUrl} sports={sportNames} />
+        <BusinessSiteFooter businessName={business.name} businessSlug={business.slug} logoUrl={isSanSebastian ? SAN_SEBASTIAN_LOGO_URL : business.logoUrl} sports={sportNames} />
       </div>
     </div>
   );

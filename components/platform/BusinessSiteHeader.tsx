@@ -9,11 +9,14 @@ type Props = {
   hasServices?: boolean;
   hasGallery?: boolean;
   reservation?: boolean;
+  contactPhone?: string | null;
+  primaryLabel?: string;
 };
 
 /** Identidad exclusiva de la página hija: no incorpora el logo ni menú de CAXAS. */
 export function BusinessSiteHeader({
   businessName, businessSlug, logoUrl, sports = [], hasServices = false, hasGallery = false, reservation = false,
+  contactPhone = null, primaryLabel,
 }: Props) {
   const root = `/complejo/${encodeURIComponent(businessSlug)}`;
   return (
@@ -32,8 +35,9 @@ export function BusinessSiteHeader({
           <Link href={`${root}#canchas`}>Campos</Link>
           {!reservation && hasServices ? <a href="#servicios">Servicios</a> : null}
           {!reservation && hasGallery ? <a href="#galeria">Galería</a> : null}
+          {!reservation && contactPhone ? <a className="business-site-header__phone" href={`tel:${contactPhone}`}>{contactPhone.replace(/^\+51/, "")} </a> : null}
           <Link className="business-site-header__primary" href={reservation ? root : `/reservar?negocio=${encodeURIComponent(businessSlug)}`}>
-            {reservation ? "Volver al complejo" : "Consultar horarios"} <span aria-hidden="true">↗</span>
+            {reservation ? "Volver al complejo" : primaryLabel ?? "Consultar horarios"} <span aria-hidden="true">↗</span>
           </Link>
         </nav>
       </div>
