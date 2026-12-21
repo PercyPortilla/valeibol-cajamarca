@@ -46,7 +46,8 @@ test("interacciones 3D, fútbol/vóley, scroll y accesibilidad respetan movimien
   assert.match(css, /rotateY\(-22deg\)/);
   assert.match(css, /@keyframes ss-cinema-pitch-turn/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
-  assert.match(scene, /Representación gráfica del deporte, no un plano de dimensiones reales/);
+  assert.match(scene, /Dos canchas\. <em>Un solo lugar para competir\.<\/em>/);
+  assert.match(scene, /ss-cinema-sport-card/);
   assert.match(scene, /alt=\{coverAltText\}/);
 });
 
