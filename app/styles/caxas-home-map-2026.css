@@ -1,6 +1,6 @@
 .platform-home .caxas-home-map { grid-area: photo; position: relative; min-width: 0; min-height: 390px; overflow: hidden; border: 1px solid #5c4079; border-radius: 18px; background: #110d1a; box-shadow: 0 22px 60px rgba(0,0,0,.42), inset 0 0 0 1px rgba(216,169,255,.12); isolation: isolate; }
 .platform-home .caxas-home-map__canvas { position: absolute; inset: 0; background: #120d1b; }
-.platform-home .caxas-home-map__canvas--fallback { filter: brightness(.55) saturate(.68) contrast(1.25) hue-rotate(18deg); background: #120b1b; }
+.platform-home .caxas-home-map__canvas--fallback { background: #120b1b; }
 .platform-home .caxas-home-map .leaflet-control-attribution { background: rgba(14,10,23,.78); color: #c7b4d9; font-size: 9px; }
 .platform-home .caxas-home-map .leaflet-control-attribution a { color: #dbb7ff; }
 .platform-home .caxas-home-map .leaflet-control-zoom { overflow: hidden; border: 1px solid #76529c; border-radius: 10px; box-shadow: none; }

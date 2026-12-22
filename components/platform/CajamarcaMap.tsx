@@ -131,9 +131,13 @@ export function CajamarcaMap({ catalog, sportSlug }: Props) {
         first ? 14 : 13,
       );
       leaflet.control.zoom({ position: "bottomright" }).addTo(fallbackMap);
-      leaflet.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      leaflet.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
         maxZoom: 19,
-        attribution: "&copy; OpenStreetMap contributors",
+        attribution: "Tiles &copy; Esri — Esri, HERE, Garmin, FAO, NOAA, USGS, OpenStreetMap contributors, and the GIS User Community",
+      }).addTo(fallbackMap);
+      leaflet.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
+        maxZoom: 19,
+        attribution: "",
       }).addTo(fallbackMap);
       const markers = visiblePlaces.map((place) => {
         const icon = leaflet.divIcon({
