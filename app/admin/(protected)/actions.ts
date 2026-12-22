@@ -34,6 +34,7 @@ function refreshScheduleViews() {
   revalidatePath("/admin");
   revalidatePath("/admin/reservas");
   revalidatePath("/admin/disponibilidad");
+  revalidatePath("/admin/caja");
 }
 
 function fail(code: Exclude<AdminActionResult, { ok: true }>["code"], message: string): AdminActionResult {
@@ -50,6 +51,55 @@ function isDateKey(value: string) {
 
 function isClockTime(value: string) {
   return /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value);
+}
+
+function cashError(error: { message: string; code?: string } | null): never {
+  const message = error?.message?.toLowerCase() ?? "";
+  if (error?.code === "42501" || message.includes("cash_access_denied")) throw new AdminOperationsRepositoryError("unauthorized", "Tu rol no permite operar la caja.");
+  if (message.includes("cash_day_not_open")) throw new AdminOperationsRepositoryError("conflict", "Primero debes abrir la caja de hoy.");
+  if (message.includes("cash_day_already_closed")) throw new AdminOperationsRepositoryError("conflict", "La caja de hoy ya fue cerrada y no puede reabrirse.");
+  if (message.includes("collection_exceeds_reservation_total")) throw new AdminOperationsRepositoryError("validation", "El cobro supera el saldo pendiente de esta reserva.");
+  if (message.includes("closing_note_required_for_difference")) throw new AdminOperationsRepositoryError("validation", "Explica la diferencia antes de cerrar la caja.");
+  if (message.includes("reservation_not_collectable")) throw new AdminOperationsRepositoryError("validation", "Esta reserva no admite cobros.");
+  if (message.includes("invalid_")) throw new AdminOperationsRepositoryError("validation", "Revisa el monto y los datos del cobro.");
+  throw new AdminOperationsRepositoryError("unknown", "No pudimos registrar la operación de caja.");
+}
+
+export async function openCashDayAction(openingCash: number): Promise<AdminActionResult> {
+  if (!Number.isFinite(openingCash) || openingCash < 0) return fail("validation", "Ingresa un fondo inicial válido.");
+  return runAuthorized("open_cash_day", async (context) => {
+    if (isLocalDevAdminUserId(context.userId)) throw new AdminOperationsRepositoryError("validation", "La caja requiere la base de datos conectada.");
+    const supabase = await createServerSupabaseClient();
+    const result = await supabase.rpc("admin_open_cash_day", { p_opening_cash: openingCash });
+    if (result.error) cashError(result.error);
+    return "Caja de hoy abierta correctamente.";
+  });
+}
+
+export async function registerCollectionAction(input: { reservationId: string; amount: number; method: "cash" | "yape" | "plin"; note?: string }): Promise<AdminActionResult> {
+  if (!isUuid(input.reservationId) || !Number.isFinite(input.amount) || input.amount <= 0) return fail("validation", "Selecciona una reserva e ingresa un monto válido.");
+  const note = (input.note ?? "").trim();
+  if (note.length > 500) return fail("validation", "La nota no puede superar 500 caracteres.");
+  return runAuthorized("record_collection", async (context) => {
+    if (isLocalDevAdminUserId(context.userId)) throw new AdminOperationsRepositoryError("validation", "La caja requiere la base de datos conectada.");
+    const supabase = await createServerSupabaseClient();
+    const result = await supabase.rpc("admin_register_reservation_collection", { p_reservation_id: input.reservationId, p_amount: input.amount, p_method: input.method, p_note: note || null });
+    if (result.error) cashError(result.error);
+    return "Cobro registrado en la caja de hoy.";
+  });
+}
+
+export async function closeCashDayAction(countedCash: number, note?: string): Promise<AdminActionResult> {
+  if (!Number.isFinite(countedCash) || countedCash < 0) return fail("validation", "Ingresa el efectivo contado en caja.");
+  const closingNote = (note ?? "").trim();
+  if (closingNote.length > 500) return fail("validation", "La observación no puede superar 500 caracteres.");
+  return runAuthorized("close_cash_day", async (context) => {
+    if (isLocalDevAdminUserId(context.userId)) throw new AdminOperationsRepositoryError("validation", "La caja requiere la base de datos conectada.");
+    const supabase = await createServerSupabaseClient();
+    const result = await supabase.rpc("admin_close_cash_day", { p_counted_cash: countedCash, p_closing_note: closingNote || null });
+    if (result.error) cashError(result.error);
+    return "Caja cerrada. El cuadre quedó registrado y no puede reabrirse.";
+  });
 }
 
 async function runAuthorized(
