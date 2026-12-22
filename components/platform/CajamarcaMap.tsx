@@ -57,6 +57,7 @@ function makePlaces(catalog: PlatformCatalogItem[]): MapPlace[] {
 
 export function CajamarcaMap({ catalog, sportSlug }: Props) {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const fallbackRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<import("maplibre-gl").Map | null>(null);
   const markersRef = useRef<import("maplibre-gl").Marker[]>([]);
   const [selected, setSelected] = useState<MapPlace | null>(null);
@@ -108,6 +109,38 @@ export function CajamarcaMap({ catalog, sportSlug }: Props) {
   }, [places]);
 
   useEffect(() => {
+    if (!mapUnavailable || !fallbackRef.current) return;
+    let disposed = false;
+    let fallbackMap: import("leaflet").Map | null = null;
+    void import("leaflet").then((leaflet) => {
+      if (disposed || !fallbackRef.current) return;
+      const first = visiblePlaces[0];
+      fallbackMap = leaflet.map(fallbackRef.current, { zoomControl: false, attributionControl: true }).setView(
+        first ? [first.latitude, first.longitude] : [-7.1617, -78.5128],
+        first ? 14 : 13,
+      );
+      leaflet.control.zoom({ position: "bottomright" }).addTo(fallbackMap);
+      leaflet.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: "&copy; OpenStreetMap contributors",
+      }).addTo(fallbackMap);
+      const markers = visiblePlaces.map((place) => {
+        const icon = leaflet.divIcon({
+          className: "caxas-leaflet-marker-wrap",
+          html: `<span class="caxas-leaflet-marker"><i>${markerGlyph(place.sports)}</i></span>`,
+          iconSize: [46, 46],
+          iconAnchor: [23, 43],
+        });
+        return leaflet.marker([place.latitude, place.longitude], { icon, title: place.businessName })
+          .on("click", () => setSelected(place))
+          .addTo(fallbackMap!);
+      });
+      if (markers.length > 1) fallbackMap.fitBounds(leaflet.featureGroup(markers).getBounds(), { padding: [38, 38], maxZoom: 15 });
+    });
+    return () => { disposed = true; fallbackMap?.remove(); };
+  }, [mapUnavailable, visiblePlaces]);
+
+  useEffect(() => {
     if (!mapReady || !mapRef.current) return;
     let cancelled = false;
     void import("maplibre-gl").then((maplibregl) => {
@@ -134,12 +167,10 @@ export function CajamarcaMap({ catalog, sportSlug }: Props) {
 
   return (
     <section className="caxas-home-map" aria-label="Mapa de complejos deportivos habilitados en Cajamarca">
-      {!mapUnavailable ? <div ref={containerRef} className="caxas-home-map__canvas" /> : null}
+      {!mapUnavailable ? <div ref={containerRef} className="caxas-home-map__canvas" /> : <div ref={fallbackRef} className="caxas-home-map__canvas caxas-home-map__canvas--fallback" />}
       <div className="caxas-home-map__wash" aria-hidden="true" />
       <div className="caxas-home-map__label"><Icon name="location" size={15} /> Cajamarca, Perú</div>
       <div className="caxas-home-map__count"><Icon name="court" size={15} /> {visiblePlaces.length} {visiblePlaces.length === 1 ? "sede con ubicación" : "sedes con ubicación"}</div>
-
-      {mapUnavailable && visiblePlaces.length ? <div className="caxas-home-map__fallback"><strong>Complejos con ubicación registrada</strong><span>Tu navegador no habilitó el mapa 3D; puedes abrir cada complejo directamente.</span><div>{visiblePlaces.map((place) => <Link key={place.id} href={`/complejo/${place.businessSlug}`}><Icon name="location" size={14} /> {place.businessName}<small>{place.sports.map((sport) => sport.name).join(" · ")}</small></Link>)}</div></div> : null}
 
       {activePlace ? (
         <article className="caxas-map-card">
