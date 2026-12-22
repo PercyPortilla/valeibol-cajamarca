@@ -1012,6 +1012,30 @@ export type Database = {
         Args: { p_payment_id: string; p_status: PaymentStatus; p_internal_note?: string | null };
         Returns: boolean;
       };
+      admin_open_cash_day: { Args: { p_opening_cash?: number }; Returns: string };
+      admin_register_reservation_collection: {
+        Args: { p_reservation_id: string; p_amount: number; p_method: "cash" | "yape" | "plin"; p_note?: string | null };
+        Returns: string;
+      };
+      admin_void_reservation_collection: { Args: { p_collection_id: string; p_reason: string }; Returns: boolean };
+      admin_close_cash_day: { Args: { p_counted_cash: number; p_closing_note?: string | null }; Returns: boolean };
+      get_admin_cash_day: {
+        Args: { p_day?: string | null };
+        Returns: Array<{
+          cash_day_id: string; business_date: string; cash_status: "open" | "closed"; opening_cash: number | string;
+          counted_cash: number | string | null; expected_cash: number | string; cash_total: number | string;
+          yape_total: number | string; plin_total: number | string; total_collected: number | string;
+          cash_difference: number | string | null; opened_at: string; closed_at: string | null; closing_note: string | null;
+        }>;
+      };
+      get_admin_cash_collections: {
+        Args: { p_day?: string | null; p_limit?: number };
+        Returns: Array<{
+          collection_id: string; reservation_id: string; customer_name: string | null; court_name: string;
+          method: "cash" | "yape" | "plin"; amount: number | string; currency: string; collected_at: string;
+          note: string | null; voided_at: string | null;
+        }>;
+      };
       get_platform_admin_context: {
         Args: Record<string, never>;
         Returns: Array<{
