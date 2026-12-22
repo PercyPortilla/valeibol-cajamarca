@@ -1,0 +1,29 @@
+import { AdminCashRegister } from "@/components/admin/AdminCashRegister";
+import { ErrorState } from "@/components/ui/States";
+import { requireAdminContext } from "@/lib/auth/server";
+import { isLocalDevAdminUserId } from "@/lib/auth/localDev";
+import { createServerSupabaseClient } from "@/lib/data/supabase/server";
+import { createAdminReservationRepository } from "@/lib/data/adminService";
+
+const number = (value: number | string | null | undefined) => Number(value ?? 0);
+
+export default async function AdminCashPage() {
+  const context = await requireAdminContext();
+  if (isLocalDevAdminUserId(context.userId)) return <ErrorState title="La caja requiere la base de datos conectada. Inicia sesión en producción para registrar cobros auditables." />;
+  try {
+    const supabase = await createServerSupabaseClient();
+    const [dayResult, collectionsResult, reservationsResult] = await Promise.all([
+      supabase.rpc("get_admin_cash_day"),
+      supabase.rpc("get_admin_cash_collections", { p_limit: 100 }),
+      createAdminReservationRepository({ local: false }).listPage({ view: "active", limit: 100 }),
+    ]);
+    if (dayResult.error || collectionsResult.error) throw dayResult.error ?? collectionsResult.error;
+    const row = dayResult.data?.[0] ?? null;
+    const cashDay = row ? { cashDayId: row.cash_day_id, status: row.cash_status, openingCash: number(row.opening_cash), countedCash: row.counted_cash === null ? null : number(row.counted_cash), expectedCash: number(row.expected_cash), cashTotal: number(row.cash_total), yapeTotal: number(row.yape_total), plinTotal: number(row.plin_total), totalCollected: number(row.total_collected), difference: row.cash_difference === null ? null : number(row.cash_difference) } : null;
+    const collections = (collectionsResult.data ?? []).map((item) => ({ id: item.collection_id, customerName: item.customer_name, courtName: item.court_name, method: item.method, amount: number(item.amount), currency: item.currency, collectedAt: item.collected_at, note: item.note, voidedAt: item.voided_at }));
+    const reservations = reservationsResult.items.filter((reservation) => ["pending", "confirmed", "completed"].includes(reservation.status)).map((reservation) => ({ id: reservation.id, label: `${reservation.customerName ?? "Sin nombre"} · ${reservation.courtName}`, totalAmount: reservation.totalAmount, currency: reservation.currency }));
+    return <><header className="admin-topbar"><div><span className="eyebrow">COBROS Y CAJA</span><h1>Caja diaria</h1><p className="admin-subtitle">Registra adelantos y pagos de reservas. Efectivo, Yape y Plin se controlan por separado.</p></div></header><AdminCashRegister cashDay={cashDay} reservations={reservations} collections={collections} canClose={context.role === "owner" || context.role === "admin"} /></>;
+  } catch {
+    return <ErrorState title="No pudimos cargar la caja de hoy. Actualiza la página; si el problema continúa, revisa la conexión de Supabase." />;
+  }
+}
