@@ -71,6 +71,8 @@ export function CajamarcaMap({ catalog, sportSlug }: Props) {
 
   useEffect(() => {
     let disposed = false;
+    let mapReachedIdle = false;
+    let readinessTimeout: number | undefined;
     const canvas = document.createElement("canvas");
     if (!canvas.getContext("webgl2")) {
       setMapUnavailable(true);
@@ -100,12 +102,21 @@ export function CajamarcaMap({ catalog, sportSlug }: Props) {
         }
         setMapReady(true);
       });
+      map.once("idle", () => { mapReachedIdle = true; });
       map.on("error", () => {
-        if (!map.loaded()) setMapUnavailable(true);
+        setMapUnavailable(true);
       });
+      readinessTimeout = window.setTimeout(() => {
+        if (!mapReachedIdle) setMapUnavailable(true);
+      }, 5000);
       mapRef.current = map;
     });
-    return () => { disposed = true; mapRef.current?.remove(); mapRef.current = null; };
+    return () => {
+      disposed = true;
+      if (readinessTimeout) window.clearTimeout(readinessTimeout);
+      mapRef.current?.remove();
+      mapRef.current = null;
+    };
   }, [places]);
 
   useEffect(() => {
