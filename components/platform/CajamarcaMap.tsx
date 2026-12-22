@@ -61,6 +61,7 @@ export function CajamarcaMap({ catalog, sportSlug }: Props) {
   const markersRef = useRef<import("maplibre-gl").Marker[]>([]);
   const [selected, setSelected] = useState<MapPlace | null>(null);
   const [mapReady, setMapReady] = useState(false);
+  const [mapUnavailable, setMapUnavailable] = useState(false);
   const places = useMemo(() => makePlaces(catalog), [catalog]);
   const visiblePlaces = useMemo(
     () => places.filter((place) => !sportSlug || place.sports.some((sport) => sport.slug === sportSlug)),
@@ -69,6 +70,11 @@ export function CajamarcaMap({ catalog, sportSlug }: Props) {
 
   useEffect(() => {
     let disposed = false;
+    const canvas = document.createElement("canvas");
+    if (!canvas.getContext("webgl2")) {
+      setMapUnavailable(true);
+      return;
+    }
     void import("maplibre-gl").then((maplibregl) => {
       if (disposed || !containerRef.current) return;
       const first = places[0];
@@ -92,6 +98,9 @@ export function CajamarcaMap({ catalog, sportSlug }: Props) {
           try { map.setPaintProperty(layer.id, "fill-extrusion-color", "#5d2a90"); } catch {}
         }
         setMapReady(true);
+      });
+      map.on("error", () => {
+        if (!map.loaded()) setMapUnavailable(true);
       });
       mapRef.current = map;
     });
@@ -125,10 +134,12 @@ export function CajamarcaMap({ catalog, sportSlug }: Props) {
 
   return (
     <section className="caxas-home-map" aria-label="Mapa de complejos deportivos habilitados en Cajamarca">
-      <div ref={containerRef} className="caxas-home-map__canvas" />
+      {!mapUnavailable ? <div ref={containerRef} className="caxas-home-map__canvas" /> : null}
       <div className="caxas-home-map__wash" aria-hidden="true" />
       <div className="caxas-home-map__label"><Icon name="location" size={15} /> Cajamarca, Perú</div>
       <div className="caxas-home-map__count"><Icon name="court" size={15} /> {visiblePlaces.length} {visiblePlaces.length === 1 ? "sede con ubicación" : "sedes con ubicación"}</div>
+
+      {mapUnavailable && visiblePlaces.length ? <div className="caxas-home-map__fallback"><strong>Complejos con ubicación registrada</strong><span>Tu navegador no habilitó el mapa 3D; puedes abrir cada complejo directamente.</span><div>{visiblePlaces.map((place) => <Link key={place.id} href={`/complejo/${place.businessSlug}`}><Icon name="location" size={14} /> {place.businessName}<small>{place.sports.map((sport) => sport.name).join(" · ")}</small></Link>)}</div></div> : null}
 
       {activePlace ? (
         <article className="caxas-map-card">
@@ -145,7 +156,7 @@ export function CajamarcaMap({ catalog, sportSlug }: Props) {
       ) : !visiblePlaces.length ? (
         <div className="caxas-home-map__empty"><strong>No hay sedes habilitadas con ubicación para este filtro.</strong><span>Las nuevas sedes aparecerán aquí cuando se registren sus coordenadas reales.</span></div>
       ) : null}
-      <span className="caxas-home-map__credit">Mapa © OpenStreetMap contributors</span>
+      {!mapUnavailable ? <span className="caxas-home-map__credit">Mapa © OpenStreetMap contributors</span> : null}
     </section>
   );
 }
