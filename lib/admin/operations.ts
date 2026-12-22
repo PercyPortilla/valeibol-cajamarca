@@ -17,7 +17,10 @@ export type AdminOperation =
   | "create_manual_reservation"
   | "edit_reservation"
   | "create_block"
-  | "unblock";
+  | "unblock"
+  | "record_collection"
+  | "open_cash_day"
+  | "close_cash_day";
 
 export type AdminBlockReason =
   | "maintenance"
@@ -55,6 +58,9 @@ const ROLE_PERMISSIONS: Record<AdminRole, ReadonlySet<AdminOperation>> = {
     "edit_reservation",
     "create_block",
     "unblock",
+    "record_collection",
+    "open_cash_day",
+    "close_cash_day",
   ]),
   admin: new Set([
     "read_schedule",
@@ -74,6 +80,9 @@ const ROLE_PERMISSIONS: Record<AdminRole, ReadonlySet<AdminOperation>> = {
     "edit_reservation",
     "create_block",
     "unblock",
+    "record_collection",
+    "open_cash_day",
+    "close_cash_day",
   ]),
   staff: new Set([
     "read_schedule",
@@ -85,6 +94,7 @@ const ROLE_PERMISSIONS: Record<AdminRole, ReadonlySet<AdminOperation>> = {
     "create_manual_reservation",
     "create_block",
     "unblock",
+    "record_collection",
   ]),
 };
 
