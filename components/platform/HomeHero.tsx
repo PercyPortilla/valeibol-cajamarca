@@ -1,26 +1,28 @@
 "use client";
 
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
-import Image from "next/image";
 import { Button } from "@astryxdesign/core/Button";
 import { Theme } from "@astryxdesign/core/theme";
 import { themes, defaultThemeSlug } from "@/astryx-themes";
 import "@astryxdesign/core/astryx.css";
 import { Icon } from "@/components/ui/Icon";
 import type { PublicSport } from "@/lib/data/repositories/platformRepository";
+import type { PlatformCatalogItem } from "@/lib/data/repositories/platformRepository";
+import { CajamarcaMap } from "@/components/platform/CajamarcaMap";
 import { getHomeSportTheme, isNightSlot } from "@/lib/platform/homeHeroTheme";
 import { platformConfig } from "@/config/platform";
 import { isCajamarcaLightingTime } from "@/lib/platform/cajamarcaLighting";
 
 type Props = {
   sports: PublicSport[];
+  catalog: PlatformCatalogItem[];
   stats: { businesses: number; venues: number; courts: number };
   sportCourtCounts: Record<string, number>;
   sportSlug: string;
   onSportChange: (sportSlug: string) => void;
 };
 
-export function HomeHero({ sports, stats, sportSlug, onSportChange }: Props) {
+export function HomeHero({ sports, catalog, stats, sportSlug, onSportChange }: Props) {
   const [selectedDate, setSelectedDate] = useState("");
   const [minDate, setMinDate] = useState("");
   const [selectedTime, setSelectedTime] = useState("17:00");
@@ -64,10 +66,7 @@ export function HomeHero({ sports, stats, sportSlug, onSportChange }: Props) {
           <strong className="platform-home-hero__tagline">Todo el deporte de Cajamarca, en una sola plataforma.</strong>
           <a className="platform-home-hero__discover" href="#deportes">Descubre los deportes <span aria-hidden="true">↓</span></a>
         </div>
-        <figure className="platform-home-hero__photo">
-          <Image src="/images/caxas-sport-action.webp" alt="Jugadores de vóley en un partido recreativo" sizes="(max-width: 800px) 100vw, 56vw" fill preload />
-          <figcaption>Imagen ilustrativa</figcaption>
-        </figure>
+        <CajamarcaMap catalog={catalog} sportSlug={sportSlug} />
         <div className="platform-home-hero__finder" id="buscar-canchas">
           <div className="platform-home-hero__finder-heading">
             <div><strong>Encuentra tu cancha</strong></div>

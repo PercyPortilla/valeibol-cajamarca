@@ -5,16 +5,17 @@ import { useEffect, useState } from "react";
 import { HomeHero } from "@/components/platform/HomeHero";
 import { Icon } from "@/components/ui/Icon";
 import { SportEmblem } from "@/components/platform/SportEmblem";
-import type { PublicSport } from "@/lib/data/repositories/platformRepository";
+import type { PlatformCatalogItem, PublicSport } from "@/lib/data/repositories/platformRepository";
 import { ADMIN_RECOVERY_PENDING_KEY, adminRecoveryLandingDestination } from "@/lib/auth/adminRecoveryLanding";
 
 type Props = {
   sports: PublicSport[];
+  catalog: PlatformCatalogItem[];
   stats: { businesses: number; venues: number; courts: number };
   sportCourtCounts: Record<string, number>;
 };
 
-export function HomeSportExperience({ sports, stats, sportCourtCounts }: Props) {
+export function HomeSportExperience({ sports, catalog, stats, sportCourtCounts }: Props) {
   const [sportSlug, setSportSlug] = useState("");
 
   useEffect(() => {
@@ -44,6 +45,7 @@ export function HomeSportExperience({ sports, stats, sportCourtCounts }: Props) 
     <>
       <HomeHero
         sports={sports}
+        catalog={catalog}
         stats={stats}
         sportCourtCounts={sportCourtCounts}
         sportSlug={sportSlug}

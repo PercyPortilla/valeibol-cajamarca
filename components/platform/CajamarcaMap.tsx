@@ -1,0 +1,151 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { PlatformCatalogItem } from "@/lib/data/repositories/platformRepository";
+import { Icon } from "@/components/ui/Icon";
+
+type Props = { catalog: PlatformCatalogItem[]; sportSlug: string };
+
+type MapPlace = {
+  id: string;
+  businessSlug: string;
+  businessName: string;
+  venueName: string;
+  city: string | null;
+  address: string | null;
+  latitude: number;
+  longitude: number;
+  coverImageUrl: string | null;
+  coverAltText: string | null;
+  sports: { slug: string; name: string }[];
+};
+
+function isCoordinate(value: number | null, min: number, max: number): value is number {
+  return typeof value === "number" && Number.isFinite(value) && value >= min && value <= max;
+}
+
+function markerGlyph(sports: MapPlace["sports"]) {
+  const slugs = new Set(sports.map((sport) => sport.slug));
+  if (slugs.has("voley") || slugs.has("volley")) return "◌";
+  if (slugs.has("basquet") || slugs.has("basket")) return "◉";
+  return "⚽";
+}
+
+function makePlaces(catalog: PlatformCatalogItem[]): MapPlace[] {
+  const grouped = new Map<string, MapPlace>();
+  for (const row of catalog) {
+    if (!isCoordinate(row.latitude, -90, 90) || !isCoordinate(row.longitude, -180, 180)) continue;
+    const current = grouped.get(row.venueId) ?? {
+      id: row.venueId,
+      businessSlug: row.businessSlug,
+      businessName: row.businessName,
+      venueName: row.venueName,
+      city: row.venueCity ?? row.businessCity,
+      address: row.venueAddress,
+      latitude: row.latitude,
+      longitude: row.longitude,
+      coverImageUrl: row.coverImageUrl,
+      coverAltText: row.coverAltText,
+      sports: [],
+    };
+    if (!current.sports.some((sport) => sport.slug === row.sportSlug)) current.sports.push({ slug: row.sportSlug, name: row.sportName });
+    grouped.set(row.venueId, current);
+  }
+  return [...grouped.values()];
+}
+
+export function CajamarcaMap({ catalog, sportSlug }: Props) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const mapRef = useRef<import("maplibre-gl").Map | null>(null);
+  const markersRef = useRef<import("maplibre-gl").Marker[]>([]);
+  const [selected, setSelected] = useState<MapPlace | null>(null);
+  const [mapReady, setMapReady] = useState(false);
+  const places = useMemo(() => makePlaces(catalog), [catalog]);
+  const visiblePlaces = useMemo(
+    () => places.filter((place) => !sportSlug || place.sports.some((sport) => sport.slug === sportSlug)),
+    [places, sportSlug],
+  );
+
+  useEffect(() => {
+    let disposed = false;
+    void import("maplibre-gl").then((maplibregl) => {
+      if (disposed || !containerRef.current) return;
+      const first = places[0];
+      const map = new maplibregl.Map({
+        container: containerRef.current,
+        style: "https://tiles.openfreemap.org/styles/liberty",
+        center: first ? [first.longitude, first.latitude] : [-78.5128, -7.1617],
+        zoom: first ? 14 : 13,
+        pitch: 48,
+        bearing: -18,
+      });
+      map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
+      map.once("load", () => {
+        if (disposed) return;
+        for (const layer of map.getStyle().layers ?? []) {
+          if (layer.type !== "line" || !/(road|street|transport)/i.test(layer.id)) continue;
+          try { map.setPaintProperty(layer.id, "line-color", "#a961ff"); } catch {}
+        }
+        for (const layer of map.getStyle().layers ?? []) {
+          if (layer.type !== "fill-extrusion" && !/(building|structure)/i.test(layer.id)) continue;
+          try { map.setPaintProperty(layer.id, "fill-extrusion-color", "#5d2a90"); } catch {}
+        }
+        setMapReady(true);
+      });
+      mapRef.current = map;
+    });
+    return () => { disposed = true; mapRef.current?.remove(); mapRef.current = null; };
+  }, [places]);
+
+  useEffect(() => {
+    if (!mapReady || !mapRef.current) return;
+    let cancelled = false;
+    void import("maplibre-gl").then((maplibregl) => {
+      if (cancelled || !mapRef.current) return;
+      markersRef.current.forEach((marker) => marker.remove());
+      markersRef.current = visiblePlaces.map((place) => {
+        const element = document.createElement("button");
+        element.type = "button";
+        element.className = "caxas-map-marker";
+        element.setAttribute("aria-label", `Ver ${place.businessName}`);
+        element.innerHTML = `<span>${markerGlyph(place.sports)}</span>`;
+        element.addEventListener("click", () => {
+          setSelected(place);
+          mapRef.current?.flyTo({ center: [place.longitude, place.latitude], zoom: 15.2, pitch: 56, essential: true });
+        });
+        return new maplibregl.Marker({ element, anchor: "bottom" }).setLngLat([place.longitude, place.latitude]).addTo(mapRef.current!);
+      });
+      if (selected && !visiblePlaces.some((place) => place.id === selected.id)) setSelected(null);
+    });
+    return () => { cancelled = true; };
+  }, [mapReady, visiblePlaces, selected]);
+
+  const activePlace = selected && visiblePlaces.some((place) => place.id === selected.id) ? selected : null;
+
+  return (
+    <section className="caxas-home-map" aria-label="Mapa de complejos deportivos habilitados en Cajamarca">
+      <div ref={containerRef} className="caxas-home-map__canvas" />
+      <div className="caxas-home-map__wash" aria-hidden="true" />
+      <div className="caxas-home-map__label"><Icon name="location" size={15} /> Cajamarca, Perú</div>
+      <div className="caxas-home-map__count"><Icon name="court" size={15} /> {visiblePlaces.length} {visiblePlaces.length === 1 ? "sede con ubicación" : "sedes con ubicación"}</div>
+
+      {activePlace ? (
+        <article className="caxas-map-card">
+          {activePlace.coverImageUrl ? <img src={activePlace.coverImageUrl} alt={activePlace.coverAltText || `Instalaciones de ${activePlace.businessName}`} /> : <div className="caxas-map-card__image" aria-hidden="true"><Icon name="court" size={28} /></div>}
+          <div className="caxas-map-card__body">
+            <p><Icon name="location" size={13} /> {activePlace.address || activePlace.city || "Cajamarca, Perú"}</p>
+            <h2>{activePlace.businessName}</h2>
+            {activePlace.venueName !== activePlace.businessName ? <small>{activePlace.venueName}</small> : null}
+            <div className="caxas-map-card__sports">{activePlace.sports.map((sport) => <span key={sport.slug}>{sport.name}</span>)}</div>
+            <Link href={`/complejo/${activePlace.businessSlug}`}>Ver complejo <span aria-hidden="true">→</span></Link>
+          </div>
+          <button className="caxas-map-card__close" type="button" aria-label="Cerrar detalle" onClick={() => setSelected(null)}>×</button>
+        </article>
+      ) : !visiblePlaces.length ? (
+        <div className="caxas-home-map__empty"><strong>No hay sedes habilitadas con ubicación para este filtro.</strong><span>Las nuevas sedes aparecerán aquí cuando se registren sus coordenadas reales.</span></div>
+      ) : null}
+      <span className="caxas-home-map__credit">Mapa © OpenStreetMap contributors</span>
+    </section>
+  );
+}

@@ -44,6 +44,7 @@ export default async function PlatformHomePage() {
       <main id="platform-main" tabIndex={-1}>
         <HomeSportExperience
           sports={activeSports}
+          catalog={catalog}
           stats={{ businesses: allBusinesses.length, venues: venueCount, courts: courtCount }}
           sportCourtCounts={sportCourtCountRecord}
         />

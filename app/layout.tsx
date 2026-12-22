@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { resolveSiteUrl } from "@/lib/platform/siteUrl";
 import { platformConfig } from "@/config/platform";
+import "maplibre-gl/dist/maplibre-gl.css";
 import "./globals.css";
 
 const siteUrl = resolveSiteUrl();

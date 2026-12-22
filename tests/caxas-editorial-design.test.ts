@@ -1,16 +1,24 @@
 import assert from "node:assert/strict";
-import { readFileSync, statSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 const read = (path: string) => readFileSync(path, "utf8");
 const hero = read("components/platform/HomeHero.tsx");
 const styles = read("app/styles/caxas-editorial-2026.css");
+const mapStyles = read("app/styles/caxas-home-map-2026.css");
+const map = read("components/platform/CajamarcaMap.tsx");
 const valeibol = read("components/site/ValeibolLanding.tsx");
 const sanSebastian = read("components/platform/SanSebastianCinematic.tsx");
 
-test("portada conserva búsqueda GET y usa una imagen promocional explícitamente ilustrativa y optimizada", () => {
-  assert.match(hero, /src="\/images\/caxas-sport-action.webp"/);
-  assert.match(hero, /<figcaption>Imagen ilustrativa<\/figcaption>/);
-  assert.ok(statSync("public/images/caxas-sport-action.webp").size < 300_000);
+test("portada conserva búsqueda GET y reemplaza la imagen ilustrativa por el mapa de sedes reales", () => {
+  assert.match(hero, /<CajamarcaMap catalog=\{catalog\} sportSlug=\{sportSlug\} \/>/);
+  assert.doesNotMatch(hero, /caxas-sport-action\.webp/);
+  assert.match(map, /import\("maplibre-gl"\)/);
+  assert.match(map, /https:\/\/tiles\.openfreemap\.org\/styles\/liberty/);
+  assert.match(map, /isCoordinate\(row\.latitude/);
+  assert.match(map, /isCoordinate\(row\.longitude/);
+  assert.match(map, /visiblePlaces/);
+  assert.match(map, /\/complejo\/\$\{activePlace\.businessSlug\}/);
+  assert.match(mapStyles, /caxas-map-marker/);
   assert.match(hero, /action="\/buscar" method="get"/);
   assert.match(hero, /<Button[^>]*type="submit"[^>]*label="Explorar canchas"/);
   assert.match(hero, /<Theme theme=\{themes\[defaultThemeSlug\]\} mode="dark"/);
