@@ -15,6 +15,7 @@ export function AdminNavigation({ unreadNotifications = 0, role }: { unreadNotif
     { heading: "OPERACIÓN", items: [
       { label: "Agenda", href: "/admin/disponibilidad", icon: "calendar" },
       { label: "Reservas", href: "/admin/reservas", icon: "clock" },
+      { label: "Caja y cobros", href: "/admin/caja", icon: "check" },
       { label: "Clientes", href: "/admin/clientes", icon: "crowd" },
       { label: "Notificaciones", href: "/admin/notificaciones", icon: "check" },
     ] },
