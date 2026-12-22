@@ -1,6 +1,6 @@
 .platform-home .caxas-home-map { grid-area: photo; position: relative; min-width: 0; min-height: 390px; overflow: hidden; border: 1px solid #5c4079; border-radius: 18px; background: #110d1a; box-shadow: 0 22px 60px rgba(0,0,0,.42), inset 0 0 0 1px rgba(216,169,255,.12); isolation: isolate; }
-.platform-home .caxas-home-map__canvas { position: absolute; inset: 0; filter: brightness(.49) saturate(.9) contrast(1.15) hue-rotate(15deg); }
-.platform-home .caxas-home-map__canvas--fallback { filter: brightness(.34) saturate(.9) contrast(1.36) hue-rotate(22deg); background: #120b1b; }
+.platform-home .caxas-home-map__canvas { position: absolute; inset: 0; background: #120d1b; }
+.platform-home .caxas-home-map__canvas--fallback { filter: brightness(.55) saturate(.68) contrast(1.25) hue-rotate(18deg); background: #120b1b; }
 .platform-home .caxas-home-map .leaflet-control-attribution { background: rgba(14,10,23,.78); color: #c7b4d9; font-size: 9px; }
 .platform-home .caxas-home-map .leaflet-control-attribution a { color: #dbb7ff; }
 .platform-home .caxas-home-map .leaflet-control-zoom { overflow: hidden; border: 1px solid #76529c; border-radius: 10px; box-shadow: none; }
@@ -12,7 +12,7 @@
 .platform-home .caxas-home-map .maplibregl-ctrl-attrib a { color: #dbb7ff; }
 .platform-home .caxas-home-map .maplibregl-ctrl-group { border: 1px solid #76529c; border-radius: 10px; overflow: hidden; box-shadow: none; background: #171020; }
 .platform-home .caxas-home-map .maplibregl-ctrl-group button { background-color: #171020; filter: invert(1) hue-rotate(165deg); }
-.platform-home .caxas-home-map__wash { pointer-events: none; position: absolute; inset: 0; z-index: 1; background: radial-gradient(circle at 62% 44%, transparent 13%, rgba(10,6,18,.2) 50%, rgba(8,5,14,.74) 100%), linear-gradient(124deg, rgba(86,20,132,.38), transparent 54%), linear-gradient(0deg, rgba(9,6,16,.18), rgba(9,6,16,.04)); }
+.platform-home .caxas-home-map__wash { pointer-events: none; position: absolute; inset: 0; z-index: 1; background: radial-gradient(circle at 64% 45%, transparent 28%, rgba(10,6,18,.12) 76%, rgba(8,5,14,.4) 100%), linear-gradient(124deg, rgba(86,20,132,.2), transparent 54%); }
 .platform-home .caxas-home-map__label, .platform-home .caxas-home-map__count { position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 8px 11px; border: 1px solid rgba(218,169,255,.55); border-radius: 999px; background: rgba(20,12,31,.85); color: #f1e9f8; font-size: 12px; font-weight: 650; backdrop-filter: blur(8px); }
 .platform-home .caxas-home-map__label { top: 14px; left: 14px; }
 .platform-home .caxas-home-map__count { right: 14px; bottom: 14px; }

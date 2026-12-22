@@ -83,7 +83,7 @@ export function CajamarcaMap({ catalog, sportSlug }: Props) {
       const first = places[0];
       const map = new maplibregl.Map({
         container: containerRef.current,
-        style: "https://tiles.openfreemap.org/styles/liberty",
+        style: "https://tiles.openfreemap.org/styles/dark",
         center: first ? [first.longitude, first.latitude] : [-78.5128, -7.1617],
         zoom: first ? 14 : 13,
         pitch: 48,
