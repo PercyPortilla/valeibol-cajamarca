@@ -1,7 +1,8 @@
 /* Mobile correction: the navigation is part of the opening scene, never a floating layer over content. */
 @media (max-width: 700px) {
-  .platform-page .platform-header--premium {
-    position: relative;
+  /* These are intentionally important: legacy mobile rules previously forced all navigation buttons open. */
+  .platform-page header.platform-header--premium {
+    position: static !important;
     top: auto;
     width: calc(100% - 24px);
     margin: 12px auto 0;
@@ -37,8 +38,8 @@
     font-size: 7px;
     letter-spacing: .045em;
   }
-  .platform-page .platform-header--premium.is-compact {
-    position: relative;
+  .platform-page header.platform-header--premium.is-compact {
+    position: static !important;
     width: calc(100% - 24px);
     margin-top: 12px;
   }
@@ -52,16 +53,24 @@
     background: linear-gradient(145deg, rgba(218, 177, 255, .18), rgba(119, 55, 177, .2));
     box-shadow: inset 0 1px rgba(255, 255, 255, .18), 0 8px 18px rgba(0,0,0,.18);
   }
-  .platform-page .platform-header--premium .platform-nav {
-    top: calc(100% + 8px);
-    right: 0;
-    left: 0;
+  .platform-page header.platform-header--premium:not(.is-menu-open) nav.platform-nav {
+    display: none !important;
+  }
+  .platform-page header.platform-header--premium.is-menu-open nav.platform-nav {
+    position: static !important;
+    display: grid !important;
+    grid-template-columns: 1fr !important;
     width: 100%;
+    margin: 0 12px 12px;
     padding: 10px;
     border-radius: 17px;
     background: rgba(17, 12, 26, .98);
     backdrop-filter: blur(20px) saturate(135%);
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: none !important;
   }
+  .platform-page header.platform-header--premium .platform-nav-toggle { display: grid !important; }
   .platform-page .platform-header--premium .platform-nav a { min-height: 46px; }
 }
 
