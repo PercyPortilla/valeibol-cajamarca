@@ -48,6 +48,14 @@ function localCrest(place: MapPlace) {
   return place.logoUrl;
 }
 
+function localCover(place: MapPlace) {
+  // La ficha del mapa siempre debe conservar una fotografía del complejo,
+  // incluso si el registro antiguo aún no tiene portada en Supabase.
+  if (place.businessSlug === "polideportivo-san-sebastian") return "/images/san-sebastian-voley-real.webp";
+  if (place.businessSlug === "valeibol-cajamarca") return "/images/valeibol-court-wide.webp";
+  return place.coverImageUrl;
+}
+
 /** A compact crest: every business keeps its own visual identity on the map. */
 function markerMedalMarkup(place: MapPlace) {
   const fallback = `<span class="caxas-marker-medal__glyph" aria-hidden="true">${markerGlyph(place.sports)}</span>`;
@@ -279,7 +287,7 @@ export function CajamarcaMap({ catalog, sportSlug }: Props) {
 
       {activePlace ? (
         <article className="caxas-map-card">
-          {activePlace.coverImageUrl ? <img src={activePlace.coverImageUrl} alt={activePlace.coverAltText || `Instalaciones de ${activePlace.businessName}`} /> : <div className="caxas-map-card__image" aria-hidden="true"><Icon name="court" size={28} /></div>}
+          {localCover(activePlace) ? <img src={localCover(activePlace)!} alt={activePlace.coverAltText || `Instalaciones de ${activePlace.businessName}`} /> : <div className="caxas-map-card__image" aria-hidden="true"><Icon name="court" size={28} /></div>}
           <div className="caxas-map-card__body">
             <p><Icon name="location" size={13} /> {activePlace.address || activePlace.city || "Cajamarca, Perú"}</p>
             <h2>{activePlace.businessName}</h2>

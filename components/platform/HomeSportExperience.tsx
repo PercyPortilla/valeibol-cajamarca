@@ -52,7 +52,7 @@ export function HomeSportExperience({ sports, catalog, stats, sportCourtCounts }
         onSportChange={selectSport}
       />
 
-      <section className="platform-proof-strip" aria-label="Cómo funciona la plataforma">
+      <section className="platform-proof-strip" aria-label="Cómo funciona la plataforma" data-caxas-reveal>
         <div className="shell platform-proof-strip__inner">
           <div><span aria-hidden="true"><PlatformAssetIcon name="search" size={22} /></span><p><strong>Explora</strong><small>Elige el deporte y encuentra tu espacio.</small></p></div>
           <div><span aria-hidden="true"><PlatformAssetIcon name="stadium" size={22} /></span><p><strong>Conoce</strong><small>Descubre canchas, precios y horarios.</small></p></div>
@@ -60,7 +60,7 @@ export function HomeSportExperience({ sports, catalog, stats, sportCourtCounts }
         </div>
       </section>
 
-      <section className="platform-section platform-home-sports" id="deportes">
+      <section className="platform-section platform-home-sports" id="deportes" data-caxas-reveal>
         <div className="shell">
           <div className="platform-section__heading">
             <div><h2>¿Qué quieres jugar?</h2><p>Selecciona un deporte para encontrar canchas disponibles.</p></div>

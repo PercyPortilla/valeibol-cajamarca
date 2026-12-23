@@ -9,6 +9,7 @@ import { buildMarketplaceJsonLd } from "@/lib/platform/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { platformConfig } from "@/config/platform";
+import { CaxasScrollMotion } from "@/components/platform/CaxasScrollMotion";
 
 export const metadata: Metadata = {
   title: "Canchas y complejos deportivos en Cajamarca",
@@ -41,6 +42,7 @@ export default async function PlatformHomePage() {
     <div className="platform-page platform-home">
       <StructuredData data={buildMarketplaceJsonLd(businesses)} />
       <PlatformHeader premium />
+      <CaxasScrollMotion />
       <main id="platform-main" tabIndex={-1}>
         <HomeSportExperience
           sports={activeSports}
@@ -49,7 +51,7 @@ export default async function PlatformHomePage() {
           sportCourtCounts={sportCourtCountRecord}
         />
 
-        <section className="platform-section platform-home-featured" id="complejos">
+        <section className="platform-section platform-home-featured" id="complejos" data-caxas-reveal>
           <div className="shell">
             <div className="platform-section__heading">
               <div><h2>Complejos disponibles</h2><p>Conoce las instalaciones, precios y horarios de cada complejo.</p></div>
