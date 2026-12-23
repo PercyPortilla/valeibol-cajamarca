@@ -1,4 +1,5 @@
 import { createServerClient } from "@supabase/ssr";
+import { createClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import type { Database } from "./database.types";
 import { PLATFORM_ADMIN_BUSINESS_COOKIE, PLATFORM_ADMIN_BUSINESS_HEADER, validPlatformBusinessId } from "@/lib/auth/platformScope";
@@ -8,6 +9,22 @@ export function hasPublicSupabaseServerConfig() {
     process.env.NEXT_PUBLIC_SUPABASE_URL &&
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
   );
+}
+
+// Las consultas públicas de catálogo no dependen de la sesión ni de la sede
+// administrativa elegida. Este cliente no lee cookies, por lo que puede usarse
+// dentro de `unstable_cache` sin convertir la portada en una ruta dinámica.
+export function createPublicServerSupabaseClient() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+  if (!url || !anonKey) {
+    throw new Error("Faltan NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_ANON_KEY.");
+  }
+
+  return createClient<Database>(url, anonKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
 }
 
 export async function createServerSupabaseClient(options?: { explicitPlatformBusinessId?: string }) {
