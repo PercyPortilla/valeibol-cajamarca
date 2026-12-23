@@ -37,11 +37,21 @@ function escapeHtml(value: string) {
   return value.replace(/[&<>'"]/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[character] ?? character);
 }
 
+function localCrest(place: MapPlace) {
+  // These two are the approved, real brand assets already used by the platform.
+  // Keep the map independent from an external-storage URL that can expire or deny hotlinks.
+  if (place.businessSlug === "polideportivo-san-sebastian") return "/images/san-sebastian-logo.webp";
+  if (place.businessSlug === "valeibol-cajamarca") return "/images/valeibol-logo.webp";
+  return place.logoUrl;
+}
+
 /** A compact crest: every business keeps its own visual identity on the map. */
 function markerMedalMarkup(place: MapPlace) {
   const fallback = `<span class="caxas-marker-medal__glyph" aria-hidden="true">${markerGlyph(place.sports)}</span>`;
-  const logo = place.logoUrl
-    ? `<img class="caxas-marker-medal__logo" src="${escapeHtml(place.logoUrl)}" alt="" />`
+  const logoUrl = localCrest(place);
+  const isWideLogo = place.businessSlug === "valeibol-cajamarca";
+  const logo = logoUrl
+    ? `<img class="caxas-marker-medal__logo${isWideLogo ? " caxas-marker-medal__logo--wide" : ""}" src="${escapeHtml(logoUrl)}" alt="" />`
     : fallback;
   return `<span class="caxas-marker-medal" aria-hidden="true"><span class="caxas-marker-medal__ring"><span class="caxas-marker-medal__core">${logo}</span></span><span class="caxas-marker-medal__beacon"></span></span>`;
 }
