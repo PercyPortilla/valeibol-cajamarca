@@ -12,27 +12,45 @@ type Props = {
   lightingRequired?: boolean;
 };
 
+// Activos de marca aprobados para complejos ya publicados. Sirven de respaldo
+// mientras el catálogo de Supabase aún no tenga cargada la galería del negocio.
+function resolvedVisuals(business: PlatformBusinessCard) {
+  if (business.slug === "polideportivo-san-sebastian") {
+    return {
+      logoUrl: business.logoUrl ?? "/images/san-sebastian-logo.webp",
+      coverImageUrl: business.coverImageUrl ?? "/images/san-sebastian-voley-real.webp",
+      coverAltText: business.coverAltText ?? "Cancha techada del Polideportivo San Sebastián",
+    };
+  }
+  return {
+    logoUrl: business.logoUrl,
+    coverImageUrl: business.coverImageUrl,
+    coverAltText: business.coverAltText,
+  };
+}
+
 export function BusinessCard({ business, premium = false, lightingRequired = false }: Props) {
+  const visuals = resolvedVisuals(business);
   return (
     <article className={`platform-business-card${premium ? " platform-business-card--premium" : ""}`}>
       <div
-        className={business.coverImageUrl ? "platform-business-card__visual platform-business-card__visual--image" : "platform-business-card__visual"}
-        aria-hidden={business.coverImageUrl ? undefined : true}
+        className={visuals.coverImageUrl ? "platform-business-card__visual platform-business-card__visual--image" : "platform-business-card__visual"}
+        aria-hidden={visuals.coverImageUrl ? undefined : true}
       >
-        {business.coverImageUrl ? (
+        {visuals.coverImageUrl ? (
           <Image
             className="platform-business-card__cover"
-            src={business.coverImageUrl}
-            alt={business.coverAltText ?? `Instalaciones de ${business.name}`}
+            src={visuals.coverImageUrl}
+            alt={visuals.coverAltText ?? `Instalaciones de ${business.name}`}
             fill
             sizes="(max-width: 680px) calc(100vw - 24px), (max-width: 1000px) 50vw, 380px"
           />
         ) : null}
-        <span className={business.logoUrl ? "platform-business-card__logo-mark platform-business-card__logo-mark--image" : "platform-business-card__logo-mark"}>
-          {business.logoUrl ? (
+        <span className={visuals.logoUrl ? "platform-business-card__logo-mark platform-business-card__logo-mark--image" : "platform-business-card__logo-mark"}>
+          {visuals.logoUrl ? (
             <Image
               className="platform-business-card__logo"
-              src={business.logoUrl}
+              src={visuals.logoUrl}
               alt={`Logo de ${business.name}`}
               fill
               sizes="48px"
