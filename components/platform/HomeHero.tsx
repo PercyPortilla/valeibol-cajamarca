@@ -1,17 +1,23 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
-import { Button } from "@astryxdesign/core/Button";
-import { Theme } from "@astryxdesign/core/theme";
-import { themes, defaultThemeSlug } from "@/astryx-themes";
-import "@astryxdesign/core/astryx.css";
 import { Icon } from "@/components/ui/Icon";
 import type { PublicSport } from "@/lib/data/repositories/platformRepository";
 import type { PlatformCatalogItem } from "@/lib/data/repositories/platformRepository";
-import { CajamarcaMap } from "@/components/platform/CajamarcaMap";
 import { getHomeSportTheme, isNightSlot } from "@/lib/platform/homeHeroTheme";
 import { platformConfig } from "@/config/platform";
 import { isCajamarcaLightingTime } from "@/lib/platform/cajamarcaLighting";
+
+// El mapa trae motores de cartografía grandes. Separarlo del primer paquete
+// permite que la búsqueda y los botones estén listos antes que el mapa.
+const CajamarcaMap = dynamic(
+  () => import("@/components/platform/CajamarcaMap").then((module) => module.CajamarcaMap),
+  {
+    ssr: false,
+    loading: () => <div className="caxas-home-map caxas-home-map--loading" aria-label="Cargando mapa de complejos"><span>Preparando mapa de Cajamarca…</span></div>,
+  },
+);
 
 type Props = {
   sports: PublicSport[];
@@ -97,9 +103,11 @@ export function HomeHero({ sports, catalog, stats, sportSlug, onSportChange }: P
               <input name="hora" type="time" value={selectedTime} onChange={(event) => setSelectedTime(event.target.value)} />
             </label>
 
-            <div className="platform-home-search__action"><Theme theme={themes[defaultThemeSlug]} mode="dark">
-              <Button className="platform-home-search__submit" type="submit" label="Explorar canchas" variant="primary" size="lg" endContent={<span aria-hidden="true">→</span>} />
-            </Theme></div>
+            <div className="platform-home-search__action">
+              <button className="platform-home-search__submit" type="submit">
+                Explorar canchas <span aria-hidden="true">→</span>
+              </button>
+            </div>
           </form>
 
           <div className={`platform-night-indicator${reservationNeedsLighting ? " is-active" : ""}`} aria-live="polite">

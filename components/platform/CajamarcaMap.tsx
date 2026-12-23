@@ -133,7 +133,7 @@ export function CajamarcaMap({ catalog, sportSlug }: Props) {
       });
       readinessTimeout = window.setTimeout(() => {
         if (!mapReachedIdle) setMapUnavailable(true);
-      }, 5000);
+      }, 2200);
       mapRef.current = map;
     });
     return () => {
