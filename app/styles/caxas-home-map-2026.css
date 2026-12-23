@@ -19,8 +19,8 @@
 .platform-home .caxas-marker-medal { position: relative; display: grid; width: 60px; height: 66px; place-items: start center; filter: drop-shadow(0 8px 11px rgba(15,6,30,.68)); }
 .platform-home .caxas-marker-medal__ring { display: grid; width: 53px; height: 53px; place-items: center; border: 2px solid #f6d5ff; border-radius: 50%; background: conic-gradient(from 220deg,#6c27b6,#f2b7ff,#8b45da,#481882,#d799ff,#6c27b6); box-shadow: 0 0 0 3px rgba(43,14,74,.9), 0 0 0 6px rgba(202,109,255,.23), 0 0 24px rgba(194,96,255,.72); }
 .platform-home .caxas-marker-medal__core { display: grid; width: 41px; height: 41px; place-items: center; overflow: hidden; border: 1px solid rgba(255,255,255,.82); border-radius: 50%; background: radial-gradient(circle at 32% 25%,#fff,#eee7f3 55%,#ae88c7); box-shadow: inset 0 1px 3px rgba(39,11,61,.3); }
-.platform-home .caxas-marker-medal__logo { width: 100%; height: 100%; object-fit: contain; padding: 2px; }
-.platform-home .caxas-marker-medal__logo--wide { width: 126%; height: 58%; max-width: none; padding: 0; }
+.platform-home .caxas-marker-medal__logo { display: block; width: 100%; height: 100%; background-color: #f7f5fa; background-position: center; background-repeat: no-repeat; background-size: cover; }
+.platform-home .caxas-marker-medal__logo--wide { width: 100%; height: 100%; background-size: 132% auto; }
 .platform-home .caxas-marker-medal__glyph { color: #371056; font-size: 21px; line-height: 1; }
 .platform-home .caxas-marker-medal__beacon { position: absolute; top: 48px; width: 13px; height: 13px; border-right: 2px solid #f6d5ff; border-bottom: 2px solid #f6d5ff; border-radius: 0 0 4px 0; background: #8439ce; transform: rotate(45deg); box-shadow: 5px 5px 9px rgba(15,6,30,.65); }
 .platform-home .caxas-map-card { position: absolute; z-index: 3; top: 18px; right: 18px; width: min(260px, calc(100% - 36px)); overflow: hidden; border: 1px solid rgba(215,161,255,.78); border-radius: 13px; background: rgba(20,13,31,.96); color: #fbf8ff; box-shadow: 0 18px 42px rgba(0,0,0,.45); backdrop-filter: blur(12px); }

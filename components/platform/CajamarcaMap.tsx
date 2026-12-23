@@ -51,7 +51,7 @@ function markerMedalMarkup(place: MapPlace) {
   const logoUrl = localCrest(place);
   const isWideLogo = place.businessSlug === "valeibol-cajamarca";
   const logo = logoUrl
-    ? `<img class="caxas-marker-medal__logo${isWideLogo ? " caxas-marker-medal__logo--wide" : ""}" src="${escapeHtml(logoUrl)}" alt="" />`
+    ? `<span class="caxas-marker-medal__logo${isWideLogo ? " caxas-marker-medal__logo--wide" : ""}" style="background-image:url('${escapeHtml(logoUrl)}')"></span>`
     : fallback;
   return `<span class="caxas-marker-medal" aria-hidden="true"><span class="caxas-marker-medal__ring"><span class="caxas-marker-medal__core">${logo}</span></span><span class="caxas-marker-medal__beacon"></span></span>`;
 }
