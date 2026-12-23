@@ -16,6 +16,7 @@ type MapPlace = {
   address: string | null;
   latitude: number;
   longitude: number;
+  logoUrl: string | null;
   coverImageUrl: string | null;
   coverAltText: string | null;
   sports: { slug: string; name: string }[];
@@ -32,6 +33,19 @@ function markerGlyph(sports: MapPlace["sports"]) {
   return "⚽";
 }
 
+function escapeHtml(value: string) {
+  return value.replace(/[&<>'"]/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[character] ?? character);
+}
+
+/** A compact crest: every business keeps its own visual identity on the map. */
+function markerMedalMarkup(place: MapPlace) {
+  const fallback = `<span class="caxas-marker-medal__glyph" aria-hidden="true">${markerGlyph(place.sports)}</span>`;
+  const logo = place.logoUrl
+    ? `<img class="caxas-marker-medal__logo" src="${escapeHtml(place.logoUrl)}" alt="" />`
+    : fallback;
+  return `<span class="caxas-marker-medal" aria-hidden="true"><span class="caxas-marker-medal__ring"><span class="caxas-marker-medal__core">${logo}</span></span><span class="caxas-marker-medal__beacon"></span></span>`;
+}
+
 function makePlaces(catalog: PlatformCatalogItem[]): MapPlace[] {
   const grouped = new Map<string, MapPlace>();
   for (const row of catalog) {
@@ -45,6 +59,7 @@ function makePlaces(catalog: PlatformCatalogItem[]): MapPlace[] {
       address: row.venueAddress,
       latitude: row.latitude,
       longitude: row.longitude,
+      logoUrl: row.logoUrl,
       coverImageUrl: row.coverImageUrl,
       coverAltText: row.coverAltText,
       sports: [],
@@ -142,9 +157,9 @@ export function CajamarcaMap({ catalog, sportSlug }: Props) {
       const markers = visiblePlaces.map((place) => {
         const icon = leaflet.divIcon({
           className: "caxas-leaflet-marker-wrap",
-          html: `<span class="caxas-leaflet-marker"><i>${markerGlyph(place.sports)}</i></span>`,
-          iconSize: [46, 46],
-          iconAnchor: [23, 43],
+          html: markerMedalMarkup(place),
+          iconSize: [60, 66],
+          iconAnchor: [30, 61],
         });
         return leaflet.marker([place.latitude, place.longitude], { icon, title: place.businessName })
           .on("click", () => setSelected(place))
@@ -166,7 +181,7 @@ export function CajamarcaMap({ catalog, sportSlug }: Props) {
         element.type = "button";
         element.className = "caxas-map-marker";
         element.setAttribute("aria-label", `Ver ${place.businessName}`);
-        element.innerHTML = `<span>${markerGlyph(place.sports)}</span>`;
+        element.innerHTML = markerMedalMarkup(place);
         element.addEventListener("click", () => {
           setSelected(place);
           mapRef.current?.flyTo({ center: [place.longitude, place.latitude], zoom: 15.2, pitch: 56, essential: true });

@@ -6,8 +6,6 @@
 .platform-home .caxas-home-map .leaflet-control-zoom { overflow: hidden; border: 1px solid #76529c; border-radius: 10px; box-shadow: none; }
 .platform-home .caxas-home-map .leaflet-control-zoom a { border-color: #76529c; background: #171020; color: #f3e8ff; }
 .platform-home .caxas-leaflet-marker-wrap { background: transparent; border: 0; }
-.platform-home .caxas-leaflet-marker { display: grid; place-items: center; width: 42px; height: 42px; border: 2px solid #f1c7ff; border-radius: 50% 50% 50% 0; background: linear-gradient(145deg,#efb9ff,#8136d6); color: #1c0c2d; box-shadow: 0 0 0 6px rgba(188,105,255,.16), 0 8px 24px rgba(39,7,80,.72); transform: rotate(-45deg); font-size: 18px; }
-.platform-home .caxas-leaflet-marker i { display: block; transform: rotate(45deg); font-style: normal; }
 .platform-home .caxas-home-map .maplibregl-ctrl-attrib { background: rgba(14,10,23,.78); color: #c7b4d9; font-size: 9px; }
 .platform-home .caxas-home-map .maplibregl-ctrl-attrib a { color: #dbb7ff; }
 .platform-home .caxas-home-map .maplibregl-ctrl-group { border: 1px solid #76529c; border-radius: 10px; overflow: hidden; box-shadow: none; background: #171020; }
@@ -16,9 +14,14 @@
 .platform-home .caxas-home-map__label, .platform-home .caxas-home-map__count { position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 8px 11px; border: 1px solid rgba(218,169,255,.55); border-radius: 999px; background: rgba(20,12,31,.85); color: #f1e9f8; font-size: 12px; font-weight: 650; backdrop-filter: blur(8px); }
 .platform-home .caxas-home-map__label { top: 14px; left: 14px; }
 .platform-home .caxas-home-map__count { right: 14px; bottom: 14px; }
-.platform-home .caxas-map-marker { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 2px solid #f1c7ff; border-radius: 50% 50% 50% 0; background: linear-gradient(145deg,#efb9ff,#8136d6); color: #1c0c2d; box-shadow: 0 0 0 6px rgba(188,105,255,.16), 0 8px 24px rgba(39,7,80,.72); transform: rotate(-45deg); cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; }
-.platform-home .caxas-map-marker:hover { transform: rotate(-45deg) scale(1.12); box-shadow: 0 0 0 10px rgba(212,135,255,.22), 0 10px 30px rgba(39,7,80,.85); }
-.platform-home .caxas-map-marker span { display: block; transform: rotate(45deg); font-size: 20px; line-height: 1; }
+.platform-home .caxas-map-marker { width: 60px; height: 66px; padding: 0; border: 0; background: transparent; cursor: pointer; transition: transform .2s ease, filter .2s ease; }
+.platform-home .caxas-map-marker:hover { transform: translateY(-3px) scale(1.08); filter: drop-shadow(0 12px 18px rgba(107,39,184,.48)); }
+.platform-home .caxas-marker-medal { position: relative; display: grid; width: 60px; height: 66px; place-items: start center; filter: drop-shadow(0 8px 11px rgba(15,6,30,.68)); }
+.platform-home .caxas-marker-medal__ring { display: grid; width: 53px; height: 53px; place-items: center; border: 2px solid #f6d5ff; border-radius: 50%; background: conic-gradient(from 220deg,#6c27b6,#f2b7ff,#8b45da,#481882,#d799ff,#6c27b6); box-shadow: 0 0 0 3px rgba(43,14,74,.9), 0 0 0 6px rgba(202,109,255,.23), 0 0 24px rgba(194,96,255,.72); }
+.platform-home .caxas-marker-medal__core { display: grid; width: 41px; height: 41px; place-items: center; overflow: hidden; border: 1px solid rgba(255,255,255,.82); border-radius: 50%; background: radial-gradient(circle at 32% 25%,#fff,#eee7f3 55%,#ae88c7); box-shadow: inset 0 1px 3px rgba(39,11,61,.3); }
+.platform-home .caxas-marker-medal__logo { width: 100%; height: 100%; object-fit: contain; padding: 3px; }
+.platform-home .caxas-marker-medal__glyph { color: #371056; font-size: 21px; line-height: 1; }
+.platform-home .caxas-marker-medal__beacon { position: absolute; top: 48px; width: 13px; height: 13px; border-right: 2px solid #f6d5ff; border-bottom: 2px solid #f6d5ff; border-radius: 0 0 4px 0; background: #8439ce; transform: rotate(45deg); box-shadow: 5px 5px 9px rgba(15,6,30,.65); }
 .platform-home .caxas-map-card { position: absolute; z-index: 3; top: 18px; right: 18px; width: min(260px, calc(100% - 36px)); overflow: hidden; border: 1px solid rgba(215,161,255,.78); border-radius: 13px; background: rgba(20,13,31,.96); color: #fbf8ff; box-shadow: 0 18px 42px rgba(0,0,0,.45); backdrop-filter: blur(12px); }
 .platform-home .caxas-map-card > img, .platform-home .caxas-map-card__image { display: block; width: 100%; height: 104px; object-fit: cover; background: radial-gradient(circle at 50% 35%,#8150a9,#2a133f 62%,#100917); }
 .platform-home .caxas-map-card__image { display: grid; place-items: center; color: #e1bcff; }
