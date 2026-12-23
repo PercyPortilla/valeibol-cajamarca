@@ -1,4 +1,4 @@
-import { createServerSupabaseClient } from "@/lib/data/supabase/server";
+import { createPublicServerSupabaseClient } from "@/lib/data/supabase/server";
 import type { Database } from "@/lib/data/supabase/database.types";
 import type { PlatformCatalogItem, PlatformCatalogQuery, PlatformRepository, PublicSport } from "./platformRepository";
 
@@ -31,7 +31,7 @@ function toCoverAltText(value: string | null, businessName: string) {
 
 export class SupabasePlatformRepository implements PlatformRepository {
   async listSports(): Promise<PublicSport[]> {
-    const client = await createServerSupabaseClient();
+    const client = createPublicServerSupabaseClient();
     const { data, error } = await client.rpc("get_public_sports");
     if (error) throw new Error(`platform_sports:${error.code ?? "rpc_error"}`);
     type Row = Database["public"]["Functions"]["get_public_sports"]["Returns"][number];
@@ -45,7 +45,7 @@ export class SupabasePlatformRepository implements PlatformRepository {
   }
 
   async listCatalog(query: PlatformCatalogQuery = {}): Promise<PlatformCatalogItem[]> {
-    const client = await createServerSupabaseClient();
+    const client = createPublicServerSupabaseClient();
     const { data, error } = await client.rpc("get_public_platform_catalog", {
       p_sport_slug: query.sportSlug?.trim() || null,
       p_city: query.city?.trim() || null,
