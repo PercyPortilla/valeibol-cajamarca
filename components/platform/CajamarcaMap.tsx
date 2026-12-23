@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { PlatformCatalogItem } from "@/lib/data/repositories/platformRepository";
 import { Icon } from "@/components/ui/Icon";
+import { PlatformAssetIcon } from "@/components/platform/PlatformAssetIcon";
 
 type Props = { catalog: PlatformCatalogItem[]; sportSlug: string };
 
@@ -268,11 +269,11 @@ export function CajamarcaMap({ catalog, sportSlug }: Props) {
     <section className="caxas-home-map" aria-label="Mapa de complejos deportivos habilitados en Cajamarca">
       {!mapUnavailable ? <div ref={containerRef} className="caxas-home-map__canvas" /> : <div ref={fallbackRef} className="caxas-home-map__canvas caxas-home-map__canvas--fallback" />}
       <div className="caxas-home-map__wash" aria-hidden="true" />
-      <div className="caxas-home-map__label"><Icon name="location" size={15} /> Cajamarca, Perú</div>
+      <div className="caxas-home-map__label"><PlatformAssetIcon name="map" size={15} /> Cajamarca, Perú</div>
       <button className="caxas-home-map__locate" type="button" onClick={locateVisitor} disabled={locationStatus === "locating"}>
-        <Icon name="location" size={15} /> {locationStatus === "locating" ? "Ubicando…" : "Mi ubicación"}
+        <PlatformAssetIcon name="map" size={15} /> {locationStatus === "locating" ? "Ubicando…" : "Mi ubicación"}
       </button>
-      <div className="caxas-home-map__count"><Icon name="court" size={15} /> {visiblePlaces.length} {visiblePlaces.length === 1 ? "sede con ubicación" : "sedes con ubicación"}</div>
+      <div className="caxas-home-map__count"><PlatformAssetIcon name="stadium" size={15} /> {visiblePlaces.length} {visiblePlaces.length === 1 ? "sede con ubicación" : "sedes con ubicación"}</div>
       {locationStatus === "denied" ? <p className="caxas-home-map__location-note" role="status">No compartiste tu ubicación. Puedes activarla desde el navegador.</p> : null}
       {locationStatus === "error" ? <p className="caxas-home-map__location-note" role="status">No pudimos encontrar tu ubicación en este momento.</p> : null}
 

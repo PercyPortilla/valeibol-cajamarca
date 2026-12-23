@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { Icon } from "@/components/ui/Icon";
+import { PlatformAssetIcon, sportAssetIconName } from "@/components/platform/PlatformAssetIcon";
 import type { PublicSport } from "@/lib/data/repositories/platformRepository";
 import type { PlatformCatalogItem } from "@/lib/data/repositories/platformRepository";
 import { getHomeSportTheme, isNightSlot } from "@/lib/platform/homeHeroTheme";
@@ -66,7 +67,7 @@ export function HomeHero({ sports, catalog, stats, sportSlug, onSportChange }: P
     >
       <div className="shell platform-home-hero__grid">
         <div className="platform-home-hero__copy">
-          <span className="platform-live-label"><Icon name="location" size={16} /> {platformConfig.regionLabel}</span>
+          <span className="platform-live-label"><PlatformAssetIcon name="map" size={16} /> {platformConfig.regionLabel}</span>
           <h1>Encuentra dónde jugar <span>en Cajamarca</span></h1>
           <p>Explora los espacios deportivos de la ciudad, conoce sus precios y coordina tu próximo partido directamente por WhatsApp.</p>
           <strong className="platform-home-hero__tagline">Todo el deporte de Cajamarca, en una sola plataforma.</strong>
@@ -88,7 +89,7 @@ export function HomeHero({ sports, catalog, stats, sportSlug, onSportChange }: P
             </label>
 
             <div className="platform-home-search__coverage" aria-label={`Cobertura actual: ${platformConfig.regionLabel}`}>
-              <strong><Icon name="location" size={15} /> {platformConfig.regionLabel}</strong>
+              <strong><PlatformAssetIcon name="map" size={15} /> {platformConfig.regionLabel}</strong>
               <small>Cobertura actual</small>
               <input type="hidden" name="ciudad" value={platformConfig.city} />
             </div>
@@ -99,13 +100,13 @@ export function HomeHero({ sports, catalog, stats, sportSlug, onSportChange }: P
             </label>
 
             <label>
-              <span><Icon name="clock" size={14} /> Hora</span>
+              <span><PlatformAssetIcon name="clock" size={14} /> Hora</span>
               <input name="hora" type="time" value={selectedTime} onChange={(event) => setSelectedTime(event.target.value)} />
             </label>
 
             <div className="platform-home-search__action">
               <button className="platform-home-search__submit" type="submit">
-                Explorar canchas <span aria-hidden="true">→</span>
+                <PlatformAssetIcon name="search" size={17} /> Explorar canchas <span aria-hidden="true">→</span>
               </button>
             </div>
           </form>
@@ -130,7 +131,7 @@ export function HomeHero({ sports, catalog, stats, sportSlug, onSportChange }: P
                 aria-pressed={active}
                 onClick={() => onSportChange(sport.slug)}
               >
-                <Icon name={sportTheme.icon} size={18} />
+                <PlatformAssetIcon name={sportAssetIconName(sport.slug)} size={18} />
                 <span>{sport.name}</span>
               </button>
             );

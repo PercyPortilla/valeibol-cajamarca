@@ -86,7 +86,7 @@
 .platform-home .platform-sport-card { display: grid; grid-template-columns: minmax(0,1fr) auto; grid-template-rows: auto 1fr; min-width: 0; min-height: 168px; height: auto; padding: 20px; gap: 12px; border: 1px solid var(--editorial-line); border-radius: 12px; background: var(--editorial-surface); box-shadow: none; text-align: left; }
 .platform-home .platform-sport-card::before,.platform-home .platform-sport-card::after { content: none; }
 .platform-home .platform-sport-card > .platform-sport-card__emblem { width: 48px; height: 48px; padding: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; color: var(--caxas-sport-color,var(--editorial-accent)); }
-.platform-home .platform-sport-card .caxas-sport-emblem { width: 40px; height: 40px; filter: none; }
+.platform-home .platform-sport-card .caxas-sport-emblem { width: 40px; height: 40px; filter: invert(86%) sepia(17%) saturate(1115%) hue-rotate(222deg) brightness(104%) contrast(96%); }
 .platform-home .platform-sport-card > div { grid-column: 1 / -1; grid-row: 2; display: grid; align-content: end; gap: 4px; min-width: 0; }
 .platform-home .platform-sport-card strong { color: var(--editorial-text); font-size: 21px; line-height: 1.2; font-weight: 650; letter-spacing: -.02em; }
 .platform-home .platform-sport-card small { color: var(--editorial-muted); font-size: 12px; line-height: 1.4; font-weight: 450; }

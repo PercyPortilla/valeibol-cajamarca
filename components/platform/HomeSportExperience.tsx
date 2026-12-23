@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { HomeHero } from "@/components/platform/HomeHero";
-import { Icon } from "@/components/ui/Icon";
+import { PlatformAssetIcon } from "@/components/platform/PlatformAssetIcon";
 import { SportEmblem } from "@/components/platform/SportEmblem";
 import type { PlatformCatalogItem, PublicSport } from "@/lib/data/repositories/platformRepository";
 import { ADMIN_RECOVERY_PENDING_KEY, adminRecoveryLandingDestination } from "@/lib/auth/adminRecoveryLanding";
@@ -54,9 +54,9 @@ export function HomeSportExperience({ sports, catalog, stats, sportCourtCounts }
 
       <section className="platform-proof-strip" aria-label="Cómo funciona la plataforma">
         <div className="shell platform-proof-strip__inner">
-          <div><span aria-hidden="true"><Icon name="court" size={22} /></span><p><strong>Explora</strong><small>Elige el deporte y encuentra tu espacio.</small></p></div>
-          <div><span aria-hidden="true"><Icon name="clock" size={22} /></span><p><strong>Conoce</strong><small>Descubre canchas, precios y horarios.</small></p></div>
-          <div><span aria-hidden="true"><Icon name="whatsapp" size={22} /></span><p><strong>Coordina</strong><small>Habla por WhatsApp con el complejo.</small></p></div>
+          <div><span aria-hidden="true"><PlatformAssetIcon name="search" size={22} /></span><p><strong>Explora</strong><small>Elige el deporte y encuentra tu espacio.</small></p></div>
+          <div><span aria-hidden="true"><PlatformAssetIcon name="stadium" size={22} /></span><p><strong>Conoce</strong><small>Descubre canchas, precios y horarios.</small></p></div>
+          <div><span aria-hidden="true"><PlatformAssetIcon name="handshake" size={22} /></span><p><strong>Coordina</strong><small>Habla por WhatsApp con el complejo.</small></p></div>
         </div>
       </section>
 

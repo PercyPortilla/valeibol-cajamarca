@@ -285,7 +285,7 @@
   color: var(--caxas-sport-color,#bd7aff);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.13),0 14px 25px rgba(0,0,0,.25);
 }
-.platform-home .caxas-sport-emblem { width: 52px; height: 52px; filter: drop-shadow(0 0 8px color-mix(in srgb,var(--caxas-sport-color,#bd7aff) 28%,transparent)); }
+.platform-home .caxas-sport-emblem { width: 52px; height: 52px; filter: invert(86%) sepia(17%) saturate(1115%) hue-rotate(222deg) brightness(104%) contrast(96%) drop-shadow(0 0 8px color-mix(in srgb,var(--caxas-sport-color,#bd7aff) 28%,transparent)); }
 .platform-home .platform-sport-card:hover .caxas-sport-emblem { transform: scale(1.075); }
 .platform-home .platform-sport-card:hover .platform-sport-card__emblem { border-color: var(--caxas-sport-color,#bd7aff); }
 .platform-home .platform-sport-card--futsal .caxas-sport-emblem { width: 55px; height: 55px; }

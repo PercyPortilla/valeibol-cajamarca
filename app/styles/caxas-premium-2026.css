@@ -142,6 +142,13 @@
   font-weight: 600;
   letter-spacing: .035em;
 }
+
+/* Íconos gráficos aportados para el lenguaje visual de la portada. */
+.platform-home .platform-asset-icon { width: 1em; height: 1em; flex: 0 0 auto; object-fit: contain; filter: invert(87%) sepia(19%) saturate(1083%) hue-rotate(221deg) brightness(104%) contrast(97%); }
+.platform-home .platform-asset-icon--whatsapp { filter: none; }
+.platform-home .platform-home-search__submit .platform-asset-icon { width: 18px; height: 18px; filter: invert(12%) sepia(22%) saturate(859%) hue-rotate(230deg) brightness(91%) contrast(92%); }
+.platform-home .platform-home-hero__sport .platform-asset-icon { width: 18px; height: 18px; }
+.platform-home .platform-proof-strip .platform-asset-icon { width: 22px; height: 22px; }
 .platform-home .platform-home-hero__copy h1 {
   max-width: 625px;
   margin: 25px 0 22px;
