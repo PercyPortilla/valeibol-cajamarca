@@ -86,7 +86,6 @@
   backdrop-filter: blur(15px) saturate(125%);
 }
 .platform-home .platform-home-hero__finder::before,
-.platform-home .caxas-home-map::before,
 .platform-home .platform-home-hero__footer::before {
   position: absolute;
   z-index: 0;
@@ -101,7 +100,22 @@
   opacity: .72;
   pointer-events: none;
 }
-.platform-home :is(.platform-home-hero__finder, .caxas-home-map, .platform-home-hero__footer) > * { position: relative; z-index: 1; }
+.platform-home :is(.platform-home-hero__finder, .platform-home-hero__footer) > * { position: relative; z-index: 1; }
+/* Map layers and controls require their own absolute positioning. */
+.platform-page header.platform-header--premium,
+.platform-page header.platform-header--premium.is-compact {
+  position: static !important;
+  top: auto !important;
+  transform: none !important;
+  transition: none !important;
+  width: min(calc(100% - 24px), 1220px);
+  margin: 12px auto 0;
+}
+.platform-page header.platform-header--premium.is-compact .platform-brand { transform: none; }
+.platform-page header .platform-skip-link:not(:focus) {
+  width: 1px; height: 1px; padding: 0; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
 .platform-home .platform-home-hero__sport,
 .platform-home .platform-market-stats div {
   border-color: rgba(238, 221, 255, .18);

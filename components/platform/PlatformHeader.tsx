@@ -7,15 +7,6 @@ import { CaxasChromeBrand } from "@/components/brand/CaxasChromeBrand";
 
 export function PlatformHeader({ premium = false }: { premium?: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [compact, setCompact] = useState(false);
-
-  useEffect(() => {
-    if (!premium) return;
-    const syncHeader = () => setCompact(window.scrollY > 28);
-    syncHeader();
-    window.addEventListener("scroll", syncHeader, { passive: true });
-    return () => window.removeEventListener("scroll", syncHeader);
-  }, [premium]);
 
   useEffect(() => {
     const closeWithEscape = (event: KeyboardEvent) => {
@@ -36,7 +27,7 @@ export function PlatformHeader({ premium = false }: { premium?: boolean }) {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className={`${premium ? "platform-header platform-header--premium" : "platform-header"}${compact ? " is-compact" : ""}${menuOpen ? " is-menu-open" : ""}`}>
+    <header className={`${premium ? "platform-header platform-header--premium" : "platform-header"}${menuOpen ? " is-menu-open" : ""}`}>
       <a className="platform-skip-link" href="#platform-main">Saltar al contenido principal</a>
       <div className="shell platform-header__inner">
         <Link className="platform-brand" href="/" aria-label={`Ir al inicio de ${platformConfig.name}`}>
