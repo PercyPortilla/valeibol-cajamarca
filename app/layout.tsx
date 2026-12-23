@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { resolveSiteUrl } from "@/lib/platform/siteUrl";
 import { platformConfig } from "@/config/platform";
+import { CaxasInterfaceMotion } from "@/components/platform/CaxasInterfaceMotion";
 import "leaflet/dist/leaflet.css";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "./globals.css";
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="es">
-      <body>{children}</body>
+      <body><CaxasInterfaceMotion />{children}</body>
     </html>
   );
 }

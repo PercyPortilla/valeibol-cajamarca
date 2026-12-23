@@ -1,0 +1,151 @@
+/* CAXAS interface motion system — inspired by the visual principles in the supplied reference:
+   layered gradients, tactile controls and restrained motion. No runtime animation library. */
+
+.platform-home,
+.platform-sport-landing,
+.platform-public-premium:not(.ss-cinema-world) {
+  isolation: isolate;
+}
+
+/* A very quiet ambient glow makes the platform feel alive without placing a dark filter over content. */
+.platform-home::before,
+.platform-sport-landing::before,
+.platform-public-premium:not(.ss-cinema-world)::before {
+  position: fixed;
+  z-index: -1;
+  top: -24vh;
+  right: -18vw;
+  width: min(58vw, 740px);
+  height: min(58vw, 740px);
+  border-radius: 47% 53% 58% 42% / 42% 42% 58% 58%;
+  background: radial-gradient(circle at 42% 44%, rgba(183, 104, 255, .13), rgba(111, 50, 183, .045) 42%, transparent 70%);
+  content: "";
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+/* Header: a brand stage on the left and a calm independent navigation group on the right. */
+.platform-page .platform-header--premium {
+  width: min(calc(100% - 44px), 1280px);
+  margin-top: 14px;
+  border-color: rgba(220, 188, 255, .19);
+  border-radius: 20px;
+  background: linear-gradient(105deg, rgba(13, 10, 20, .97), rgba(18, 12, 29, .90));
+  box-shadow: 0 20px 52px rgba(0, 0, 0, .26), inset 0 1px rgba(255, 255, 255, .08);
+}
+.platform-page .platform-header--premium::after {
+  position: absolute;
+  right: 24px;
+  bottom: -1px;
+  left: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(227, 181, 255, .8), transparent);
+  content: "";
+  opacity: .72;
+}
+.platform-page .platform-header--premium .platform-header__inner { min-height: 82px; }
+.platform-page .platform-header--premium .platform-brand {
+  padding-right: 18px;
+  border-right: 1px solid rgba(226, 201, 255, .12);
+}
+.platform-page .platform-header--premium .caxas-chrome-brand__wordmark { width: clamp(196px, 17vw, 236px); }
+.platform-page .platform-header--premium .platform-nav {
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid rgba(226, 201, 255, .10);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .025);
+}
+.platform-page .platform-header--premium .platform-nav a { min-height: 40px; padding-inline: 13px; }
+.platform-page .platform-header--premium .platform-nav .platform-nav__primary {
+  position: relative;
+  overflow: hidden;
+  min-width: 154px;
+  border: 1px solid rgba(248, 228, 255, .42);
+  background: linear-gradient(118deg, #f0caff, #bd72fc 50%, #d99fff);
+  box-shadow: 0 8px 24px rgba(173, 85, 243, .28), inset 0 1px rgba(255,255,255,.38);
+}
+.platform-page .platform-header--premium .platform-nav .platform-nav__primary::before,
+.platform-public-premium .button--primary::before,
+.ss-cinema-world .ss-cinema-button--primary::before {
+  position: absolute;
+  top: -80%;
+  left: -30%;
+  width: 28%;
+  height: 260%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.6), transparent);
+  content: "";
+  transform: rotate(22deg) translateX(-380%);
+  transition: transform .65s cubic-bezier(.2,.8,.2,1);
+}
+@media (hover: hover) {
+  .platform-page .platform-header--premium .platform-nav .platform-nav__primary:hover::before,
+  .platform-public-premium .button--primary:hover::before,
+  .ss-cinema-world .ss-cinema-button--primary:hover::before { transform: rotate(22deg) translateX(740%); }
+}
+.platform-page .platform-header--premium.is-compact { width: min(calc(100% - 58px), 1170px); margin-top: 9px; }
+
+/* Uiverse-style tactile layers, shared by the catalogue and the individual pages. */
+.platform-home :is(.platform-business-card, .platform-home-hero__sport),
+.platform-sport-landing .platform-business-card,
+.platform-public-premium:not(.ss-cinema-world) :is(.platform-venue-card, .platform-court-card, .platform-service-card, .platform-gallery-card) {
+  transition: transform .32s cubic-bezier(.2,.8,.2,1), border-color .32s ease, box-shadow .32s ease;
+}
+@media (hover: hover) {
+  .platform-home .platform-business-card:hover,
+  .platform-sport-landing .platform-business-card:hover,
+  .platform-public-premium:not(.ss-cinema-world) :is(.platform-venue-card, .platform-court-card, .platform-service-card, .platform-gallery-card):hover {
+    transform: translateY(-5px);
+    border-color: rgba(212, 153, 255, .52);
+    box-shadow: 0 22px 44px rgba(0, 0, 0, .24), 0 0 0 1px rgba(214, 154, 255, .10);
+  }
+}
+.platform-public-premium .button--primary,
+.ss-cinema-world .ss-cinema-button--primary { position: relative; overflow: hidden; }
+
+/* Organic, image-only corners: an application of Fancy Border Radius without compromising controls. */
+.platform-public-premium:not(.ss-cinema-world) .platform-complex-hero__image,
+.platform-sport-landing .platform-sport-landing__visual {
+  border-radius: 36% 64% 42% 58% / 42% 39% 61% 58%;
+  overflow: hidden;
+}
+.platform-public-premium:not(.ss-cinema-world) .platform-complex-hero__image { box-shadow: 0 24px 70px rgba(112, 54, 156, .18); }
+
+/* Entrance motion stays one-time, follows system accessibility preference, and works on all public child pages. */
+.caxas-enter { opacity: 0; transform: translateY(22px); }
+.caxas-entered { opacity: 1; transform: translateY(0); transition: opacity .68s cubic-bezier(.16,1,.3,1), transform .68s cubic-bezier(.16,1,.3,1); }
+
+/* Tenant header gets the same quality of navigation without stealing its own identity. */
+.business-site-header {
+  position: relative;
+  border-bottom-color: rgba(201, 238, 119, .20);
+}
+.business-site-header::after {
+  position: absolute;
+  right: 7%; bottom: -1px; left: 7%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(196,238,119,.65), transparent);
+  content: "";
+}
+.business-site-header__primary { position: relative; overflow: hidden; }
+.business-site-header__primary::after {
+  position: absolute; inset: 0; background: linear-gradient(110deg, transparent 28%, rgba(255,255,255,.25) 48%, transparent 68%);
+  content: ""; transform: translateX(-115%); transition: transform .56s ease;
+}
+@media (hover: hover) { .business-site-header__primary:hover::after { transform: translateX(115%); } }
+
+@media (max-width: 700px) {
+  .platform-page .platform-header--premium { width: calc(100% - 20px); border-radius: 17px; }
+  .platform-page .platform-header--premium .platform-brand { padding-right: 0; border-right: 0; }
+  .platform-page .platform-header--premium .platform-nav { padding: 10px; border-radius: 16px; }
+  .platform-page .platform-header--premium .platform-nav .platform-nav__primary { min-width: 0; }
+  .platform-home::before, .platform-sport-landing::before, .platform-public-premium:not(.ss-cinema-world)::before { top: -9vh; right: -50vw; width: 100vw; height: 100vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caxas-enter { opacity: 1; transform: none; }
+  .caxas-entered,
+  .platform-home :is(.platform-business-card, .platform-home-hero__sport),
+  .platform-sport-landing .platform-business-card,
+  .platform-public-premium:not(.ss-cinema-world) :is(.platform-venue-card, .platform-court-card, .platform-service-card, .platform-gallery-card),
+  .business-site-header__primary::after { transition: none; }
+}
