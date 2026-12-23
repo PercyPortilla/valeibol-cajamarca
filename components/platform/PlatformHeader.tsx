@@ -25,6 +25,14 @@ export function PlatformHeader({ premium = false }: { premium?: boolean }) {
     return () => window.removeEventListener("keydown", closeWithEscape);
   }, []);
 
+  // A mobile menu must never follow the visitor through the page or cover the content.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const closeOnScroll = () => setMenuOpen(false);
+    window.addEventListener("scroll", closeOnScroll, { passive: true, once: true });
+    return () => window.removeEventListener("scroll", closeOnScroll);
+  }, [menuOpen]);
+
   const closeMenu = () => setMenuOpen(false);
 
   return (
