@@ -22,6 +22,8 @@ type MapPlace = {
   sports: { slug: string; name: string }[];
 };
 
+type VisitorLocation = { latitude: number; longitude: number; accuracy: number };
+
 function isCoordinate(value: number | null, min: number, max: number): value is number {
   return typeof value === "number" && Number.isFinite(value) && value >= min && value <= max;
 }
@@ -85,9 +87,12 @@ export function CajamarcaMap({ catalog, sportSlug }: Props) {
   const fallbackRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<import("maplibre-gl").Map | null>(null);
   const markersRef = useRef<import("maplibre-gl").Marker[]>([]);
+  const visitorMarkerRef = useRef<import("maplibre-gl").Marker | null>(null);
   const [selected, setSelected] = useState<MapPlace | null>(null);
   const [mapReady, setMapReady] = useState(false);
   const [mapUnavailable, setMapUnavailable] = useState(false);
+  const [visitorLocation, setVisitorLocation] = useState<VisitorLocation | null>(null);
+  const [locationStatus, setLocationStatus] = useState<"idle" | "locating" | "ready" | "denied" | "error">("idle");
   const places = useMemo(() => makePlaces(catalog), [catalog]);
   const visiblePlaces = useMemo(
     () => places.filter((place) => !sportSlug || place.sports.some((sport) => sport.slug === sportSlug)),
@@ -145,6 +150,24 @@ export function CajamarcaMap({ catalog, sportSlug }: Props) {
   }, [places]);
 
   useEffect(() => {
+    if (!mapReady || !mapRef.current || !visitorLocation) return;
+    let cancelled = false;
+    void import("maplibre-gl").then((maplibregl) => {
+      if (cancelled || !mapRef.current) return;
+      visitorMarkerRef.current?.remove();
+      const element = document.createElement("span");
+      element.className = "caxas-visitor-marker";
+      element.setAttribute("role", "img");
+      element.setAttribute("aria-label", "Tu ubicación aproximada");
+      visitorMarkerRef.current = new maplibregl.Marker({ element, anchor: "center" })
+        .setLngLat([visitorLocation.longitude, visitorLocation.latitude])
+        .addTo(mapRef.current);
+      mapRef.current.flyTo({ center: [visitorLocation.longitude, visitorLocation.latitude], zoom: Math.max(mapRef.current.getZoom(), 15), essential: true });
+    });
+    return () => { cancelled = true; };
+  }, [mapReady, visitorLocation]);
+
+  useEffect(() => {
     if (!mapUnavailable || !fallbackRef.current) return;
     let disposed = false;
     let fallbackMap: import("leaflet").Map | null = null;
@@ -157,11 +180,15 @@ export function CajamarcaMap({ catalog, sportSlug }: Props) {
       );
       leaflet.control.zoom({ position: "bottomright" }).addTo(fallbackMap);
       leaflet.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
-        maxZoom: 19,
+        // Este servicio solo publica detalle real hasta z16 en esta cobertura.
+        // No permitir más zoom evita los cuadros "Map data not yet available".
+        maxNativeZoom: 16,
+        maxZoom: 16,
         attribution: "Tiles &copy; Esri — Esri, HERE, Garmin, FAO, NOAA, USGS, OpenStreetMap contributors, and the GIS User Community",
       }).addTo(fallbackMap);
       leaflet.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
-        maxZoom: 19,
+        maxNativeZoom: 16,
+        maxZoom: 16,
         attribution: "",
       }).addTo(fallbackMap);
       const markers = visiblePlaces.map((place) => {
@@ -176,9 +203,26 @@ export function CajamarcaMap({ catalog, sportSlug }: Props) {
           .addTo(fallbackMap!);
       });
       if (markers.length > 1) fallbackMap.fitBounds(leaflet.featureGroup(markers).getBounds(), { padding: [38, 38], maxZoom: 15 });
+      if (visitorLocation) {
+        leaflet.circle([visitorLocation.latitude, visitorLocation.longitude], {
+          radius: Math.max(visitorLocation.accuracy, 12),
+          color: "#dca6ff",
+          fillColor: "#a961ff",
+          fillOpacity: 0.16,
+          weight: 1,
+        }).addTo(fallbackMap);
+        const visitorIcon = leaflet.divIcon({
+          className: "caxas-leaflet-visitor-wrap",
+          html: '<span class="caxas-visitor-marker" aria-hidden="true"></span>',
+          iconSize: [26, 26],
+          iconAnchor: [13, 13],
+        });
+        leaflet.marker([visitorLocation.latitude, visitorLocation.longitude], { icon: visitorIcon, title: "Tu ubicación aproximada" }).addTo(fallbackMap);
+        fallbackMap.flyTo([visitorLocation.latitude, visitorLocation.longitude], Math.max(fallbackMap.getZoom(), 15));
+      }
     });
     return () => { disposed = true; fallbackMap?.remove(); };
-  }, [mapUnavailable, visiblePlaces]);
+  }, [mapUnavailable, visiblePlaces, visitorLocation]);
 
   useEffect(() => {
     if (!mapReady || !mapRef.current) return;
@@ -204,13 +248,33 @@ export function CajamarcaMap({ catalog, sportSlug }: Props) {
   }, [mapReady, visiblePlaces, selected]);
 
   const activePlace = selected && visiblePlaces.some((place) => place.id === selected.id) ? selected : null;
+  const locateVisitor = () => {
+    if (!("geolocation" in navigator)) {
+      setLocationStatus("error");
+      return;
+    }
+    setLocationStatus("locating");
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setVisitorLocation({ latitude: position.coords.latitude, longitude: position.coords.longitude, accuracy: position.coords.accuracy });
+        setLocationStatus("ready");
+      },
+      (error) => setLocationStatus(error.code === error.PERMISSION_DENIED ? "denied" : "error"),
+      { enableHighAccuracy: true, timeout: 8000, maximumAge: 60_000 },
+    );
+  };
 
   return (
     <section className="caxas-home-map" aria-label="Mapa de complejos deportivos habilitados en Cajamarca">
       {!mapUnavailable ? <div ref={containerRef} className="caxas-home-map__canvas" /> : <div ref={fallbackRef} className="caxas-home-map__canvas caxas-home-map__canvas--fallback" />}
       <div className="caxas-home-map__wash" aria-hidden="true" />
       <div className="caxas-home-map__label"><Icon name="location" size={15} /> Cajamarca, Perú</div>
+      <button className="caxas-home-map__locate" type="button" onClick={locateVisitor} disabled={locationStatus === "locating"}>
+        <Icon name="location" size={15} /> {locationStatus === "locating" ? "Ubicando…" : "Mi ubicación"}
+      </button>
       <div className="caxas-home-map__count"><Icon name="court" size={15} /> {visiblePlaces.length} {visiblePlaces.length === 1 ? "sede con ubicación" : "sedes con ubicación"}</div>
+      {locationStatus === "denied" ? <p className="caxas-home-map__location-note" role="status">No compartiste tu ubicación. Puedes activarla desde el navegador.</p> : null}
+      {locationStatus === "error" ? <p className="caxas-home-map__location-note" role="status">No pudimos encontrar tu ubicación en este momento.</p> : null}
 
       {activePlace ? (
         <article className="caxas-map-card">
