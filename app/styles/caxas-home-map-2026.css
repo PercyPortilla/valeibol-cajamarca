@@ -15,7 +15,11 @@
 .platform-home .caxas-home-map__wash { pointer-events: none; position: absolute; inset: 0; z-index: 1; background: radial-gradient(circle at 64% 45%, transparent 28%, rgba(10,6,18,.12) 76%, rgba(8,5,14,.4) 100%), linear-gradient(124deg, rgba(86,20,132,.2), transparent 54%); }
 .platform-home .caxas-home-map__label, .platform-home .caxas-home-map__count { position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 8px 11px; border: 1px solid rgba(218,169,255,.55); border-radius: 999px; background: rgba(20,12,31,.85); color: #f1e9f8; font-size: 12px; font-weight: 650; backdrop-filter: blur(8px); }
 .platform-home .caxas-home-map__label { top: 14px; left: 14px; }
+.platform-home .caxas-home-map__locate { position: absolute; z-index: 2; top: 14px; right: 14px; display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 11px; border: 1px solid rgba(218,169,255,.55); border-radius: 999px; background: rgba(20,12,31,.88); color: #f1e9f8; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; backdrop-filter: blur(8px); transition: border-color .2s ease, background .2s ease; }
+.platform-home .caxas-home-map__locate:hover:not(:disabled) { border-color: #e2b8ff; background: rgba(58,27,82,.94); }
+.platform-home .caxas-home-map__locate:disabled { cursor: wait; opacity: .76; }
 .platform-home .caxas-home-map__count { right: 14px; bottom: 14px; }
+.platform-home .caxas-home-map__location-note { position: absolute; z-index: 2; right: 14px; bottom: 52px; max-width: 235px; margin: 0; padding: 7px 9px; border: 1px solid rgba(218,169,255,.32); border-radius: 8px; background: rgba(20,12,31,.88); color: #e6d7f2; font-size: 11px; line-height: 1.35; }
 .platform-home .caxas-map-marker { width: 60px; height: 66px; padding: 0; border: 0; background: transparent; cursor: pointer; transition: transform .2s ease, filter .2s ease; }
 .platform-home .caxas-map-marker:hover { transform: translateY(-3px) scale(1.08); filter: drop-shadow(0 12px 18px rgba(107,39,184,.48)); }
 .platform-home .caxas-marker-medal { position: relative; display: grid; width: 60px; height: 66px; place-items: start center; filter: drop-shadow(0 8px 11px rgba(15,6,30,.68)); }
@@ -25,6 +29,8 @@
 .platform-home .caxas-marker-medal__logo--wide { width: 100%; height: 100%; background-size: 132% auto; }
 .platform-home .caxas-marker-medal__glyph { color: #371056; font-size: 21px; line-height: 1; }
 .platform-home .caxas-marker-medal__beacon { position: absolute; top: 48px; width: 13px; height: 13px; border-right: 2px solid #f6d5ff; border-bottom: 2px solid #f6d5ff; border-radius: 0 0 4px 0; background: #8439ce; transform: rotate(45deg); box-shadow: 5px 5px 9px rgba(15,6,30,.65); }
+.platform-home .caxas-visitor-marker { display: block; width: 18px; height: 18px; border: 3px solid #fff; border-radius: 50%; background: #398dff; box-shadow: 0 0 0 6px rgba(57,141,255,.2), 0 3px 10px rgba(5,17,49,.62); }
+.platform-home .caxas-leaflet-visitor-wrap { border: 0; background: transparent; }
 .platform-home .caxas-map-card { position: absolute; z-index: 3; top: 18px; right: 18px; width: min(260px, calc(100% - 36px)); overflow: hidden; border: 1px solid rgba(215,161,255,.78); border-radius: 13px; background: rgba(20,13,31,.96); color: #fbf8ff; box-shadow: 0 18px 42px rgba(0,0,0,.45); backdrop-filter: blur(12px); }
 .platform-home .caxas-map-card > img, .platform-home .caxas-map-card__image { display: block; width: 100%; height: 104px; object-fit: cover; background: radial-gradient(circle at 50% 35%,#8150a9,#2a133f 62%,#100917); }
 .platform-home .caxas-map-card__image { display: grid; place-items: center; color: #e1bcff; }
@@ -40,4 +46,4 @@
 .platform-home .caxas-home-map__empty span { color: #c8b9d3; font-size: 12px; max-width: 32ch; }
 .platform-home .caxas-home-map__credit { position: absolute; z-index: 2; left: 10px; bottom: 5px; color: rgba(236,224,247,.72); font-size: 9px; pointer-events: none; }
 @media (max-width: 820px) { .platform-home .caxas-home-map { min-height: 420px; } }
-@media (max-width: 560px) { .platform-home .caxas-home-map { min-height: 382px; border-radius: 14px; } .platform-home .caxas-map-card { top: 12px; right: 12px; width: min(248px, calc(100% - 24px)); } .platform-home .caxas-home-map__count { right: 10px; bottom: 10px; } }
+@media (max-width: 560px) { .platform-home .caxas-home-map { min-height: 382px; border-radius: 14px; } .platform-home .caxas-map-card { top: 12px; right: 12px; width: min(248px, calc(100% - 24px)); } .platform-home .caxas-home-map__locate { top: 10px; right: 10px; } .platform-home .caxas-home-map__count { right: 10px; bottom: 10px; } .platform-home .caxas-home-map__location-note { right: 10px; bottom: 48px; } }
