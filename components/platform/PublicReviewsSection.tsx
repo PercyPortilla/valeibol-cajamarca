@@ -15,6 +15,7 @@ export function PublicReviewsSection({
   reviewCount: number;
   loadFailed?: boolean;
 }) {
+  if (!loadFailed && reviews.length === 0 && reviewCount === 0) return null;
   return (
     <section className="platform-reviews" aria-labelledby="platform-reviews-title">
       <div className="platform-reviews__heading">

@@ -33,7 +33,7 @@ export function BusinessCard({ business, premium = false, lightingRequired = fal
   const visuals = resolvedVisuals(business);
   return (
     <article className={`platform-business-card${premium ? " platform-business-card--premium" : ""}`}>
-      <div
+      <div data-business-slug={business.slug}
         className={visuals.coverImageUrl ? "platform-business-card__visual platform-business-card__visual--image" : "platform-business-card__visual"}
         aria-hidden={visuals.coverImageUrl ? undefined : true}
       >
@@ -76,11 +76,14 @@ export function BusinessCard({ business, premium = false, lightingRequired = fal
           <span><Icon name="clock" size={15} /> {premium ? "Consulta por hora" : "Reserva por hora"}</span>
           <span>{business.priceFrom === null ? "Precio por consultar" : `Desde ${formatMoney(business.priceFrom, business.currency)}/h`}</span>
         </div>
-        <div className="platform-business-card__reputation">
-          {business.reviewCount > 0 && business.ratingAverage !== null ? (
-            <span aria-label={`${business.ratingAverage.toFixed(1)} de 5, ${business.reviewCount} reseñas verificadas`}><b aria-hidden="true">★</b> {business.ratingAverage.toFixed(1)} · {business.reviewCount} {business.reviewCount === 1 ? "reseña" : "reseñas"}</span>
-          ) : <span>Aún sin reseñas verificadas</span>}
+        <div className="platform-business-card__features">
+          {business.slug === "polideportivo-san-sebastian" ? <><span>Techado</span><span>Iluminación</span><span>08:00–23:00 · Lun–dom</span></> : null}
+          {business.city ? <span>{business.city}</span> : null}
+          {business.multiuseCourts ? <span>Multiuso</span> : null}
         </div>
+        {business.reviewCount > 0 && business.ratingAverage !== null ? <div className="platform-business-card__reputation">
+            <span aria-label={`${business.ratingAverage.toFixed(1)} de 5, ${business.reviewCount} reseñas verificadas`}><b aria-hidden="true">★</b> {business.ratingAverage.toFixed(1)} · {business.reviewCount} {business.reviewCount === 1 ? "reseña" : "reseñas"}</span>
+        </div> : null}
         <div className="platform-business-card__bottom">
           <span>Explora sedes y disponibilidad</span>
           <Link className="button button--primary" href={complexRoute(business.slug)}>Ver complejo <b aria-hidden="true">→</b></Link>

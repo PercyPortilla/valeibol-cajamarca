@@ -211,7 +211,7 @@ export function CajamarcaMap({ catalog, sportSlug }: Props) {
           .on("click", () => setSelected(place))
           .addTo(fallbackMap!);
       });
-      if (markers.length > 1) fallbackMap.fitBounds(leaflet.featureGroup(markers).getBounds(), { padding: [38, 38], maxZoom: 15 });
+      if (markers.length > 1) fallbackMap.fitBounds(leaflet.featureGroup(markers).getBounds(), { paddingTopLeft: [55, 105], paddingBottomRight: [75, 65], maxZoom: 15 });
       if (visitorLocation) {
         leaflet.circle([visitorLocation.latitude, visitorLocation.longitude], {
           radius: Math.max(visitorLocation.accuracy, 12),
@@ -232,6 +232,18 @@ export function CajamarcaMap({ catalog, sportSlug }: Props) {
     });
     return () => { disposed = true; fallbackMap?.remove(); };
   }, [mapUnavailable, visiblePlaces, visitorLocation]);
+
+  useEffect(() => {
+    if (!mapReady || !mapRef.current || visiblePlaces.length < 2) return;
+    let cancelled = false;
+    void import("maplibre-gl").then((maplibregl) => {
+      if (cancelled || !mapRef.current) return;
+      const bounds = new maplibregl.LngLatBounds();
+      visiblePlaces.forEach((place) => bounds.extend([place.longitude, place.latitude]));
+      mapRef.current.fitBounds(bounds, { padding: { top: 105, bottom: 65, left: 55, right: 75 }, maxZoom: 15, duration: 0 });
+    });
+    return () => { cancelled = true; };
+  }, [mapReady, visiblePlaces]);
 
   useEffect(() => {
     if (!mapReady || !mapRef.current) return;

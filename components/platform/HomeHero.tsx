@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { Icon } from "@/components/ui/Icon";
-import { PlatformAssetIcon, sportAssetIconName } from "@/components/platform/PlatformAssetIcon";
+import { PlatformAssetIcon } from "@/components/platform/PlatformAssetIcon";
 import type { PublicSport } from "@/lib/data/repositories/platformRepository";
 import type { PlatformCatalogItem } from "@/lib/data/repositories/platformRepository";
 import { getHomeSportTheme, isNightSlot } from "@/lib/platform/homeHeroTheme";
@@ -16,7 +16,7 @@ const CajamarcaMap = dynamic(
   () => import("@/components/platform/CajamarcaMap").then((module) => module.CajamarcaMap),
   {
     ssr: false,
-    loading: () => <div className="caxas-home-map caxas-home-map--loading" aria-label="Cargando mapa de complejos"><span>Preparando mapa de Cajamarca…</span></div>,
+    loading: () => <div className="caxas-home-map caxas-home-map--loading" role="status" aria-label="Cargando mapa de complejos"><span className="caxas-map-skeleton" aria-hidden="true" /></div>,
   },
 );
 
@@ -119,25 +119,6 @@ export function HomeHero({ sports, catalog, stats, sportSlug, onSportChange }: P
       </div>
 
       <div className="shell platform-home-hero__footer">
-        <div className="platform-home-hero__sports" aria-label="Enfocar complejo por deporte">
-          {sports.map((sport) => {
-            const sportTheme = getHomeSportTheme(sport.slug);
-            const active = Object.is(sportSlug, sport.slug);
-            return (
-              <button
-                className={`platform-home-hero__sport${active ? " is-active" : ""}`}
-                key={sport.id}
-                type="button"
-                aria-pressed={active}
-                onClick={() => onSportChange(sport.slug)}
-              >
-                <PlatformAssetIcon name={sportAssetIconName(sport.slug)} size={18} />
-                <span>{sport.name}</span>
-              </button>
-            );
-          })}
-        </div>
-
         {stats.businesses > 0 && <div className="platform-market-stats" aria-label="Inventario disponible">
           <div><strong>{stats.businesses}</strong><span>{stats.businesses === 1 ? "complejo" : "complejos"}</span></div>
           <div><strong>{stats.venues}</strong><span>{stats.venues === 1 ? "sede" : "sedes"}</span></div>

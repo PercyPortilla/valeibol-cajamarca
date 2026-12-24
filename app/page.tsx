@@ -19,6 +19,7 @@ export const metadata: Metadata = {
     title: `${platformConfig.name} | Canchas en Cajamarca`,
     description: "Descubre complejos deportivos de Cajamarca, compara sedes y consulta canchas disponibles.",
     url: "/",
+    images: [{ url: "/images/caxas-sport-action.webp", alt: "Deporte en Caxas SportCenter" }],
   },
 };
 

@@ -61,7 +61,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     : business.logoUrl
       ? absoluteSiteUrl(business.logoUrl)
       : null;
-  const socialImage = image ?? logo;
+  const socialImage = image ?? (slug === "polideportivo-san-sebastian" ? absoluteSiteUrl(SAN_SEBASTIAN_COURT_IMAGE_URL) : null) ?? logo;
   const title = slug === businessConfig.slug
     ? `${business.name} | Cancha de vóley${location}`
     : `${business.name} | Complejo deportivo${location}`;
@@ -74,10 +74,10 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       title,
       description,
       url: canonical,
-      ...(socialImage ? { images: [{ url: socialImage, alt: image ? business.coverAltText ?? `Instalaciones de ${business.name}` : `Logo de ${business.name}` }] } : {}),
+      ...(socialImage ? { images: [{ url: socialImage, alt: image || slug === "polideportivo-san-sebastian" ? business.coverAltText ?? `Instalaciones de ${business.name}` : `Logo de ${business.name}` }] } : {}),
     },
     twitter: {
-      card: image ? "summary_large_image" : "summary",
+      card: socialImage && (image || slug === "polideportivo-san-sebastian") ? "summary_large_image" : "summary",
       title,
       description,
       ...(socialImage ? { images: [socialImage] } : {}),

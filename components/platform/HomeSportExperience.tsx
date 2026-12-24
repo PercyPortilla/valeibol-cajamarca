@@ -74,7 +74,7 @@ export function HomeSportExperience({ sports, catalog, stats, sportCourtCounts }
               const active = sportSlug === sport.slug;
               return (
                 <button
-                  className={`platform-sport-card platform-sport-card--${sport.slug}${active ? " is-active" : ""}`}
+                  className={`platform-sport-card platform-sport-card--${sport.slug}${active ? " is-active" : ""}${courtCount === 0 ? " is-unavailable" : ""}`}
                   key={sport.id}
                   type="button"
                   aria-pressed={active}
@@ -84,9 +84,9 @@ export function HomeSportExperience({ sports, catalog, stats, sportCourtCounts }
                   <span className="platform-sport-card__emblem"><SportEmblem sportSlug={sport.slug} /></span>
                   <div>
                     <strong>{sport.name}</strong>
-                    <small>{courtCount > 0 ? `${courtCount} ${courtCount === 1 ? "cancha compatible" : "canchas compatibles"}` : "Sin oferta activa todavía"}</small>
+                    <small>{courtCount > 0 ? `${courtCount} ${courtCount === 1 ? "cancha compatible" : "canchas compatibles"}` : "Próximamente"}</small>
                   </div>
-                  <b aria-hidden="true">→</b>
+                  {courtCount > 0 ? <b aria-hidden="true">→</b> : null}
                 </button>
               );
             })}

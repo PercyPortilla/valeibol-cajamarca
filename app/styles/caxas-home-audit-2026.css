@@ -1,0 +1,21 @@
+.platform-page .platform-header--premium .caxas-chrome-brand__row { display: flex; align-items: center; gap: 10px; }
+.platform-page .platform-header--premium .caxas-chrome-brand__wordmark { flex: 0 1 auto; min-width: 0; }
+.platform-page .platform-header--premium .caxas-chrome-brand__sport { flex: 0 0 auto; white-space: nowrap; }
+.platform-page .platform-header--premium .platform-nav .platform-nav__primary { background: transparent; border: 1px solid #b78bd9; color: #ead8fa; box-shadow: none; }
+.platform-page .platform-header--premium .platform-nav .platform-nav__primary:hover { background: rgba(181,119,238,.12); color: #fff; }
+.platform-home .caxas-home-map__count { right: 62px; }
+.platform-home .platform-home-hero--editorial .platform-home-hero__footer { justify-content: flex-end; }
+.platform-home .platform-home-hero--editorial .platform-market-stats { gap: 2px; }
+.platform-home .platform-home-hero--editorial .platform-market-stats strong { font-size: 14px; }
+.platform-home .platform-sport-card.is-unavailable { opacity: .58; }
+.platform-home .platform-business-card__visual { height: auto; aspect-ratio: 16 / 9; }
+.platform-home .platform-business-card__visual--image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg,transparent 45%,rgba(12,8,20,.72)); pointer-events: none; }
+.platform-home .platform-business-card__cover { object-fit: cover; }
+.platform-home [data-business-slug="polideportivo-san-sebastian"] .platform-business-card__cover { object-position: center 38%; }
+.platform-home .platform-business-card__features { display: flex; flex-wrap: wrap; gap: 6px; }
+.platform-home .platform-business-card__features span { padding: 4px 8px; border-radius: 999px; background: rgba(177,128,221,.1); color: #d8c9e5; font-size: 11px; }
+.platform-page .platform-footer nav a:last-child { border-color: transparent; background: transparent; color: #b8a9c4; box-shadow: none; }
+.platform-home .caxas-home-map--loading .caxas-map-skeleton { width: 72%; height: 48%; border-radius: 12px; background: linear-gradient(110deg,#201629 25%,#30213e 50%,#201629 75%); background-size: 200% 100%; animation: caxas-map-loading 1.5s ease-in-out infinite; }
+@keyframes caxas-map-loading { to { background-position: -200% 0; } }
+@media (max-width: 560px) { .platform-page .platform-header--premium .caxas-chrome-brand__row { gap: 6px; } .platform-home .caxas-home-map__count { right: 58px; bottom: 10px; } }
+@media (prefers-reduced-motion: reduce) { .platform-home .caxas-home-map--loading .caxas-map-skeleton { animation: none; } }
