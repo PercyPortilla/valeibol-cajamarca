@@ -11,7 +11,7 @@
   --caxas-graphite-neutral: #0d0b13;
 }
 
-/* Identidad real, recortada de la imagen aprobada. */
+/* Identidad cromada con transparencia real, independiente del fondo. */
 .caxas-chrome-brand {
   min-width: 0;
   display: grid;
@@ -32,7 +32,7 @@
   height: auto;
   min-width: 0;
   flex: none;
-  mix-blend-mode: screen;
+  mix-blend-mode: normal;
   filter: drop-shadow(0 0 7px rgba(155,60,251,.27));
 }
 .caxas-chrome-brand__sport {

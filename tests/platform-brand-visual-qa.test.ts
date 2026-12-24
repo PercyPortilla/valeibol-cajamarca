@@ -12,7 +12,7 @@ test("B64 mantiene branding de la madre y usa ahora el arte cromado aprobado", (
   assert.match(header, /premium \? \(/);
   assert.match(header, /<CaxasChromeBrand \/>/);
   assert.match(brand, /data-brand-asset="chrome-violet"/);
-  assert.match(brand, /caxas-chrome-violet-wordmark\.webp/);
+  assert.match(brand, /caxas-chrome-violet-wordmark-transparent\.webp/);
   assert.doesNotMatch(header, /caxas-sportcenter-logo\.webp/);
 });
 

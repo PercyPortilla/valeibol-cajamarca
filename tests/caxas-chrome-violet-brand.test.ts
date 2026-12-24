@@ -15,9 +15,15 @@ const sharedDioramaCss = readFileSync("app/styles/globals-5.css", "utf8");
 
 test("marca aprobada cromo-violeta reutiliza arte real con tamaño y rutas válidos", () => {
   assert.ok(existsSync("public/images/caxas-chrome-violet-master.png"));
-  assert.ok(existsSync("public/images/caxas-chrome-violet-wordmark.webp"));
-  assert.ok(statSync("public/images/caxas-chrome-violet-wordmark.webp").size > 20_000);
-  assert.match(brand, /src="\/images\/caxas-chrome-violet-wordmark\.webp"/);
+  const transparentWordmark = "public/images/caxas-chrome-violet-wordmark-transparent.webp";
+  assert.ok(existsSync(transparentWordmark));
+  assert.ok(statSync(transparentWordmark).size > 20_000);
+  assert.match(brand, /src="\/images\/caxas-chrome-violet-wordmark-transparent\.webp"/);
+  const webp = readFileSync(transparentWordmark);
+  assert.equal(webp.toString("ascii", 12, 16), "VP8X");
+  assert.equal(webp[20] & 0x10, 0x10, "WebP debe tener canal alfa real");
+  assert.ok(webp.includes(Buffer.from("ALPH")), "WebP debe tener datos de transparencia");
+  assert.match(chromeCss, /\.caxas-chrome-brand__wordmark\s*\{[^}]*mix-blend-mode:\s*normal/);
   assert.match(brand, /width=\{2007\}[\s\S]*?height=\{298\}/);
   assert.match(brand, /alt="CAXAS"/);
   assert.match(brand, /SPORTCENTER/);

@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 /**
- * CAXAS chrome/violet identity: the actual approved metallic wordmark.
+ * CAXAS chrome/violet identity: metallic wordmark with true alpha transparency.
  * SPORTCENTER and the descriptor remain HTML text for responsive legibility.
  */
 export function CaxasChromeBrand({
@@ -12,7 +12,7 @@ export function CaxasChromeBrand({
     <span className={`caxas-chrome-brand${compact ? " caxas-chrome-brand--compact" : ""}`} data-brand-asset="chrome-violet">
       <span className="caxas-chrome-brand__row">
         <Image
-          src="/images/caxas-chrome-violet-wordmark.webp"
+          src="/images/caxas-chrome-violet-wordmark-transparent.webp"
           alt="CAXAS"
           width={2007}
           height={298}
