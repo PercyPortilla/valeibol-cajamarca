@@ -40,7 +40,8 @@ test("flujo booking exige negocio/cancha/deporte explícitos y no vuelve silenci
   assert.match(calendar, /courtSports: Record<string, \{ slug: string; name: string \}\[]>;/);
   assert.doesNotMatch(calendar, /businessSlug = businessConfig\.slug/);
   assert.doesNotMatch(calendar, /\?\? "voley"/);
-  assert.match(calendar, /const sportSlug = activeCourtSports\.some/);
+  assert.match(calendar, /const sport = activeCourtSports\.find/);
+  assert.match(calendar, /sportName: sport\.name/);
   assert.match(calendar, /setSelectedSportSlug\(sport\.slug\)/);
 });
 

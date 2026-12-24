@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { Icon } from "@/components/ui/Icon";
 import { businessConfig } from "@/config/business";
-import { buildWhatsAppChatHref } from "@/lib/whatsapp/links";
+import { buildWhatsAppChatHref, buildPublicInquiryMessage } from "@/lib/whatsapp/links";
 
 export function Footer({
   logoUrl,
@@ -10,7 +10,7 @@ export function Footer({
   showGallery = true,
   showServices = true,
 }: { logoUrl?: string | null; phoneE164?: string | null; showGallery?: boolean; showServices?: boolean } = {}) {
-  const whatsappHref = phoneE164 ? buildWhatsAppChatHref(phoneE164, "Hola, quisiera consultar disponibilidad para reservar la cancha.") : null;
+  const whatsappHref = phoneE164 ? buildWhatsAppChatHref(phoneE164, buildPublicInquiryMessage({ businessName: businessConfig.name, sportName: "Vóley" })) : null;
 
   return (
     <footer className="site-footer site-footer--commercial">

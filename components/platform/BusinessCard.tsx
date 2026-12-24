@@ -70,7 +70,7 @@ export function BusinessCard({ business, premium = false, lightingRequired = fal
         </div>
         <div className="platform-business-card__copy">
           {premium ? <h3>{business.name}</h3> : <h2>{business.name}</h2>}
-          <p>{business.venues} {business.venues === 1 ? "sede" : "sedes"} · {business.courts} {business.courts === 1 ? "cancha" : "canchas"}</p>
+          <p>{business.venues} {business.venues === 1 ? "sede" : "sedes"} · {business.courts} {business.courts === 1 ? "cancha física" : "canchas físicas"}{business.multiuseCourts ? ` · ${business.multiuseCourts === business.courts ? (business.courts === 1 ? "Multiuso" : "Todas multiuso") : `${business.multiuseCourts} multiuso`}` : ""}</p>
         </div>
         <div className="platform-business-card__meta">
           <span><Icon name="clock" size={15} /> {premium ? "Consulta por hora" : "Reserva por hora"}</span>

@@ -63,7 +63,8 @@ export function getSportLandingPath(slug: SportSlug) {
 }
 
 export const getSportLandingBusinesses = cache(async (slug: SportSlug) => {
-  return groupCatalogByBusiness(await getPublicPlatformCatalog({ sportSlug: slug }));
+  const [filtered, full] = await Promise.all([getPublicPlatformCatalog({ sportSlug: slug }), getPublicPlatformCatalog()]);
+  return groupCatalogByBusiness(filtered, full.length ? full : filtered);
 });
 
 export function buildSportLandingMetadata(slug: SportSlug, hasInventory: boolean, sportName?: string): Metadata {

@@ -3,6 +3,7 @@ import test from "node:test";
 import { readFileSync } from "node:fs";
 import { buildBusinessDetail, groupCatalogByBusiness, type PlatformCatalogItem } from "../lib/data/repositories/platformRepository.ts";
 import { isAccessibleSiteTheme, normalizeSiteTheme, SITE_THEME_PRESETS } from "../lib/siteContent.ts";
+import { courtIsMultiuse, courtSportLabel, groupSportsByCourt } from "../lib/platform/courtLabels.ts";
 
 const read = (filename: string) => readFileSync(filename, "utf8");
 const migration = read("supabase/migrations/20261111214813_san_sebastian_multisport_courts.sql");
@@ -39,7 +40,14 @@ test("un campo físico que admite fútbol y vóley cuenta como UNA cancha y DOS 
   assert.deepEqual(business.venues[0].courts[0].sports.map((sport) => sport.slug), ["voley", "futbol"]);
   const card = groupCatalogByBusiness(rows)[0];
   assert.equal(card.courts, 1);
+  assert.equal(card.multiuseCourts, 1);
   assert.deepEqual(card.sports, ["Fútbol", "Vóley"]);
+  assert.equal(groupCatalogByBusiness([voley], rows)[0].multiuseCourts, 1, "El filtro por deporte conserva la etiqueta multiuso");
+  assert.equal(groupCatalogByBusiness([voley, voley])[0].multiuseCourts, 0, "Duplicados no convierten una cancha monodeporte en multiuso");
+  const sports = groupSportsByCourt([...rows, voley])[voley.courtId];
+  assert.ok(courtIsMultiuse(sports));
+  assert.equal(courtSportLabel(sports), "Multiuso · Vóley / Fútbol");
+  assert.equal(courtSportLabel([sports[0], sports[0]]), "Vóley");
 });
 
 test("Esquema nuevo permite múltiples deportes por campo sin importar datos históricos", () => {
@@ -74,8 +82,8 @@ test("la selección de fútbol y vóley comparte la agenda y cambia el mensaje d
   assert.match(reservePage, /courtSports: Record<string, \{ slug: string; name: string \}\[]>/);
   assert.match(reservePage, /initialSportSlug=\{selectedSport\?\.slug/);
   assert.match(calendar, /setSelectedSportSlug\(sport\.slug\)/);
-  assert.match(calendar, /activeCourtSports\.some/);
-  assert.match(calendar, /Ambos deportes comparten la disponibilidad del mismo campo físico/);
+  assert.match(calendar, /activeCourtSports\.find/);
+  assert.match(calendar, /Todos los deportes comparten la disponibilidad del mismo campo físico/);
   assert.match(detailPage, /!court\.bookable \? "Horarios y tarifas por confirmar"/);
 });
 

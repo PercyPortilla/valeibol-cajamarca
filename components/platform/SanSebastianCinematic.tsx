@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
+import { courtIsMultiuse, courtSportLabel } from "@/lib/platform/courtLabels";
 
 type Sport = { slug: string; name: string };
 type Court = {
@@ -62,6 +63,7 @@ export function SanSebastianCinematic({
   const [sport, setSport] = useState<"futbol" | "voley">("futbol");
   const [activeIndex, setActiveIndex] = useState(0);
   const activeCourt = courts[activeIndex] ?? courts[0];
+  const allMultiuse = courts.length > 0 && courts.every((court) => courtIsMultiuse(court.sports));
   const reservationRoot = `/reservar?negocio=${encodeURIComponent(businessSlug)}`;
   const bookingSport = activeCourt?.sports.some((item) => item.slug === sport)
     ? sport : activeCourt?.sports[0]?.slug;
@@ -111,7 +113,7 @@ export function SanSebastianCinematic({
         <div className="ss-cinema-hero__copy">
           <div className="ss-cinema-hero__eyeline">{city ?? "Cajamarca"}, Perú</div>
           <h1 id="ss-cinema-title">El partido empieza <em>aquí.</em></h1>
-          <p>Canchas de fútbol y vóley para organizar tu próximo partido con amigos.</p>
+          <p>{allMultiuse ? "Campos multiuso para fútbol y vóley: cada campo tiene una sola agenda compartida." : "Canchas de fútbol y vóley para organizar tu próximo partido con amigos."}</p>
           {!coverImageUrl ? <div className="ss-cinema-hero__sport-picker">{sportSelector}</div> : null}
           <div className="ss-cinema-hero__actions">
             <a className="ss-cinema-button ss-cinema-button--primary" href="#canchas">Explorar los campos <span aria-hidden="true">↗</span></a>
@@ -126,7 +128,7 @@ export function SanSebastianCinematic({
 
     <section className="ss-cinema-proof" aria-label="Información principal">
       <div className="shell ss-cinema-proof__grid">
-        <div><span><Icon name="court" size={25} /></span><p><strong>Dos campos</strong><small>Elige Campo 1 o Campo 2</small></p></div>
+        <div><span><Icon name="court" size={25} /></span><p><strong>{courts.length} {courts.length === 1 ? "campo" : "campos"}{allMultiuse ? " multiuso" : ""}</strong><small>{allMultiuse ? "Una agenda por campo físico" : "Elige tu campo"}</small></p></div>
         <div><span><Icon name="ball" size={25} /></span><p><strong>Fútbol y vóley</strong><small>Organiza el deporte que prefieras</small></p></div>
         <div><span><Icon name="clock" size={25} /></span><p><strong>De 08:00 a 23:00</strong><small>Atención de lunes a domingo</small></p></div>
         <div><span><Icon name="whatsapp" size={25} /></span><p><strong>Consulta directa</strong><small>Coordina tu turno por WhatsApp</small></p></div>
@@ -137,7 +139,7 @@ export function SanSebastianCinematic({
       <div className="shell">
         <header className="ss-cinema-sports__heading" data-ss-reveal>
           <p>POLIDEPORTIVO SAN SEBASTIÁN</p>
-          <h2 id="ss-cinema-sports-title">Dos canchas. <em>Un solo lugar para competir.</em></h2>
+          <h2 id="ss-cinema-sports-title">{allMultiuse ? "Canchas multiuso." : "Canchas deportivas."} <em>Un solo lugar para competir.</em></h2>
           <span>Escoge tu deporte, revisa los horarios disponibles y reserva tu turno.</span>
         </header>
         <div className="ss-cinema-sports__cards" data-ss-reveal>
@@ -149,7 +151,7 @@ export function SanSebastianCinematic({
               ? `${reservationRoot}&cancha=${encodeURIComponent(matchingCourt.id)}&deporte=${encodeURIComponent(option.slug)}`
               : `${reservationRoot}&deporte=${encodeURIComponent(option.slug)}`;
             return <Link className="ss-cinema-sport-card" href={href} key={option.slug}>
-              <Image src={imageSrc} alt={`Cancha de ${sportName} en ${businessName}`} fill sizes="(max-width: 700px) 100vw, 50vw" />
+              <Image src={imageSrc} alt={`${matchingCourt && courtIsMultiuse(matchingCourt.sports) ? "Campo multiuso para" : "Cancha de"} ${sportName} en ${businessName}`} fill sizes="(max-width: 700px) 100vw, 50vw" />
               <span className="ss-cinema-sport-card__shade" aria-hidden="true" />
               <span className="ss-cinema-sport-card__top"><Icon name={option.slug === "futbol" ? "ball" : "court"} size={25} /> {sportName}</span>
               <span className="ss-cinema-sport-card__bottom"><span><b>Desde S/30</b><small>Ver horarios</small></span><i aria-hidden="true">→</i></span>
@@ -180,7 +182,7 @@ export function SanSebastianCinematic({
                   <span className="ss-cinema-field-card__shade" />
                   <span className="ss-cinema-field-card__brand">{index === 0 && coverImageUrl ? "Foto del complejo" : "Vista ilustrativa"}</span>
                   <span className="ss-cinema-field-card__title">{court.name}</span>
-                  <span className="ss-cinema-field-card__sports">{court.sports.map((entry, sportIndex) => <span key={entry.slug}>{sportIndex > 0 ? <i aria-hidden="true">•</i> : null}{entry.name}</span>)}</span>
+                  <span className="ss-cinema-field-card__sports"><span>{courtSportLabel(court.sports)}</span></span>
                   <span className="ss-cinema-field-card__edge" aria-hidden="true" />
                 </span>
               </button>;
@@ -196,6 +198,7 @@ export function SanSebastianCinematic({
           <div>
             <span className="ss-cinema-fields__status">{activeCourt.bookable ? "AGENDA DISPONIBLE PARA CONSULTAR" : "HORARIOS POR CONFIRMAR"}</span>
             <h3>{activeCourt.name}</h3>
+            <p>{courtSportLabel(activeCourt.sports)}{courtIsMultiuse(activeCourt.sports) ? " · Una sola agenda para todos sus deportes." : ""}</p>
             <p>{activeCourt.bookable ? "Elige el deporte, el día y cuántas horas deseas jugar." : "Todavía no hay horarios ni tarifas publicados. Puedes explorar la pizarra del campo."}{whatsappHref ? " Si necesitas confirmar la disponibilidad, consulta directamente por WhatsApp." : ""}</p>
             {activeCourt.priceText && activeCourt.bookable ? <span className="ss-cinema-fields__price">{activeCourt.priceText}</span> : null}
           </div>

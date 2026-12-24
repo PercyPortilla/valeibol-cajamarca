@@ -36,7 +36,8 @@ test("los complejos siguen usando contenido independiente y su propia consulta d
   assert.match(valeibol, /<CourtVisual \/>/);
   assert.match(valeibol, /<AvailabilityCalendar/);
   assert.match(sanSebastian, /coverImageUrl \? <Image/);
-  assert.match(sanSebastian, /Dos canchas\. <em>Un solo lugar para competir\.<\/em>/);
+  assert.match(sanSebastian, /allMultiuse \? "Canchas multiuso\." : "Canchas deportivas\."/);
+  assert.match(sanSebastian, /<em>Un solo lugar para competir\.<\/em>/);
   assert.match(sanSebastian, /san-sebastian-voley-real\.webp/);
   assert.match(sanSebastian, /<Link className="ss-cinema-button ss-cinema-button--primary" href=\{reserveHref\}/);
 });

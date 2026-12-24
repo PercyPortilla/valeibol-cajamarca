@@ -29,7 +29,8 @@ test("Campos 1 y 2 conservan identidad física, deportes, estado y agenda propia
   assert.match(scene, /encodeURIComponent\(activeCourt\.id\)/);
   assert.match(scene, /bookingSport = activeCourt\?\.sports\.some/);
   assert.match(scene, /&deporte=\$\{encodeURIComponent\(bookingSport\)\}/);
-  assert.match(scene, /court\.sports\.map\(\(entry, sportIndex\)/);
+  assert.match(scene, /courtSportLabel\(court\.sports\)/);
+  assert.match(scene, /courtIsMultiuse\(activeCourt\.sports\)/);
   assert.match(scene, /"HORARIOS POR CONFIRMAR"/);
   assert.match(scene, /Todavía no hay horarios ni tarifas publicados/);
   assert.match(scene, /<Link className="ss-cinema-button ss-cinema-button--primary" href=\{reserveHref\}/);
@@ -46,7 +47,8 @@ test("interacciones 3D, fútbol/vóley, scroll y accesibilidad respetan movimien
   assert.match(css, /rotateY\(-22deg\)/);
   assert.match(css, /@keyframes ss-cinema-pitch-turn/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
-  assert.match(scene, /Dos canchas\. <em>Un solo lugar para competir\.<\/em>/);
+  assert.match(scene, /allMultiuse \? "Canchas multiuso\." : "Canchas deportivas\."/);
+  assert.match(scene, /<em>Un solo lugar para competir\.<\/em>/);
   assert.match(scene, /ss-cinema-sport-card/);
   assert.match(scene, /alt=\{coverAltText\}/);
 });

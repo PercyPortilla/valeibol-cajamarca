@@ -13,6 +13,7 @@ import { getPublicSiteContent } from "@/lib/data/publicSiteContentService";
 import { themeCssVariables } from "@/lib/siteContent";
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
+import { courtIsMultiuse, courtSportLabel } from "@/lib/platform/courtLabels";
 
 const SAN_SEBASTIAN_LOGO_URL = "/images/san-sebastian-logo.webp";
 
@@ -65,7 +66,7 @@ export default async function ReservationPage({ searchParams }: { searchParams: 
 
   const selectedCourt = requestedCourtId
     ? catalog.find((item) => item.courtId === requestedCourtId) ?? (requestedShowcase ? catalog[0] : undefined)
-    : catalog[0];
+    : catalog.find((item) => item.sportSlug === requestedSportSlug) ?? catalog[0];
   if (!selectedCourt) notFound();
   const selectedCourtId = requestedShowcase?.courtId ?? selectedCourt.courtId;
   const selectedCourtName = requestedShowcase?.courtName ?? selectedCourt.courtName;
@@ -81,6 +82,9 @@ export default async function ReservationPage({ searchParams }: { searchParams: 
   for (const court of showcase) courtSports[court.courtId] = court.sports;
   const selectedSport = courtSports[selectedCourtId]?.find((sport) => sport.slug === requestedSportSlug)
     ?? courtSports[selectedCourtId]?.[0];
+  const selectedCourtSports = courtSports[selectedCourtId] ?? [];
+  const physicalCourtCount = Object.keys(courtSports).length;
+  const allCourtsMultiuse = physicalCourtCount > 0 && Object.values(courtSports).every(courtIsMultiuse);
   const sportNames = [...new Set([...catalog.map((item) => item.sportName), ...showcase.flatMap((court) => court.sports.map((sport) => sport.name))])];
   const [publicContact, siteContent] = await Promise.all([
     getPublicBusinessContact(selectedCourt.businessSlug),
@@ -105,7 +109,7 @@ export default async function ReservationPage({ searchParams }: { searchParams: 
               <span className="eyebrow">CONSULTA POR WHATSAPP</span>
               <h1>{isSanSebastian ? "Elige tu campo y horario." : "Encuentra el momento para jugar."}</h1>
               <p className="platform-reservation-hero__lead">{selectedCourt.businessName}</p>
-              <p>{isSanSebastian ? "Dos campos · Fútbol y vóley" : `${selectedCourt.venueName} · ${selectedCourtName} · ${selectedSport?.name ?? selectedCourt.sportName}`}</p>
+              <p>{isSanSebastian ? `${physicalCourtCount} ${physicalCourtCount === 1 ? "campo físico" : "campos físicos"}${allCourtsMultiuse ? " multiuso" : ""} · ${sportNames.join(" / ")} · Una agenda por campo` : `${selectedCourt.venueName} · ${selectedCourtName} · ${courtSportLabel(selectedCourtSports)}${courtIsMultiuse(selectedCourtSports) ? " · Agenda compartida" : ""}`}</p>
               <p>{isSanSebastian ? `Selecciona tu deporte, cuántas horas quieres jugar y un horario disponible. El negocio confirma la consulta ${consultationChannel}.` : "Consulta los bloques horarios y coordina directamente con el negocio. No necesitas crear una cuenta."}</p>
             </div>
             <aside className="platform-reservation-process" aria-label="Cómo consultar tu horario">

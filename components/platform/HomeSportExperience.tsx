@@ -7,6 +7,7 @@ import { PlatformAssetIcon } from "@/components/platform/PlatformAssetIcon";
 import { SportEmblem } from "@/components/platform/SportEmblem";
 import type { PlatformCatalogItem, PublicSport } from "@/lib/data/repositories/platformRepository";
 import { ADMIN_RECOVERY_PENDING_KEY, adminRecoveryLandingDestination } from "@/lib/auth/adminRecoveryLanding";
+import { courtIsMultiuse, groupSportsByCourt } from "@/lib/platform/courtLabels";
 
 type Props = {
   sports: PublicSport[];
@@ -17,6 +18,7 @@ type Props = {
 
 export function HomeSportExperience({ sports, catalog, stats, sportCourtCounts }: Props) {
   const [sportSlug, setSportSlug] = useState("");
+  const hasMultiuseCourts = Object.values(groupSportsByCourt(catalog)).some(courtIsMultiuse);
 
   useEffect(() => {
     // Fallback para enlaces de recuperación que GoTrue entrega a SITE_URL (/).
@@ -63,7 +65,7 @@ export function HomeSportExperience({ sports, catalog, stats, sportCourtCounts }
       <section className="platform-section platform-home-sports" id="deportes" data-caxas-reveal>
         <div className="shell">
           <div className="platform-section__heading">
-            <div><h2>¿Qué quieres jugar?</h2><p>Selecciona un deporte para encontrar canchas disponibles.</p></div>
+            <div><h2>¿Qué quieres jugar?</h2><p>Selecciona un deporte para encontrar canchas compatibles.{hasMultiuseCourts ? " Las canchas multiuso aparecen en varios deportes, pero comparten una sola agenda por cancha." : ""}</p></div>
             <Link className="text-link" href="/buscar">Ver todas las canchas →</Link>
           </div>
           <div className="platform-sport-grid">
@@ -82,7 +84,7 @@ export function HomeSportExperience({ sports, catalog, stats, sportCourtCounts }
                   <span className="platform-sport-card__emblem"><SportEmblem sportSlug={sport.slug} /></span>
                   <div>
                     <strong>{sport.name}</strong>
-                    <small>{courtCount > 0 ? `${courtCount} ${courtCount === 1 ? "cancha disponible" : "canchas disponibles"}` : "Sin oferta activa todavía"}</small>
+                    <small>{courtCount > 0 ? `${courtCount} ${courtCount === 1 ? "cancha compatible" : "canchas compatibles"}` : "Sin oferta activa todavía"}</small>
                   </div>
                   <b aria-hidden="true">→</b>
                 </button>

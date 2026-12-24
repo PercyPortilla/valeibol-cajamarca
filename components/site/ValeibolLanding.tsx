@@ -16,7 +16,8 @@ import type { CSSProperties } from "react";
 import { getPublicBusinessContact } from "@/lib/data/publicBusinessContactService";
 import { PublicReviewsSection } from "@/components/platform/PublicReviewsSection";
 import { getPublicBusinessReviews } from "@/lib/data/reputationService";
-import { buildWhatsAppChatHref } from "@/lib/whatsapp/links";
+import { buildWhatsAppChatHref, buildPublicInquiryMessage } from "@/lib/whatsapp/links";
+import { groupSportsByCourt } from "@/lib/platform/courtLabels";
 
 export async function ValeibolLanding() {
   const [pricing, siteContent, catalog, reviewResult, publicContact] = await Promise.all([
@@ -30,7 +31,7 @@ export async function ValeibolLanding() {
   const businessLogoUrl = catalog[0]?.logoUrl ?? null;
   const ratingAverage = catalog[0]?.ratingAverage ?? null;
   const reviewCount = catalog[0]?.reviewCount ?? 0;
-  const courtSports = Object.fromEntries(catalog.map((item) => [item.courtId, [{ slug: item.sportSlug, name: item.sportName }]]));
+  const courtSports = groupSportsByCourt(catalog);
   if (catalog.length === 0) courtSports[demoCourt.id] = [{ slug: "voley", name: "Vóley" }];
   const services = siteContent.services.filter((service) => service.isVisible);
   const configuredGalleryItems = siteContent.gallery.filter((item) => item.isVisible && item.imageUrl);
@@ -58,7 +59,7 @@ export async function ValeibolLanding() {
   const phoneE164 = publicContact.phoneE164;
   const phoneHref = phoneE164 ? `tel:${phoneE164}` : null;
   const whatsappHref = phoneE164
-    ? buildWhatsAppChatHref(phoneE164, "Hola, quisiera consultar disponibilidad para reservar la cancha.")
+    ? buildWhatsAppChatHref(phoneE164, buildPublicInquiryMessage({ businessName: catalog[0]?.businessName ?? businessConfig.name, sportName: "Vóley" }))
     : null;
 
   return (

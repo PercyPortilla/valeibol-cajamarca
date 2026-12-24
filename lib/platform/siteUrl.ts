@@ -1,3 +1,5 @@
+import { platformConfig } from "../../config/platform.ts";
+
 function normalizeSiteUrl(value: string | undefined) {
   const candidate = value?.trim();
   if (!candidate) return null;
@@ -10,16 +12,15 @@ function normalizeSiteUrl(value: string | undefined) {
   }
 }
 
-export function resolveSiteUrl() {
-  if (process.env.VERCEL_ENV === "preview") {
-    const previewUrl = process.env.VERCEL_BRANCH_URL || process.env.VERCEL_URL;
-    if (previewUrl) return normalizeSiteUrl(`https://${previewUrl.replace(/\/$/, "")}`);
-  }
-  const explicit = normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
+export function resolveSiteUrl(env: Readonly<Record<string, string | undefined>> = process.env) {
+  const explicit = normalizeSiteUrl(env.NEXT_PUBLIC_SITE_URL);
   if (explicit) return explicit;
 
-  const vercelProductionUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
-  if (vercelProductionUrl) return normalizeSiteUrl(`https://${vercelProductionUrl.replace(/\/$/, "")}`);
+  // La rama de preview también sirve el dominio público mediante un alias de
+  // Vercel. Nunca publicar su hostname efímero como canonical, OG o sitemap.
+  if (env.VERCEL_ENV || env.VERCEL_PROJECT_PRODUCTION_URL || env.VERCEL_URL) {
+    return platformConfig.publicSiteUrl;
+  }
 
   return null;
 }

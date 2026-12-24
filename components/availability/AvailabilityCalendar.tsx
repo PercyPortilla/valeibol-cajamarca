@@ -15,7 +15,8 @@ import { isPastLocalStart } from "@/lib/booking";
 import { createPublicAvailabilityRepository } from "@/lib/data/availabilityService";
 import { subscribeToPublicAvailabilityChanges } from "@/lib/data/availabilityRealtime";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/States";
-import { buildWhatsAppChatHref } from "@/lib/whatsapp/links";
+import { buildWhatsAppChatHref, buildPublicInquiryMessage } from "@/lib/whatsapp/links";
+import { courtIsMultiuse, courtSportLabel } from "@/lib/platform/courtLabels";
 import { SanSebastianBookingBoard, type ShowcaseBookingCourt } from "@/components/availability/SanSebastianBookingBoard";
 
 type DemoState = "ready" | "loading" | "empty" | "error";
@@ -252,12 +253,11 @@ export function AvailabilityCalendar({
 
   function whatsappForSlot(slot: AvailabilitySlot) {
     if (!activeCourt || slot.status !== "available" || isPastLocalStart(slot.date, slot.start, activeCourt.timezone) || !contactPhoneE164) return null;
-    const sportSlug = activeCourtSports.some((sport) => sport.slug === selectedSportSlug)
-      ? selectedSportSlug : activeCourtSports[0]?.slug;
-    if (!sportSlug) return null;
+    const sport = activeCourtSports.find((sport) => sport.slug === selectedSportSlug) ?? activeCourtSports[0];
+    if (!sport) return null;
     return buildWhatsAppChatHref(
       contactPhoneE164,
-      `Hola, quisiera consultar el horario en ${businessName} para ${activeCourt.courtName} (${sportSlug}), el ${slot.date} de ${slot.start} a ${slot.end}. ¿Podrían confirmar disponibilidad y tarifa?`,
+      buildPublicInquiryMessage({ businessName, courtName: activeCourt.courtName, sportName: sport.name, date: slot.date, start: slot.start, end: slot.end }),
     );
   }
 
@@ -328,19 +328,19 @@ export function AvailabilityCalendar({
                 setActiveCourtId(court.courtId);
               }}
             >
-              {court.courtName}
+              {court.courtName}{courtIsMultiuse(courtSports[court.courtId] ?? []) ? " · Multiuso" : ""}
             </button>
           ))}
         </div>
       ) : null}
 
       {activeCourtSports.length > 1 ? <div className="availability-sport-choice" role="group" aria-label="Deporte para la consulta">
-        <strong>¿Qué deporte vas a jugar?</strong>
+        <strong>{courtSportLabel(activeCourtSports)}</strong>
         {activeCourtSports.map((sport) => <button key={sport.slug} type="button"
           className={sport.slug === selectedSportSlug ? "availability-sport-choice__active" : ""}
           aria-pressed={sport.slug === selectedSportSlug}
           onClick={() => setSelectedSportSlug(sport.slug)}>{sport.name}</button>)}
-        <small>Ambos deportes comparten la disponibilidad del mismo campo físico.</small>
+        <small>Todos los deportes comparten la disponibilidad del mismo campo físico.</small>
       </div> : null}
 
       <div className="availability-legend" aria-label="Leyenda de disponibilidad">

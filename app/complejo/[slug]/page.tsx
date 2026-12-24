@@ -23,7 +23,8 @@ import { Icon } from "@/components/ui/Icon";
 import type { CSSProperties } from "react";
 import { getPublicBusinessContact } from "@/lib/data/publicBusinessContactService";
 import { getPublicBusinessShowcase } from "@/lib/data/publicBusinessShowcase";
-import { buildWhatsAppChatHref } from "@/lib/whatsapp/links";
+import { buildWhatsAppChatHref, buildPublicInquiryMessage } from "@/lib/whatsapp/links";
+import { courtIsMultiuse } from "@/lib/platform/courtLabels";
 import { SanSebastianCinematic } from "@/components/platform/SanSebastianCinematic";
 
 type Params = Promise<{ slug: string }>;
@@ -111,7 +112,7 @@ export default async function ComplexPage({ params }: { params: Params }) {
   const galleryItems = siteContent.theme.showGallery === false ? [] : siteContent.gallery.filter((item) => item.isVisible && item.imageUrl);
   const whatsappHref = publicContact.phoneE164 ? buildWhatsAppChatHref(
     publicContact.phoneE164,
-    `Hola, quisiera consultar disponibilidad y reservas en ${business.name}.`,
+    buildPublicInquiryMessage({ businessName: business.name }),
   ) : null;
 
   const displayVenues = business.venues.map((venue) => {
@@ -260,16 +261,17 @@ export default async function ComplexPage({ params }: { params: Params }) {
                     {venue.displayCourts.map((court) => (
                       <article className="platform-court-card" key={court.id}>
                         <div className="platform-court-card__head">
-                          <span className="business-court-sports">{court.sports.map((sport) => <Badge tone="info" key={sport.slug}>{sport.name}</Badge>)}</span>
+                          <span className="business-court-sports">{courtIsMultiuse(court.sports) ? <Badge tone="neutral">Multiuso</Badge> : null}{court.sports.map((sport) => <Badge tone="info" key={sport.slug}>{sport.name}</Badge>)}</span>
                           <span>{court.surface ?? "Superficie por confirmar"}</span>
                         </div>
                         <h4>{court.name}</h4>
                         <p>{!court.bookable ? "Horarios y tarifas por confirmar" : court.priceFrom === null ? "Precio por consultar" : `Desde ${formatMoney(court.priceFrom, court.currency)} por hora`}</p>
+                        {courtIsMultiuse(court.sports) ? <small>Una cancha física y una agenda compartida entre sus deportes.</small> : null}
                         {(court.bookable || business.slug === "polideportivo-san-sebastian")
                           ? <Link className="button button--primary" href={`/reservar?negocio=${encodeURIComponent(business.slug)}&cancha=${encodeURIComponent(court.id)}`}>{court.bookable ? "Consultar horarios" : "Ver estado y consultar"} <b aria-hidden="true">→</b></Link>
                           : publicContact.phoneE164
                             ? <a className="button button--secondary" target="_blank" rel="noreferrer"
-                                href={buildWhatsAppChatHref(publicContact.phoneE164, `Hola, quisiera consultar horarios y tarifas para ${court.name} de ${business.name}, para fútbol o vóley.`) ?? undefined}>Consultar este campo ↗</a>
+                                href={buildWhatsAppChatHref(publicContact.phoneE164, buildPublicInquiryMessage({ businessName: business.name, courtName: court.name, sportOptions: court.sports.map((sport) => sport.name), pending: true })) ?? undefined}>Consultar este campo ↗</a>
                             : <span className="business-court-pending">Consulta de horarios aún no habilitada</span>}
                       </article>
                     ))}

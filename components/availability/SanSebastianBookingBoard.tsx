@@ -4,7 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import { isPastLocalStart } from "@/lib/booking";
 import { consecutiveAvailableEnd } from "@/lib/availabilitySelection";
 import { buildUnconfiguredCalendarDays, formatWeekRange, startOfWeekMonday, type AvailabilityWeekSnapshot } from "@/lib/availability";
-import { buildWhatsAppChatHref } from "@/lib/whatsapp/links";
+import { buildWhatsAppChatHref, buildPublicInquiryMessage } from "@/lib/whatsapp/links";
+import { courtIsMultiuse, courtSportLabel } from "@/lib/platform/courtLabels";
 
 export type ShowcaseBookingCourt = { courtId: string; courtName: string; bookable: boolean };
 
@@ -68,10 +69,10 @@ export function SanSebastianBookingBoard({
     if (pendingCourt) setPreferredDate(date);
   }
 
-  const details = validSelection
-    ? `Hola, quisiera consultar ${durationHours} ${durationHours === 1 ? "hora" : "horas"} en ${businessName}, ${chosenCourt.courtName}, para ${sport.name}, el ${day.date} de ${selectedStart} a ${selectedEnd}. ¿Podrían confirmar disponibilidad y tarifa?`
-    : pendingCourt && sport
-      ? `Hola, quisiera consultar cuándo estará disponible ${chosenCourt?.courtName} de ${businessName} para ${sport.name}. Me interesan ${durationHours} ${durationHours === 1 ? "hora" : "horas"}${preferredDate ? `, preferentemente el ${preferredDate}` : ""}. ¿Podrían informarme horarios y tarifas reales?`
+  const details = validSelection && chosenCourt && sport && selectedStart && selectedEnd
+    ? buildPublicInquiryMessage({ businessName, courtName: chosenCourt.courtName, sportName: sport.name, date: day.date, start: selectedStart, end: selectedEnd, durationHours })
+    : pendingCourt && sport && chosenCourt
+      ? buildPublicInquiryMessage({ businessName, courtName: chosenCourt.courtName, sportName: sport.name, durationHours, date: preferredDate ?? undefined, pending: true })
       : null;
   const chatHref = details && contactPhoneE164 ? buildWhatsAppChatHref(contactPhoneE164, details) : null;
   const contactStatus = contactPhoneE164 ? "Coordinación directa por WhatsApp" : "Contacto del negocio por configurar";
@@ -109,7 +110,7 @@ export function SanSebastianBookingBoard({
             aria-pressed={chosenCourt?.courtId === court.courtId}
             aria-label={`${court.courtName}: ${court.bookable ? "ver horarios" : "horarios por confirmar"}`}
             onClick={() => { setPreferredDate(null); onCourtChange(court.courtId); }}>
-            {court.courtName}<small>{court.bookable ? "Ver horarios" : "Horarios por confirmar"}</small>
+            {court.courtName}<small>{courtSportLabel(courtSports[court.courtId] ?? [])}</small><small>{court.bookable ? "Ver horarios" : "Horarios por confirmar"}</small>
           </button>)}
         </div>
       </fieldset>
@@ -120,6 +121,7 @@ export function SanSebastianBookingBoard({
             aria-pressed={sport?.slug === option.slug}
             onClick={() => onSportChange(option.slug)}>{option.name}</button>)}
         </div>
+        {courtIsMultiuse(sports) ? <small>Los deportes comparten una sola agenda del campo físico.</small> : null}
       </fieldset>
       <fieldset className="ss-booking-board__choice"><legend>3. ¿Cuántas horas?</legend>
         <div className="ss-booking-board__buttons">
@@ -135,7 +137,7 @@ export function SanSebastianBookingBoard({
       {pendingCourt ? <div className="ss-booking-board__pending" role="status">
         <span className="ss-booking-board__pending-icon" aria-hidden="true">i</span>
         <div><strong>{chosenCourt?.courtName ?? "Campo"} · Horarios y tarifas por confirmar</strong>
-          <p>Puedes elegir fútbol o vóley, la duración y un día preferido. Los horarios y tarifas de este campo aún no están publicados, así que no podemos mostrar horas libres u ocupadas. Consulta directamente al polideportivo.</p>
+          <p>Puedes elegir un deporte compatible, la duración y un día preferido. Los horarios y tarifas de este campo aún no están publicados, así que no podemos mostrar horas libres u ocupadas. Consulta directamente al polideportivo.</p>
         </div>
       </div> : null}
       <div className="ss-booking-board__calendar">

@@ -34,7 +34,7 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
   return {
     title,
     description: sportName
-      ? `Explora complejos deportivos de ${sportName} en ${city} y compara sus canchas disponibles.`
+      ? `Explora complejos deportivos de ${sportName} en ${city} y compara sus canchas compatibles.`
       : `Explora complejos deportivos de ${platformConfig.city} por deporte.`,
     robots: hasFilters ? { index: false, follow: true } : { index: true, follow: true },
     ...(hasFilters ? {} : { alternates: { canonical: "/buscar" } }),
@@ -50,7 +50,8 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
   const sportName = sport ? (await getPublicSportBySlug(sport))?.name ?? sport : "";
   const catalogResult = await getPublicPlatformCatalogResult({ sportSlug: sport || null, city: city || null });
   const { catalog } = catalogResult;
-  const businesses = groupCatalogByBusiness(catalog);
+  const fullCatalog = sport && !catalogResult.failed ? await getPublicPlatformCatalogResult({ city }) : catalogResult;
+  const businesses = groupCatalogByBusiness(catalog, fullCatalog.failed ? catalog : fullCatalog.catalog);
   const locations = buildPlatformLocationPoints(catalog);
   const hasFilters = Boolean(sport || date || time);
   const lightingRequired = Boolean(time && isNightSlot(time));

@@ -4,6 +4,8 @@ import test from "node:test";
 import { MockPlatformRepository } from "../lib/data/repositories/mockPlatformRepository.ts";
 import { buildBusinessDetail, groupCatalogByBusiness } from "../lib/data/repositories/platformRepository.ts";
 import { buildBusinessJsonLd, buildMarketplaceJsonLd, serializeJsonLd } from "../lib/platform/seo.ts";
+import { resolveSiteUrl } from "../lib/platform/siteUrl.ts";
+import { platformConfig } from "../config/platform.ts";
 
 const searchPage = readFileSync("app/buscar/page.tsx", "utf8");
 const complexPage = readFileSync("app/complejo/[slug]/page.tsx", "utf8");
@@ -73,13 +75,17 @@ test("landings deportivas solo se indexan y entran al sitemap con inventario rea
   assert.match(sitemap, /sportSlugs\.has\(sport\.slug\)/);
 });
 
-test("metadataBase y URL pública se centralizan sin host de producción hardcodeado", () => {
+test("metadataBase y URL pública se centralizan en el dominio oficial, incluso en preview", () => {
   assert.match(layout, /resolveSiteUrl/);
   assert.match(layout, /metadataBase: new URL\(siteUrl \?\? "http:\/\/localhost:3000"\)/);
   const siteUrlSource = readFileSync("lib/platform/siteUrl.ts", "utf8");
   assert.match(siteUrlSource, /NEXT_PUBLIC_SITE_URL/);
   assert.match(siteUrlSource, /VERCEL_PROJECT_PRODUCTION_URL/);
   assert.doesNotMatch(siteUrlSource, /valeibol-cajamarca-live\.vercel\.app/);
+  assert.equal(resolveSiteUrl({ VERCEL_ENV: "preview", VERCEL_BRANCH_URL: "caxas-git-branch.vercel.app", VERCEL_URL: "deployment.vercel.app" }), platformConfig.publicSiteUrl);
+  assert.equal(resolveSiteUrl({ VERCEL_ENV: "production", VERCEL_PROJECT_PRODUCTION_URL: "old-domain.vercel.app" }), platformConfig.publicSiteUrl);
+  assert.equal(resolveSiteUrl({ NEXT_PUBLIC_SITE_URL: "https://example.com/some-path?utm_source=share#section", VERCEL_ENV: "preview" }), "https://example.com");
+  assert.equal(resolveSiteUrl({}), null);
 });
 
 test("breadcrumbs visibles mantienen semántica de lista y página actual", () => {

@@ -3,6 +3,7 @@ import test from "node:test";
 import { readFileSync } from "node:fs";
 import { consecutiveAvailableEnd } from "../lib/availabilitySelection.ts";
 import { buildUnconfiguredCalendarDays, type AvailabilitySlot } from "../lib/availability.ts";
+import { buildPublicInquiryMessage } from "../lib/whatsapp/links.ts";
 
 const fixture: AvailabilitySlot[] = [
   { id: "a", date: "2026-11-12", start: "08:00", end: "09:00", status: "available" },
@@ -56,7 +57,8 @@ test("pizarra hija usa identidad propia, un selector por campo/deporte/duración
   assert.doesNotMatch(board, /Disponible para consultar/);
   assert.match(css, /@keyframes ss-schedule-change/);
   assert.match(css, /prefers-reduced-motion/);
-  assert.match(board, /Me interesan/);
+  assert.match(board, /buildPublicInquiryMessage/);
+  assert.match(buildPublicInquiryMessage({ businessName: "Complejo", courtName: "Campo 2", durationHours: 2, pending: true }), /Me interesan 2 horas/);
   assert.match(board, /Esta consulta no bloquea el campo/);
   assert.match(board, /data-contact-ready/);
   assert.match(board, /Contacto del negocio por configurar/);

@@ -56,6 +56,7 @@ export type PlatformBusinessCard = {
   sports: string[];
   venues: number;
   courts: number;
+  multiuseCourts?: number;
   priceFrom: number | null;
   currency: string;
 };
@@ -116,8 +117,14 @@ export interface PlatformRepository {
   listSports(): Promise<PublicSport[]>;
 }
 
-export function groupCatalogByBusiness(items: PlatformCatalogItem[]): PlatformBusinessCard[] {
+export function groupCatalogByBusiness(items: PlatformCatalogItem[], allCourtSports: PlatformCatalogItem[] = items): PlatformBusinessCard[] {
   const groups = new Map<string, PlatformBusinessCard & { venueIds: Set<string>; courtIds: Set<string>; sportNames: Set<string> }>();
+  const courtSportSlugs = new Map<string, Set<string>>();
+  for (const item of [...allCourtSports, ...items]) {
+    const supportedSports = courtSportSlugs.get(item.courtId) ?? new Set<string>();
+    supportedSports.add(item.sportSlug);
+    courtSportSlugs.set(item.courtId, supportedSports);
+  }
 
   for (const item of items) {
     const current = groups.get(item.businessId) ?? {
@@ -155,6 +162,7 @@ export function groupCatalogByBusiness(items: PlatformCatalogItem[]): PlatformBu
     sports: [...sportNames].sort(),
     venues: venueIds.size,
     courts: courtIds.size,
+    multiuseCourts: [...courtIds].filter((id) => (courtSportSlugs.get(id)?.size ?? 0) > 1).length,
   }));
 }
 

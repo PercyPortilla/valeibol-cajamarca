@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { buildPublicInquiryMessage, buildWhatsAppChatHref } from "@/lib/whatsapp/links";
 
 type Props = {
   businessName: string;
@@ -20,6 +21,7 @@ export function BusinessSiteHeader({
   contactPhone = null, primaryLabel, sportsLanding = false,
 }: Props) {
   const root = `/complejo/${encodeURIComponent(businessSlug)}`;
+  const whatsappHref = contactPhone ? buildWhatsAppChatHref(contactPhone, buildPublicInquiryMessage({ businessName })) : null;
   return (
     <header className="business-site-header">
       <a className="platform-skip-link" href="#platform-main">Saltar al contenido principal</a>
@@ -44,7 +46,7 @@ export function BusinessSiteHeader({
             {!reservation && hasServices ? <a href="#servicios">Servicios</a> : null}
             {!reservation && hasGallery ? <a href="#galeria">Galería</a> : null}
           </>}
-          {contactPhone ? <a className="business-site-header__phone" href={`tel:${contactPhone}`}>{contactPhone.replace(/^\+51/, "")}</a> : null}
+          {whatsappHref && contactPhone ? <a className="business-site-header__phone" href={whatsappHref} target="_blank" rel="noopener noreferrer" aria-label={`Consultar a ${businessName} por WhatsApp`}>{contactPhone.replace(/^\+51/, "")}</a> : null}
           <Link className="business-site-header__primary" href={reservation ? root : `/reservar?negocio=${encodeURIComponent(businessSlug)}`}>
             {reservation ? "Volver al complejo" : primaryLabel ?? "Consultar horarios"} <span aria-hidden="true">↗</span>
           </Link>
