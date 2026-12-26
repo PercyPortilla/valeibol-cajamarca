@@ -41,17 +41,17 @@ export function PlatformHeader({ premium: _premium = false }: { premium?: boolea
 
   return (
     <>
-      <header className="caxas-header">
+      <header className="caxas-header" style={{ height: "56px", width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 16px", overflow: "hidden", position: "sticky", top: 0, zIndex: 40, backgroundColor: "rgba(13, 11, 20, 0.95)", borderBottom: "1px solid rgba(255,255,255,0.1)", boxSizing: "border-box" }}>
         <a className="skip-link" href="#platform-main">Saltar al contenido principal</a>
-        <div className="header-row">
-          <button ref={menuButtonRef} className="icon-button" type="button" aria-label="Abrir menú" aria-expanded={menuOpen} aria-controls="caxas-drawer" onClick={() => setMenuOpen(true)}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+        <div className="header-row" style={{ display: "grid", gridTemplateColumns: "44px minmax(0,1fr) 44px", alignItems: "center", width: "100%", height: "100%", padding: 0 }}>
+          <button ref={menuButtonRef} className="icon-button" type="button" aria-label="Abrir menú" aria-expanded={menuOpen} aria-controls="caxas-drawer" onClick={() => setMenuOpen(true)} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 44, height: 44, padding: 0, border: 0, background: "transparent", color: "#fff", cursor: "pointer" }}>
+            <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: 20, height: 20, display: "block", fill: "none", stroke: "#fff", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" }}><path d="M3 6h18M3 12h18M3 18h18" /></svg>
           </button>
-          <Link className="brand" href="/" aria-label="Caxas SportCenter: ir al inicio">
-            <Image src="/images/caxas-chrome-violet-wordmark-transparent.webp" alt="CAXAS" width={2007} height={298} priority />
+          <Link className="brand" href="/" aria-label="Caxas SportCenter: ir al inicio" style={{ display: "flex", alignItems: "center", justifyContent: "center", minWidth: 0 }}>
+            <Image src="/images/caxas-chrome-violet-wordmark-transparent.webp" alt="CAXAS" width={2007} height={298} priority style={{ height: "28px", maxHeight: "28px", width: "auto", maxWidth: "100%", objectFit: "contain", display: "block" }} />
           </Link>
-          <Link className="icon-button" href="/#buscar-canchas" aria-label="Ir al buscador de canchas">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.75" cy="10.75" r="6.75" /><path d="m16 16 4.25 4.25" /></svg>
+          <Link className="icon-button" href="/#buscar-canchas" aria-label="Ir al buscador de canchas" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 44, height: 44, padding: 0, border: 0, background: "transparent", color: "#fff" }}>
+            <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: 20, height: 20, display: "block", fill: "none", stroke: "#fff", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" }}><circle cx="10.75" cy="10.75" r="6.75" /><path d="m16 16 4.25 4.25" /></svg>
           </Link>
         </div>
       </header>
