@@ -12,11 +12,10 @@ import { courtIsMultiuse, groupSportsByCourt } from "@/lib/platform/courtLabels"
 type Props = {
   sports: PublicSport[];
   catalog: PlatformCatalogItem[];
-  stats: { businesses: number; venues: number; courts: number };
   sportCourtCounts: Record<string, number>;
 };
 
-export function HomeSportExperience({ sports, catalog, stats, sportCourtCounts }: Props) {
+export function HomeSportExperience({ sports, catalog, sportCourtCounts }: Props) {
   const [sportSlug, setSportSlug] = useState("");
   const hasMultiuseCourts = Object.values(groupSportsByCourt(catalog)).some(courtIsMultiuse);
 
@@ -48,8 +47,6 @@ export function HomeSportExperience({ sports, catalog, stats, sportCourtCounts }
       <HomeHero
         sports={sports}
         catalog={catalog}
-        stats={stats}
-        sportCourtCounts={sportCourtCounts}
         sportSlug={sportSlug}
         onSportChange={selectSport}
       />
@@ -69,7 +66,7 @@ export function HomeSportExperience({ sports, catalog, stats, sportCourtCounts }
             <Link className="text-link" href="/buscar">Ver todas las canchas →</Link>
           </div>
           <div className="platform-sport-grid">
-            {sports.map((sport) => {
+            {sports.filter((sport) => (sportCourtCounts[sport.slug] ?? 0) > 0).map((sport) => {
               const courtCount = sportCourtCounts[sport.slug] ?? 0;
               const active = sportSlug === sport.slug;
               return (

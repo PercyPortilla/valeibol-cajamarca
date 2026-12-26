@@ -48,7 +48,6 @@ export default async function PlatformHomePage() {
         <HomeSportExperience
           sports={activeSports}
           catalog={catalog}
-          stats={{ businesses: allBusinesses.length, venues: venueCount, courts: courtCount }}
           sportCourtCounts={sportCourtCountRecord}
         />
 
@@ -56,6 +55,7 @@ export default async function PlatformHomePage() {
           <div className="shell">
             <div className="platform-section__heading">
               <div><h2>Complejos disponibles</h2><p>Conoce las instalaciones, precios y horarios de cada complejo.</p></div>
+              {!catalogResult.failed && allBusinesses.length > 0 ? <p className="platform-home-featured__stats" aria-label="Inventario disponible">{allBusinesses.length} {allBusinesses.length === 1 ? "complejo" : "complejos"} · {venueCount} {venueCount === 1 ? "sede" : "sedes"} · {courtCount} {courtCount === 1 ? "cancha" : "canchas"}</p> : null}
             </div>
             <PlatformResults businesses={businesses} premium loadFailed={catalogResult.failed} retryHref="/" />
             {allBusinesses.length > businesses.length ? (

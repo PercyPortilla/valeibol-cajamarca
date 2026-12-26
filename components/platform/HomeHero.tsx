@@ -23,13 +23,11 @@ const CajamarcaMap = dynamic(
 type Props = {
   sports: PublicSport[];
   catalog: PlatformCatalogItem[];
-  stats: { businesses: number; venues: number; courts: number };
-  sportCourtCounts: Record<string, number>;
   sportSlug: string;
   onSportChange: (sportSlug: string) => void;
 };
 
-export function HomeHero({ sports, catalog, stats, sportSlug, onSportChange }: Props) {
+export function HomeHero({ sports, catalog, sportSlug, onSportChange }: Props) {
   const [selectedDate, setSelectedDate] = useState("");
   const [minDate, setMinDate] = useState("");
   const [selectedTime, setSelectedTime] = useState("17:00");
@@ -118,13 +116,6 @@ export function HomeHero({ sports, catalog, stats, sportSlug, onSportChange }: P
         </div>
       </div>
 
-      <div className="shell platform-home-hero__footer">
-        {stats.businesses > 0 && <div className="platform-market-stats" aria-label="Inventario disponible">
-          <div><strong>{stats.businesses}</strong><span>{stats.businesses === 1 ? "complejo" : "complejos"}</span></div>
-          <div><strong>{stats.venues}</strong><span>{stats.venues === 1 ? "sede" : "sedes"}</span></div>
-          <div><strong>{stats.courts}</strong><span>{stats.courts === 1 ? "cancha" : "canchas"}</span></div>
-        </div>}
-      </div>
     </section>
   );
 }

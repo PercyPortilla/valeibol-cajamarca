@@ -19,3 +19,23 @@
 @keyframes caxas-map-loading { to { background-position: -200% 0; } }
 @media (max-width: 560px) { .platform-page .platform-header--premium .caxas-chrome-brand__row { gap: 6px; } .platform-home .caxas-home-map__count { right: 58px; bottom: 10px; } }
 @media (prefers-reduced-motion: reduce) { .platform-home .caxas-home-map--loading .caxas-map-skeleton { animation: none; } }
+
+/* Limpieza de la portada; no altera el header ni los controles de búsqueda. */
+html { overflow-x: clip; }
+.platform-home .platform-home-featured__stats { margin: 0; color: #c4b8d0; font-size: .875rem; white-space: normal; }
+.platform-home .platform-sport-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.platform-home .platform-results-grid--premium .platform-business-card { display: flex; flex-direction: column; min-width: 0; height: 100%; }
+.platform-home .platform-results-grid--premium .platform-business-card__visual { height: auto; min-height: 0; aspect-ratio: 16 / 9; flex: none; overflow: hidden; }
+.platform-home .platform-results-grid--premium .platform-business-card__visual > .platform-business-card__logo-mark { display: none; }
+.platform-home .platform-results-grid--premium .platform-business-card__body { display: flex; flex: 1; flex-direction: column; gap: 12px; min-width: 0; }
+.platform-home .platform-results-grid--premium .platform-business-card__top { min-height: 30px; }
+.platform-home .platform-results-grid--premium .platform-business-card__sport-text { color: #ddc7ef; font-size: .8rem; font-weight: 650; }
+.platform-home .platform-results-grid--premium .platform-business-card__copy { min-height: 86px; }
+.platform-home .platform-results-grid--premium .platform-business-card__features { flex: 1; align-content: flex-start; min-height: 30px; }
+.platform-home .platform-results-grid--premium .platform-business-card__bottom { margin-top: auto; }
+.platform-home .platform-footer nav a, .platform-home .platform-footer nav a:last-child { display: inline; min-height: 0; padding: 2px 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: #c4b8cf; }
+.platform-home .platform-footer nav a:hover { background: transparent; color: #fff; text-decoration: underline; }
+@media (max-width: 680px) {
+  .platform-home .platform-results-grid--premium .platform-business-card__copy { min-height: 0; }
+  .platform-home .platform-home-featured__stats { margin-top: 8px; }
+}

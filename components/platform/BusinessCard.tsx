@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Badge } from "@/components/ui/Badge";
 import { formatMoney } from "@/lib/booking";
 import { complexRoute } from "@/lib/platform/routes";
 import type { PlatformBusinessCard } from "@/lib/data/repositories/platformRepository";
@@ -62,8 +61,7 @@ export function BusinessCard({ business, premium = false, lightingRequired = fal
       <div className="platform-business-card__body">
         <div className="platform-business-card__top">
           <div className="platform-business-card__sports">
-            {(business.sports.length ? business.sports : ["Deportes"]).slice(0, 3).map((sport) => <Badge key={sport} tone="info">{sport}</Badge>)}
-            {business.sports.length > 3 ? <Badge tone="neutral">+{business.sports.length - 3}</Badge> : null}
+            <span className="platform-business-card__sport-text">{business.sports.length ? business.sports.join(" · ") : "Deportes"}</span>
             {lightingRequired ? <span className="platform-lighting-badge"><Icon name="lighting" size={13} /> Consulta iluminación</span> : null}
           </div>
           <span><Icon name="location" size={14} /> {business.city ?? "Ciudad por confirmar"}{business.country ? `, ${business.country}` : ""}</span>
@@ -78,8 +76,7 @@ export function BusinessCard({ business, premium = false, lightingRequired = fal
         </div>
         <div className="platform-business-card__features">
           {business.slug === "polideportivo-san-sebastian" ? <><span>Techado</span><span>Iluminación</span><span>08:00–23:00 · Lun–dom</span></> : null}
-          {business.city ? <span>{business.city}</span> : null}
-          {business.multiuseCourts ? <span>Multiuso</span> : null}
+          {business.multiuseCourts && business.slug !== "polideportivo-san-sebastian" ? <span>Multiuso</span> : null}
         </div>
         {business.reviewCount > 0 && business.ratingAverage !== null ? <div className="platform-business-card__reputation">
             <span aria-label={`${business.ratingAverage.toFixed(1)} de 5, ${business.reviewCount} reseñas verificadas`}><b aria-hidden="true">★</b> {business.ratingAverage.toFixed(1)} · {business.reviewCount} {business.reviewCount === 1 ? "reseña" : "reseñas"}</span>
