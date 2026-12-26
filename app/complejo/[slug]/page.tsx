@@ -26,6 +26,7 @@ import { getPublicBusinessShowcase } from "@/lib/data/publicBusinessShowcase";
 import { buildWhatsAppChatHref, buildPublicInquiryMessage } from "@/lib/whatsapp/links";
 import { courtIsMultiuse } from "@/lib/platform/courtLabels";
 import { SanSebastianCinematic } from "@/components/platform/SanSebastianCinematic";
+import { SanSebastianHeader } from "@/components/platform/SanSebastianHeader";
 
 type Params = Promise<{ slug: string }>;
 
@@ -134,6 +135,9 @@ export default async function ComplexPage({ params }: { params: Params }) {
   const lowestPrice = pricedCourts.length ? Math.min(...pricedCourts.map((court) => court.priceFrom as number)) : null;
   const currency = pricedCourts[0]?.currency ?? "PEN";
   const isSanSebastian = business.slug === "polideportivo-san-sebastian";
+  const serviceGroups = isSanSebastian && services.length > 4
+    ? Array.from({ length: 4 }, (_, index) => services.slice(Math.floor(index * services.length / 4), Math.floor((index + 1) * services.length / 4)))
+    : services.map((service) => [service]);
   const cinematicCourts = displayVenues.flatMap((venue) => venue.displayCourts.map((court) => ({
     id: court.id,
     name: court.name,
@@ -146,7 +150,7 @@ export default async function ComplexPage({ params }: { params: Params }) {
       <div className="shell">
         <div className="platform-section__heading"><div><h2 id="tenant-services-title">{siteContent.theme.servicesHeading || `Lo que ofrece ${business.name}`}</h2></div></div>
         <div className="platform-service-grid">
-          {services.map((service) => <article className="platform-service-card" key={service.id}><span className="platform-service-card__icon" aria-hidden="true"><Icon name={service.icon} size={24} /></span><h3>{service.title}</h3><p>{service.description}</p></article>)}
+          {isSanSebastian ? serviceGroups.map((group) => <article className="platform-service-card" key={group[0].id}>{group.map((service) => <div className="ss-service-item" key={service.id}><span className="platform-service-card__icon" aria-hidden="true"><Icon name={service.icon} size={24} /></span><div><h3>{service.title}</h3><p>{service.description}</p></div></div>)}</article>) : services.map((service) => <article className="platform-service-card" key={service.id}><span className="platform-service-card__icon" aria-hidden="true"><Icon name={service.icon} size={24} /></span><h3>{service.title}</h3><p>{service.description}</p></article>)}
         </div>
       </div>
     </section>
@@ -184,16 +188,16 @@ export default async function ComplexPage({ params }: { params: Params }) {
   ]);
 
   return (
-    <div className="platform-page site-theme" style={themeCssVariables(siteContent.theme) as CSSProperties}>
+    <div className={`platform-page site-theme${isSanSebastian ? " ss-page-root" : ""}`} style={themeCssVariables(siteContent.theme) as CSSProperties}>
       <div className={`platform-public-premium platform-public-premium--complex${isSanSebastian ? " ss-cinema-world" : ""}`}
         data-tenant-brand={siteContent.source === "default" ? "neutral" : "configured"}
         data-tenant-style={siteContent.theme.visualStyle ?? "signature"}
         data-business-slug={business.slug}>
         <StructuredData data={buildBusinessJsonLd(business)} />
-        <BusinessSiteHeader businessName={business.name} businessSlug={business.slug} logoUrl={isSanSebastian ? SAN_SEBASTIAN_LOGO_URL : business.logoUrl}
+        {isSanSebastian ? <SanSebastianHeader businessName={business.name} businessSlug={business.slug} logoUrl={SAN_SEBASTIAN_LOGO_URL} /> : <BusinessSiteHeader businessName={business.name} businessSlug={business.slug} logoUrl={business.logoUrl}
           sports={sportNames} hasServices={services.length > 0} hasGallery={galleryItems.length > 0}
           contactPhone={isSanSebastian ? publicContact.phoneE164 : null} primaryLabel={isSanSebastian ? "Reservar ahora" : undefined}
-          sportsLanding={isSanSebastian} />
+          sportsLanding={false} />}
         <main id="platform-main" tabIndex={-1}>
         {isSanSebastian ? <SanSebastianCinematic
           businessName={business.name} businessSlug={business.slug}

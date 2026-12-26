@@ -13,6 +13,7 @@ export function BusinessSiteFooter({ businessName, businessSlug, logoUrl, sports
           <span><strong>{businessName}</strong><small>{sports.length ? sports.join(" · ") : "Complejo deportivo"}</small></span>
         </div>
         <nav aria-label="Enlaces del complejo">
+          {businessSlug === "polideportivo-san-sebastian" ? <Link href="/">← Volver a Caxas Sport</Link> : null}
           <Link href={root}>Inicio</Link>
           <Link href={`${root}#canchas`}>Campos</Link>
           <Link href={`/reservar?negocio=${encodeURIComponent(businessSlug)}`}>Horarios</Link>
