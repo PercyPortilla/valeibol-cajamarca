@@ -15,7 +15,7 @@ export const SERVICE_ICON_OPTIONS = [
 
 export type ServiceIconKey = (typeof SERVICE_ICON_OPTIONS)[number]["key"];
 
-export type IconKey = ServiceIconKey | "calendar" | "check" | "location" | "phone" | "whatsapp";
+export type IconKey = ServiceIconKey | "calendar" | "check" | "location" | "phone" | "whatsapp" | "dashboard" | "reservation" | "wallet" | "bell" | "price" | "design" | "chart" | "settings";
 
 export function isServiceIconKey(value: string): value is ServiceIconKey {
   return SERVICE_ICON_OPTIONS.some((option) => option.key === value);

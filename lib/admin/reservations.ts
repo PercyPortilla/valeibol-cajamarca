@@ -11,6 +11,8 @@ export type AdminReservation = {
   customerId: string | null;
   customerName: string | null;
   customerPhoneE164: string | null;
+  sport?: string | null;
+  notes?: string | null;
   startAt: string;
   endAt: string;
   status: AdminReservationStatus;

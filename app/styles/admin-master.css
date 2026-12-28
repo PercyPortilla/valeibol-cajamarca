@@ -1,0 +1,57 @@
+.admin-shell { --brand-primary: var(--brand-blue); --brand-primary-hover: var(--brand-blue-dark); --brand-soft: var(--brand-blue-soft); }
+.admin-shell .admin-content { background: var(--admin-neutral-canvas); min-width: 0; }
+.admin-shell :is(.card,.admin-reservation-card,.phase7-price-card,.phase7-pricing-editor,.cash-register__workbench,.cash-register__history) { border: 1px solid var(--brand-border); }
+.admin-shell :is(.admin-kpi-grid,.phase7-metric-grid,.cash-register__metrics,.phase7-mini-stats) { font-variant-numeric: tabular-nums; }
+.admin-shell .admin-command__actions { gap: 6px; margin-top: 16px; }
+.admin-shell .admin-command__actions .button { min-height: 40px; padding: 8px 12px; }
+.admin-shell .admin-reservation-card { padding: 14px; }
+.admin-shell .admin-reservation-actions { gap: 8px; }
+.admin-shell .admin-schedule-legend { gap: 10px; padding: 8px 10px; border: 1px solid var(--brand-border); background: var(--brand-surface); }
+.admin-shell .ss-admin-schedule-v3 .admin-slot { min-height: 50px; }
+.admin-shell .ss-admin-schedule-v3 :is(.admin-slot__toggle,.admin-slot__static) { min-height: 50px; padding: 8px 10px; }
+.admin-shell .ss-admin-schedule-v3 .admin-slot__quick-actions button { border-color: var(--brand-border); }
+.admin-shell .phase7-pricing-form > .button { width: auto; min-height: 42px; padding: 9px 16px; justify-self: start; }
+.admin-shell .cash-register__history > .field,.admin-shell .admin-notification-center > .field { max-width: 260px; margin-top: 14px; }
+.admin-shell .admin-supervision-banner { line-height: 1.4; }
+.admin-shell .admin-supervision-banner a { flex-shrink: 0; }
+.admin-shell { --admin-neutral-surface: #fff; --admin-neutral-canvas: #f6f7f9; --admin-neutral-text: #202b35; }
+.admin-shell .admin-sidebar { border-color: var(--brand-border); }
+.admin-shell .admin-nav-item--active,.admin-shell .admin-nav-item--active:hover { border-color: var(--brand-primary); box-shadow: inset 3px 0 var(--brand-primary); }
+.admin-shell :is(.card,.admin-reservation-card,.phase7-price-card,.phase7-pricing-editor,.cash-register__workbench,.cash-register__history,.cash-register__metrics > div) { background: var(--admin-neutral-surface); border-color: var(--brand-border); }
+.admin-shell :is(.cash-register__close,.admin-start-panel,.admin-schedule-legend) { background: var(--brand-soft); border-color: var(--brand-border); }
+.admin-shell :is(.admin-reservation-actions .button--secondary,.admin-reservation-actions .button--ghost) { color: var(--admin-neutral-text); background: var(--admin-neutral-surface); border-color: var(--brand-border); }
+.admin-shell .admin-reservation-actions .button--primary { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--admin-neutral-surface); }
+.admin-shell .admin-reservation-actions .button--primary:hover { background: var(--brand-primary-hover); }
+.admin-shell .admin-reservation-actions .button--danger-soft { color: #a1262e; border-color: #d9a7aa; background: var(--admin-neutral-surface); }
+.admin-shell .admin-reservation-actions .button--danger-soft:hover { background: #fff1f1; }
+.cash-table-scroll { max-width: 100%; overflow-x: auto; margin-top: 14px; }
+.cash-table { width: 100%; min-width: 640px; border-collapse: collapse; font-variant-numeric: tabular-nums; text-align: left; }
+.cash-table :is(th,td) { padding: 10px 12px; border-bottom: 1px solid var(--brand-border); vertical-align: top; }
+.cash-table th { color: var(--brand-text); font-size: 12px; }
+.cash-table :is(th,td):last-child { text-align: right; white-space: nowrap; }
+.admin-shell :is(a,button,input,select,textarea):focus-visible,
+.admin-shell .ss-admin-schedule-v3 :is(button,select,a):focus-visible,
+.admin-shell .caxas-workspace :is(button,a,input):focus-visible { outline-color: var(--brand-primary-hover); }
+.admin-shell :is(.button--secondary,.button--ghost):not(.button--danger-soft):hover { border-color: var(--brand-primary); background: var(--brand-soft); color: var(--brand-text); }
+.admin-shell :is(.badge--neutral,.badge--info) { border-color: var(--brand-border); background: var(--brand-soft); color: var(--brand-text); }
+.admin-shell .admin-nav-item:hover { border-color: var(--brand-border); background: var(--brand-soft); color: var(--brand-text); }
+.admin-shell .admin-nav-item--active,.admin-shell .admin-nav-item--active:hover { border-color: var(--brand-border); background: var(--brand-soft); color: var(--brand-text); }
+.admin-shell .admin-nav-item--active .admin-nav-item__icon,.admin-shell .admin-nav-item:hover .admin-nav-item__icon { color: var(--brand-primary); }
+.admin-shell .admin-logout:hover { border-color: var(--brand-primary); background: var(--brand-soft); color: var(--brand-text); }
+.admin-shell :is(.ss-admin-v3-board,.caxas-workspace__panel,.caxas-workspace__tab,.caxas-workspace__steps button,.caxas-workspace__quick > :is(button,a),.caxas-workspace__tariffs article) { border-color: var(--brand-border); background: var(--admin-neutral-surface); }
+.admin-shell :is(.ss-admin-v3-board__arrows button,.ss-admin-v3-board__date-strip button,.caxas-workspace__tab:hover,.caxas-workspace__steps button:hover,.caxas-workspace__quick > :is(button,a):hover) { border-color: var(--brand-border); background: var(--brand-soft); color: var(--brand-text); }
+.admin-shell .ss-admin-v3-board__date-strip button.is-current,.admin-shell .caxas-workspace__tab--active { border-color: var(--brand-primary); background: var(--brand-soft); color: var(--brand-text); box-shadow: inset 0 3px var(--brand-primary); }
+.admin-shell :is(.caxas-workspace__section-head > span,.caxas-workspace__steps b,.ss-admin-v3-board__top h3) { color: var(--brand-primary-hover); }
+.admin-shell .caxas-workspace__progress-track > span { background: var(--brand-primary); }
+@media (max-width: 680px) { .admin-shell .admin-supervision-banner { align-items: flex-start; } }
+.admin-live-alert { position: fixed; right: 18px; bottom: 18px; z-index: 50; width: min(310px, calc(100vw - 36px)); padding: 12px 14px; border: 1px solid var(--brand-border); border-radius: 12px; background: #fff; color: #183527; box-shadow: 0 6px 24px #0002; }
+.admin-live-alert strong, .admin-live-alert a { display: block; }
+.admin-live-alert p { margin: 5px 0; }
+.admin-live-alert button { margin-top: 5px; color: var(--brand-primary); background: transparent; border: 0; cursor: pointer; text-decoration: underline; }
+.admin-live-alert small { color: #52645a; }
+.admin-live-alert.admin-live-alert--active { width: min(390px, calc(100vw - 36px)); padding: 20px; border: 2px solid var(--brand-primary); border-left: 7px solid var(--brand-primary); box-shadow: 0 12px 36px #0004; }
+.admin-live-alert--active strong { font-size: 1.25rem; margin-top: 8px; }
+.admin-live-alert__tag { display: block; color: var(--brand-primary); font-size: .72rem; font-weight: 800; letter-spacing: .06em; }
+.admin-live-alert__actions { display: flex; gap: 10px; align-items: center; margin: 14px 0 8px; }
+.admin-live-alert__actions a { border-radius: 8px; background: var(--brand-primary); color: white; padding: 10px 12px; font-weight: 700; text-decoration: none; }
+.admin-live-alert__actions button { margin: 0; padding: 9px 12px; border: 1px solid var(--brand-border); border-radius: 8px; text-decoration: none; }

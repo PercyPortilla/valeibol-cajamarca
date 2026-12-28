@@ -1,4 +1,4 @@
-import { AvailabilityCalendar } from "@/components/availability/AvailabilityCalendar";
+import { ValeibolAvailability } from "@/components/availability/ValeibolAvailability";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { CourtVisual } from "@/components/site/CourtVisual";
@@ -124,7 +124,7 @@ export async function ValeibolLanding() {
               </div>
               <div className="privacy-pill">Sin registro · Atención por WhatsApp</div>
             </div>
-            <AvailabilityCalendar
+            <ValeibolAvailability
               businessSlug={businessConfig.slug}
               businessName={businessConfig.name}
               businessTimezone={businessConfig.timezone}

@@ -65,8 +65,8 @@ export default async function AdminIncomePage({ searchParams }: { searchParams: 
             <dl className="phase7-state-breakdown">
               <div><dt>Capacidad abierta</dt><dd>{metrics.openCapacityHours.toFixed(1)} h</dd></div>
               <div><dt>Agenda ocupada</dt><dd>{metrics.agendaOccupiedHours.toFixed(1)} h</dd></div>
-              <div><dt>Horas pending</dt><dd>{metrics.pendingHours.toFixed(1)} h</dd></div>
-              <div><dt>Horas confirmed/completed</dt><dd>{metrics.reservedHours.toFixed(1)} h</dd></div>
+              <div><dt>Horas pendientes</dt><dd>{metrics.pendingHours.toFixed(1)} h</dd></div>
+              <div><dt>Horas confirmadas y completadas</dt><dd>{metrics.reservedHours.toFixed(1)} h</dd></div>
             </dl>
           </Card>
         </div>

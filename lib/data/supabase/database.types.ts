@@ -776,6 +776,19 @@ export type Database = {
           read_at: string | null;
         }>;
       };
+      get_admin_reservation_balances: {
+        Args: { p_reservation_ids: string[] };
+        Returns: Array<{ reservation_id: string; paid_amount: number; remaining_amount: number }>;
+      };
+      admin_archive_customer: { Args: { p_customer_id: string; p_reason: string }; Returns: boolean };
+      get_admin_notification_customers: {
+        Args: { p_notification_ids: string[] };
+        Returns: Array<{ notification_id: string; customer_name: string | null }>;
+      };
+      get_admin_notification_reservation_details: {
+        Args: { p_notification_ids: string[] };
+        Returns: Array<{ notification_id: string; sport: string | null; net_height_cm: number | null }>;
+      };
       get_admin_notifications_page: {
         Args: {
           p_limit?: number;
@@ -1280,6 +1293,10 @@ export type Database = {
           created_at: string;
           archived_at: string | null;
         }>;
+      };
+      get_admin_reservation_details: {
+        Args: { p_reservation_ids: string[] };
+        Returns: Array<{ reservation_id: string; sport: string | null; notes: string | null }>;
       };
       get_admin_reservations_page: {
         Args: {

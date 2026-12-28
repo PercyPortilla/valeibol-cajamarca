@@ -82,6 +82,15 @@ export class SupabaseAdminReservationRepository implements AdminReservationRepos
     type Row = Database["public"]["Functions"]["get_admin_reservations_page"]["Returns"][number];
     const mapped = ((data ?? []) as Row[]).map((row) => mapReservationRow(row));
     const items = mapped.slice(0, limit);
+    if (items.length) {
+      const details = await client.rpc("get_admin_reservation_details", { p_reservation_ids: items.map((item) => item.id) });
+      if (details.error) throwRepositoryError(details.error);
+      const byId = new Map((details.data ?? []).map((row) => [row.reservation_id, row]));
+      for (const item of items) {
+        const detail = byId.get(item.id);
+        if (detail) { item.sport = detail.sport; item.notes = detail.notes; }
+      }
+    }
     const last = items.at(-1);
     return {
       items,

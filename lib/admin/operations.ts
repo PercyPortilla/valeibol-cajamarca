@@ -19,6 +19,8 @@ export type AdminOperation =
   | "create_block"
   | "unblock"
   | "record_collection"
+  | "void_collection"
+  | "archive_customer"
   | "open_cash_day"
   | "close_cash_day";
 
@@ -59,6 +61,8 @@ const ROLE_PERMISSIONS: Record<AdminRole, ReadonlySet<AdminOperation>> = {
     "create_block",
     "unblock",
     "record_collection",
+    "void_collection",
+    "archive_customer",
     "open_cash_day",
     "close_cash_day",
   ]),
@@ -81,6 +85,8 @@ const ROLE_PERMISSIONS: Record<AdminRole, ReadonlySet<AdminOperation>> = {
     "create_block",
     "unblock",
     "record_collection",
+    "void_collection",
+    "archive_customer",
     "open_cash_day",
     "close_cash_day",
   ]),

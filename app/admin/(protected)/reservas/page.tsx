@@ -213,6 +213,8 @@ export default async function AdminReservationsPage({ searchParams }: {
               </div>
               <dl className="admin-reservation-details">
                 <div><dt>Cliente</dt><dd>{reservation.customerName ?? "Sin nombre disponible"}</dd></div>
+                {reservation.sport ? <div><dt>Deporte</dt><dd>{reservation.sport}</dd></div> : null}
+                {reservation.notes ? <div><dt>Comentario</dt><dd>{reservation.notes}</dd></div> : null}
                 <div>
                   <dt>WhatsApp</dt>
                   <dd>

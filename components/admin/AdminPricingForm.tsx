@@ -50,7 +50,7 @@ export function AdminPricingForm({ rules, role, courts: knownCourts, businessTod
     return (
       <div className="phase7-permission-note" role="note">
         <strong>Solo lectura</strong>
-        <span>Tu rol puede consultar tarifas, pero solo owner y admin pueden programar cambios.</span>
+        <span>Tu rol puede consultar tarifas, pero solo el propietario y los administradores pueden programar cambios.</span>
       </div>
     );
   }
@@ -82,7 +82,7 @@ export function AdminPricingForm({ rules, role, courts: knownCourts, businessTod
           <input className="field__control" type="date" min={today} value={effectiveFrom} onChange={(event) => setEffectiveFrom(event.target.value)} required />
         </label>
       </div>
-      <p className="phase7-form-help">Se crea una nueva versión. La regla anterior se cierra temporalmente; ninguna reserva existente cambia su hourly_rate ni total_amount guardados.</p>
+      <p className="phase7-form-help">Se crea una nueva versión de la tarifa. Las reservas existentes conservan su tarifa y monto guardados.</p>
       {result ? <div className={result.ok ? "admin-action-message admin-action-message--success" : "admin-action-message admin-action-message--error"} role={result.ok ? "status" : "alert"}>{result.message}</div> : null}
       <button className="button button--primary" type="submit" disabled={pending || !courtId || !hourlyRate || !effectiveFrom}>
         {pending ? "Validando y guardando…" : "Programar nueva tarifa"}

@@ -21,8 +21,18 @@ export default async function AdminCashPage() {
     const row = dayResult.data?.[0] ?? null;
     const cashDay = row ? { cashDayId: row.cash_day_id, status: row.cash_status, openingCash: number(row.opening_cash), countedCash: row.counted_cash === null ? null : number(row.counted_cash), expectedCash: number(row.expected_cash), cashTotal: number(row.cash_total), yapeTotal: number(row.yape_total), plinTotal: number(row.plin_total), totalCollected: number(row.total_collected), difference: row.cash_difference === null ? null : number(row.cash_difference) } : null;
     const collections = (collectionsResult.data ?? []).map((item) => ({ id: item.collection_id, customerName: item.customer_name, courtName: item.court_name, method: item.method, amount: number(item.amount), currency: item.currency, collectedAt: item.collected_at, note: item.note, voidedAt: item.voided_at }));
-    const reservations = reservationsResult.items.filter((reservation) => ["pending", "confirmed", "completed"].includes(reservation.status)).map((reservation) => ({ id: reservation.id, label: `${reservation.customerName ?? "Sin nombre"} · ${reservation.courtName}`, totalAmount: reservation.totalAmount, currency: reservation.currency }));
-    return <><header className="admin-topbar"><div><span className="eyebrow">COBROS Y CAJA</span><h1>Caja diaria</h1><p className="admin-subtitle">Registra adelantos y pagos de reservas. Efectivo, Yape y Plin se controlan por separado.</p></div></header><AdminCashRegister cashDay={cashDay} reservations={reservations} collections={collections} canClose={context.role === "owner" || context.role === "admin"} /></>;
+    const candidates = reservationsResult.items.filter((reservation) => ["pending", "confirmed", "completed"].includes(reservation.status));
+    const balancesResult = await supabase.rpc("get_admin_reservation_balances", { p_reservation_ids: candidates.map((reservation) => reservation.id) });
+    if (balancesResult.error) throw balancesResult.error;
+    const balances = new Map((balancesResult.data ?? []).map((balance) => [balance.reservation_id, balance]));
+    const reservations = candidates.flatMap((reservation) => {
+      const balance = balances.get(reservation.id);
+      if (!balance || number(balance.remaining_amount) <= 0) return [];
+      const date = new Intl.DateTimeFormat("es-PE", { timeZone: context.timezone, dateStyle: "medium" }).format(new Date(reservation.startAt));
+      const time = new Intl.DateTimeFormat("es-PE", { timeZone: context.timezone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+      return [{ id: reservation.id, label: `${reservation.customerName ?? "Sin nombre"} · ${reservation.courtName} · ${date} · ${time.format(new Date(reservation.startAt))}–${time.format(new Date(reservation.endAt))}`, totalAmount: reservation.totalAmount, currency: reservation.currency, paidAmount: number(balance.paid_amount), remainingAmount: number(balance.remaining_amount) }];
+    });
+    return <><header className="admin-topbar"><div><span className="eyebrow">COBROS Y CAJA</span><h1>Caja diaria</h1><p className="admin-subtitle">Registra adelantos y pagos de reservas. Efectivo, Yape y Plin se controlan por separado.</p></div></header><AdminCashRegister cashDay={cashDay} reservations={reservations} collections={collections} timezone={context.timezone} canClose={context.role === "owner" || context.role === "admin"} /></>;
   } catch {
     return <ErrorState title="No pudimos cargar la caja de hoy. Actualiza la página; si el problema continúa, revisa la conexión de Supabase." />;
   }

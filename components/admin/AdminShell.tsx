@@ -7,11 +7,12 @@ import { AdminLogoutButton } from "@/components/admin/AdminLogoutButton";
 import { isLocalDevAdminUserId } from "@/lib/auth/localDev";
 import { themeCssVariables, type SiteTheme } from "@/lib/siteContent";
 import type { CSSProperties } from "react";
+import { AdminLiveAlerts } from "@/components/admin/AdminLiveAlerts";
 
 export function AdminShell({ context, children, theme, unreadNotifications = 0 }: { context: AdminContext; children: ReactNode; theme: SiteTheme; unreadNotifications?: number }) {
   const localMode = isLocalDevAdminUserId(context.userId);
   return (
-    <main className="admin-shell" style={themeCssVariables(theme) as CSSProperties}>
+    <main className="admin-shell" style={{ ...themeCssVariables(theme), "--brand-primary": theme.blue, "--brand-primary-hover": theme.blueDark, "--brand-soft": themeCssVariables(theme)["--brand-blue-soft"] } as CSSProperties}>
       <a className="platform-skip-link" href="#admin-main">Saltar al contenido principal</a>
       <aside className="admin-sidebar">
         <Link href="/admin" className="brand brand--admin" aria-label="Caxas SportCenter · Administración">
@@ -35,11 +36,12 @@ export function AdminShell({ context, children, theme, unreadNotifications = 0 }
       <section className="admin-content" id="admin-main" tabIndex={-1}>
         {localMode ? <div className="admin-local-banner" role="status">Modo local de prueba · las acciones se guardan solo mientras este servidor de desarrollo esté activo.</div> : null}
         {context.isPlatformAdmin ? (
-          <div className="admin-local-banner" role="status">
-            Supervisión global · estás administrando <strong>{context.businessName}</strong>. <a href="/admin-global">Volver a la administración principal</a>
+          <div className="admin-local-banner admin-supervision-banner" role="status">
+            <span>Supervisión global · estás administrando <strong>{context.businessName}</strong>.</span> <a href="/admin-global">← Volver a la administración principal</a>
           </div>
         ) : null}
         {children}
+        {!localMode && !context.isPlatformAdmin ? <AdminLiveAlerts timezone={context.timezone} /> : null}
       </section>
     </main>
   );

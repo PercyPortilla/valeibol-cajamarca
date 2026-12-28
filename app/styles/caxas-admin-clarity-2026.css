@@ -5,6 +5,12 @@
   --admin-clarity-muted: #4e5b6e;
   --admin-clarity-surface: #fff;
 }
+.admin-shell .admin-supervision-banner { height: auto; min-height: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; overflow: visible; white-space: normal; overflow-wrap: anywhere; }
+.admin-shell .admin-supervision-banner a { color: inherit; font-weight: 800; text-decoration: underline; }
+.admin-shell .brand--admin { max-width: 100%; min-width: 0; }
+.admin-shell .brand--admin img { display: block; max-width: 100%; height: auto; object-fit: contain; }
+.admin-shell .admin-nav-item--active { box-shadow: inset 3px 0 var(--brand-primary, var(--brand-blue)); }
+.admin-shell :is(.card,.phase7-price-card,.phase7-pricing-editor) { border-color: var(--brand-border); background-color: var(--brand-surface); }
 .admin-shell .admin-sidebar { border-right: 1px solid #443956; box-shadow: 10px 0 28px rgba(23,27,44,.13); background: #191521; color: #edeaf2; }
 .admin-shell .admin-sidebar .brand--admin { border-bottom-color: #433951; color: #f1edf6; }
 .admin-shell .admin-sidebar .brand--admin small { color: #c6bbd3; }

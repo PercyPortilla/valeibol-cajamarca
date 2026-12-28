@@ -93,7 +93,7 @@ export default async function AdminDashboardPage() {
       )}
 
       <div className="admin-dashboard-actions phase7-dashboard-actions admin-next-actions">
-        <Card className="admin-board admin-readonly-callout"><div><Badge tone="success">AGENDA</Badge><h2>Planifica la semana</h2><p>Bloquea horas, registra reservas manuales y confirma solicitudes.</p></div><Link className="button button--primary" href="/admin/disponibilidad">Abrir agenda</Link></Card>
+        <Card className="admin-board admin-readonly-callout"><div><Badge tone="success">CAJA</Badge><h2>Registra los cobros</h2><p>Consulta saldos y registra adelantos o pagos.</p></div><Link className="button button--primary" href="/admin/caja">Ir a caja</Link></Card>
         <Card className="admin-board admin-readonly-callout"><div><Badge tone="info">CLIENTES</Badge><h2>Revisa el historial</h2><p>Encuentra clientes, sus reservas y su actividad real.</p></div><Link className="button button--secondary" href="/admin/clientes">Ver clientes</Link></Card>
         <Card className="admin-board admin-readonly-callout"><div><Badge tone="info">NEGOCIO</Badge><h2>Actualiza tarifas</h2><p>{canPerformPhase7Operation(context.role, "manage_pricing") ? "Programa precios vigentes para cada cancha." : "Consulta las tarifas vigentes de tus canchas."}</p></div><Link className="button button--secondary" href="/admin/precios">Administrar precios</Link></Card>
         <Card className="admin-board admin-readonly-callout"><div><Badge tone="info">RENDIMIENTO</Badge><h2>Entiende tu ocupación</h2><p>Revisa reservas, horas y valor operativo por periodo.</p></div><Link className="button button--secondary" href="/admin/ingresos">Ver rendimiento</Link></Card>

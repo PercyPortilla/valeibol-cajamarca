@@ -9,6 +9,22 @@ type Props = {
 
 function glyph(name: IconKey): ReactNode {
   switch (name) {
+    case "dashboard":
+      return <><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></>;
+    case "reservation":
+      return <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4M17 3v4M3 10h18m5 5 2 2 4-4" /></>;
+    case "wallet":
+      return <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M16 10h5v5h-5a2.5 2.5 0 0 1 0-5Z" /></>;
+    case "bell":
+      return <><path d="M6 16h12l-1.5-2V10a4.5 4.5 0 1 0-9 0v4L6 16ZM10 19a2 2 0 0 0 4 0" /></>;
+    case "price":
+      return <><path d="M3 4h8l10 10-7 7L4 11 3 4Z" /><circle cx="7.5" cy="8" r="1" /></>;
+    case "design":
+      return <><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 8h18M8 15l5-5 2 2-5 5-3 1 1-3Z" /></>;
+    case "chart":
+      return <><path d="M4 20V4M4 20h17M8 16v-4M12 16V8M16 16v-6M20 16V5" /></>;
+    case "settings":
+      return <><circle cx="12" cy="12" r="3" /><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" /><circle cx="12" cy="12" r="7" /></>;
     case "court":
       return <><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z" /><path d="M3 7.5 12 12l9-4.5M12 12v9M7.5 9.75v9M16.5 9.75v9" /></>;
     case "clock":

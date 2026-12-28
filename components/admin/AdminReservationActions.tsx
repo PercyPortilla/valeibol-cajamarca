@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import type { AdminRole } from "../../lib/auth.ts";
 import type { AdminReservationStatus } from "../../lib/admin/reservations.ts";
 import { canPerformAdminOperation } from "../../lib/admin/operations.ts";
@@ -74,14 +75,15 @@ export function AdminReservationActions({
 
   return (
     <div className="admin-reservation-actions">
+      {(status === "pending" || status === "confirmed") ? <Link className="button button--secondary" href="/admin/caja">Ir a cobrar</Link> : null}
       {canConfirm ? (
-        <button className="button button--secondary" type="button" disabled={pending} onClick={() => run(() => confirmReservationAction(reservationId))}>
-          {pending ? "Procesando…" : "Confirmar"}
+        <button className="button button--primary" type="button" disabled={pending} onClick={() => run(() => confirmReservationAction(reservationId))}>
+          {pending ? "Procesando…" : "Aceptar reserva"}
         </button>
       ) : null}
       {canComplete ? (
-        <button className="button button--secondary" type="button" disabled={pending} onClick={() => run(() => completeReservationAction(reservationId))}>
-          {pending ? "Procesando…" : "Marcar completada"}
+        <button className="button button--primary" type="button" disabled={pending} onClick={() => run(() => completeReservationAction(reservationId))}>
+          {pending ? "Procesando…" : "Finalizar turno"}
         </button>
       ) : null}
       {canReject ? (
@@ -95,7 +97,7 @@ export function AdminReservationActions({
             }
           }}
         >
-          Rechazar
+          Rechazar solicitud
         </button>
       ) : null}
       {canExpire ? (

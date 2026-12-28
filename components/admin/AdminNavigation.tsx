@@ -10,25 +10,25 @@ export function AdminNavigation({ unreadNotifications = 0, role }: { unreadNotif
   const pathname = usePathname();
   const sections: { heading: string; items: { label: string; href: string; icon: IconKey }[] }[] = [
     { heading: "HOY", items: [
-      { label: "Resumen", href: "/admin", icon: "court" },
+      { label: "Resumen", href: "/admin", icon: "dashboard" },
     ] },
     { heading: "OPERACIÓN", items: [
       { label: "Agenda", href: "/admin/disponibilidad", icon: "calendar" },
-      { label: "Reservas", href: "/admin/reservas", icon: "clock" },
-      { label: "Caja y cobros", href: "/admin/caja", icon: "check" },
+      { label: "Reservas", href: "/admin/reservas", icon: "reservation" },
+      { label: "Caja y cobros", href: "/admin/caja", icon: "wallet" },
       { label: "Clientes", href: "/admin/clientes", icon: "crowd" },
-      { label: "Notificaciones", href: "/admin/notificaciones", icon: "check" },
+      { label: "Notificaciones", href: "/admin/notificaciones", icon: "bell" },
     ] },
     { heading: "NEGOCIO", items: [
       ...(role !== "staff" ? [{ label: "Canchas y horarios", href: "/admin/centro", icon: "court" as IconKey }] : []),
-      { label: "Precios", href: "/admin/precios", icon: "lighting" },
-      ...(role !== "staff" ? [{ label: "Diseño de página", href: "/admin/disenar", icon: "check" as IconKey }] : []),
+      { label: "Precios", href: "/admin/precios", icon: "price" },
+      ...(role !== "staff" ? [{ label: "Diseño de página", href: "/admin/disenar", icon: "design" as IconKey }] : []),
     ] },
     { heading: "ANÁLISIS", items: [
-      { label: "Rendimiento", href: "/admin/ingresos", icon: "ball" },
+      { label: "Rendimiento", href: "/admin/ingresos", icon: "chart" },
     ] },
     { heading: "CUENTA", items: [
-      { label: "Configuración", href: "/admin/configuracion", icon: "location" },
+      { label: "Configuración", href: "/admin/configuracion", icon: "settings" },
     ] },
   ];
   return (

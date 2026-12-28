@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AvailabilityCalendar } from "@/components/availability/AvailabilityCalendar";
+import { ValeibolAvailability } from "@/components/availability/ValeibolAvailability";
 import { PlatformFooter } from "@/components/platform/PlatformFooter";
 import { PlatformHeader } from "@/components/platform/PlatformHeader";
 import { BusinessSiteHeader } from "@/components/platform/BusinessSiteHeader";
@@ -61,6 +62,7 @@ export default async function ReservationPage({ searchParams }: { searchParams: 
   const { catalog } = catalogResult;
   if (catalog.length === 0) notFound();
   const isSanSebastian = businessSlug === "polideportivo-san-sebastian";
+  const isValeibol = businessSlug === "valeibol-cajamarca";
   const showcase = isSanSebastian ? await getPublicBusinessShowcase(businessSlug) : [];
   const requestedShowcase = showcase.find((court) => court.courtId === requestedCourtId);
 
@@ -129,7 +131,14 @@ export default async function ReservationPage({ searchParams }: { searchParams: 
               <h2>Consulta tu horario</h2>
               <p>La disponibilidad puede cambiar. Abrir WhatsApp inicia una conversación, no crea una reserva automáticamente.</p>
             </div>
-            <AvailabilityCalendar
+            {isValeibol ? <ValeibolAvailability
+              businessSlug={selectedCourt.businessSlug}
+              businessName={selectedCourt.businessName}
+              businessTimezone={selectedCourt.businessTimezone}
+              initialCourtId={selectedCourtId}
+              courtSports={courtSports}
+              contactPhoneE164={publicContact.phoneE164}
+            /> : <AvailabilityCalendar
               businessSlug={selectedCourt.businessSlug}
               businessName={selectedCourt.businessName}
               businessTimezone={selectedCourt.businessTimezone}
@@ -139,7 +148,7 @@ export default async function ReservationPage({ searchParams }: { searchParams: 
               contactPhoneE164={publicContact.phoneE164}
               mode={isSanSebastian ? "san-sebastian" : "default"}
               showcaseCourts={showcase.map((court) => ({ courtId: court.courtId, courtName: court.courtName, bookable: court.bookable }))}
-            />
+            />}
           </div>
         </section>
       </main>

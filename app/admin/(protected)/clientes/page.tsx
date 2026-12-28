@@ -13,6 +13,7 @@ import {
 import { formatAdminDateTime, formatMoney, lightingLabel, reservationStatusLabel, reservationStatusTone } from "@/lib/admin/reservations";
 import { netHeightLabel } from "@/lib/booking";
 import type { AdminCustomerSummary } from "@/lib/admin/phase7";
+import { AdminArchiveCustomer } from "@/components/admin/AdminArchiveCustomer";
 
 function isUuid(value: string | undefined) {
   return Boolean(value && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value));
@@ -58,6 +59,7 @@ export default async function AdminCustomersPage({ searchParams }: {
     cursorCustomerId?: string;
     historyCreated?: string;
     historyId?: string;
+    buscar?: string;
   }>;
 }) {
   const context = await requireAdminContext();
@@ -69,7 +71,9 @@ export default async function AdminCustomersPage({ searchParams }: {
 
   try {
     const customerPage = await repository.listCustomersPage({ limit: 30, cursor });
+    const search = (params.buscar ?? "").trim().slice(0, 100);
     const customers = customerPage.items;
+    const visibleCustomers = customers.filter((customer) => !search || `${customer.fullName} ${customer.phoneE164 ?? ""}`.toLocaleLowerCase("es").includes(search.toLocaleLowerCase("es")));
     let selected: AdminCustomerSummary | null = null;
     let selectedMissing = false;
     if (isUuid(cliente)) {
@@ -98,17 +102,19 @@ export default async function AdminCustomersPage({ searchParams }: {
         </header>
 
         {tenantIsEmpty ? (
-          <EmptyState title="Todavía no hay clientes reales" detail="Los clientes aparecerán aquí cuando existan solicitudes o reservas reales. No se generan registros ficticios." />
+          <div><EmptyState title="Todavía no hay clientes" detail="Los clientes aparecerán aquí cuando existan solicitudes o reservas." /><Link className="button button--secondary" href="/admin/reservas">Ver reservas</Link></div>
         ) : (
           <div className="phase7-customer-layout">
             <section className="phase7-customer-list" aria-label="Clientes">
-              {customers.length === 0 && cursor ? (
+              <form method="get" className="field"><label className="field__label" htmlFor="customer-search">Buscar en esta página</label><input id="customer-search" className="field__control" name="buscar" defaultValue={search} placeholder="Nombre o teléfono" /><small>La búsqueda solo incluye los clientes de la página cargada.</small><button className="button button--secondary" type="submit">Buscar</button></form>
+              {search && visibleCustomers.length === 0 ? <p>No hay coincidencias en esta página. <Link href="/admin/clientes">Limpiar búsqueda</Link></p> : null}
+              {customerPage.items.length === 0 && cursor ? (
                 <EmptyState title="No hay más clientes en esta página" detail="El cursor ya no devuelve resultados. Vuelve al inicio para continuar navegando el directorio." />
               ) : null}
-              {customers.length === 0 && !cursor && selectedMissing ? (
+              {customerPage.items.length === 0 && !cursor && selectedMissing ? (
                 <EmptyState title="No hay clientes visibles" detail="La selección solicitada ya no está disponible dentro de este negocio." />
               ) : null}
-              {customers.map((customer) => (
+              {visibleCustomers.map((customer) => (
                 <Card className={selected?.id === customer.id ? "phase7-customer-card phase7-customer-card--selected" : "phase7-customer-card"} key={customer.id}>
                   <div className="phase7-card-head">
                     <div><strong>{customer.fullName}</strong><span>{customer.phoneE164 ?? "Sin WhatsApp registrado"}</span></div>
@@ -124,7 +130,7 @@ export default async function AdminCustomersPage({ searchParams }: {
                   <Link className="button button--secondary button--small" href={customersHref({ cursor, customerId: customer.id })}>Ver historial</Link>
                 </Card>
               ))}
-              {customers.length > 0 ? <p className="phase7-footnote">* Valor acumulado de reservas completadas; es una métrica operativa del historial.</p> : null}
+              {visibleCustomers.length > 0 ? <p className="phase7-footnote">* Valor acumulado de reservas completadas; es una métrica operativa del historial.</p> : null}
               {cursor || customerPage.nextCursor ? (
                 <nav className="admin-reservation-actions" aria-label="Paginación del directorio de clientes">
                   {cursor ? <Link className="button button--ghost" href="/admin/clientes">Volver al inicio</Link> : null}
@@ -141,17 +147,18 @@ export default async function AdminCustomersPage({ searchParams }: {
                   <Link className="button button--ghost" href={customersHref({ cursor })}>Volver al directorio</Link>
                 </Card>
               ) : !selected ? (
-                <Card><h2>Historial</h2><p>Selecciona un cliente para revisar sus reservas reales.</p></Card>
+                <Card><h2>Historial de reservas</h2><p>Selecciona «Ver historial» en un cliente para consultar sus reservas y su actividad.</p></Card>
               ) : (
                 <>
                   <div className="section-heading section-heading--compact">
                     <div><span className="eyebrow">HISTORIAL PRIVADO</span><h2>{selected.fullName}</h2><p>{selected.phoneE164 ?? "Sin WhatsApp registrado"}</p></div>
                     <Link className="button button--ghost" href={customersHref({ cursor })}>Cerrar</Link>
                   </div>
+                  {context.role !== "staff" && !isLocalDevAdminUserId(context.userId) ? <AdminArchiveCustomer customerId={selected.id} name={selected.fullName} /> : null}
                   {history.length === 0 ? (
                     <EmptyState
                       title={customerHistoryCursor ? "No hay más reservas en esta página" : "Sin reservas asociadas"}
-                      detail={customerHistoryCursor ? "Vuelve al inicio del historial para seguir navegando las reservas del cliente." : "El cliente existe, pero aún no tiene historial de reservas visible."}
+                      detail={customerHistoryCursor ? "Vuelve al inicio del historial para seguir navegando las reservas del cliente." : "Cuando este cliente tenga reservas registradas, aparecerán aquí."}
                     />
                   ) : history.map((item) => (
                     <article className="phase7-history-row" key={item.id}>

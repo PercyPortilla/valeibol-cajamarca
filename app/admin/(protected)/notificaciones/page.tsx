@@ -37,6 +37,8 @@ export default async function AdminNotificationsPage({ searchParams }: {
   let notifications: Database["public"]["Functions"]["get_admin_notifications_page"]["Returns"] = [];
   let nextCursor: NotificationCursor | null = null;
   let unreadCount = 0;
+  let customerNames: Record<string, string> = {};
+  let reservationDetails: Record<string, { sport: string | null; net_height_cm: number | null }> = {};
 
   if (!isLocalDevAdminUserId(context.userId)) {
     try {
@@ -52,6 +54,12 @@ export default async function AdminNotificationsPage({ searchParams }: {
       if (!notificationsResult.error) {
         const notificationsWithExtra = notificationsResult.data ?? [];
         notifications = notificationsWithExtra.slice(0, PAGE_SIZE);
+        if (notifications.length) {
+          const names = await supabase.rpc("get_admin_notification_customers", { p_notification_ids: notifications.map((item) => item.notification_id) });
+          if (!names.error) customerNames = Object.fromEntries((names.data ?? []).filter((item) => item.customer_name).map((item) => [item.notification_id, item.customer_name!]));
+          const details = await supabase.rpc("get_admin_notification_reservation_details", { p_notification_ids: notifications.map((item) => item.notification_id) });
+          if (!details.error) reservationDetails = Object.fromEntries((details.data ?? []).map((item) => [item.notification_id, item]));
+        }
         if (notificationsWithExtra.length > PAGE_SIZE) {
           const last = notifications.at(-1)!;
           nextCursor = { createdAt: last.created_at, id: last.notification_id };
@@ -68,6 +76,8 @@ export default async function AdminNotificationsPage({ searchParams }: {
     <>
       <AdminNotificationCenter
         notifications={notifications}
+        customerNames={customerNames}
+        reservationDetails={reservationDetails}
         unreadCount={unreadCount}
         timezone={context.timezone}
         pageEnd={Boolean(cursor) && notifications.length === 0}

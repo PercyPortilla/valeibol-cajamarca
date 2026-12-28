@@ -87,6 +87,42 @@ html { overflow-x: clip; }
 .caxas-loading-caption { margin: 0; color: #d0c5dc; font-size: 13px; letter-spacing: .03em; }
 @keyframes caxas-loading-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .caxas-loading-mark__ring { animation: none; } }
+
+/* Valeibol: navegación compacta y pizarra adaptada a su identidad. */
+.valeibol-header { position: sticky; top: 0; z-index: 1000; min-height: 56px; background: var(--brand-navy, #09192d); border-bottom: 1px solid rgba(255,255,255,.12); }
+.valeibol-header__row { min-height: 56px; display: flex; align-items: center; gap: 20px; }
+.valeibol-header__brand { display: flex; align-items: center; flex-shrink: 0; }
+.valeibol-header__brand .brand-logo__image { width: 110px; height: auto; max-height: 42px; object-fit: contain; }
+.valeibol-header__nav { display: flex; align-items: center; justify-content: center; gap: 22px; flex: 1; }
+.valeibol-header__nav a { color: #eff5ff; font-size: 13px; font-weight: 650; text-decoration: none; }
+.valeibol-header__cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 9px; background: var(--brand-red, #c32136); color: #fff; font-size: 13px; font-weight: 800; text-decoration: none; white-space: nowrap; }
+.valeibol-header__menu { display: none; width: 40px; height: 44px; padding: 0; border: 0; background: transparent; color: #fff; cursor: pointer; }
+.valeibol-drawer-layer { position: fixed; inset: 0; z-index: 1200; }
+.valeibol-drawer-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000b; }
+.valeibol-drawer { position: absolute; inset: 0 auto 0 0; width: min(85%,320px); padding: 0 20px 24px; overflow-y: auto; background: #09192d; box-shadow: 10px 0 35px #0005; }
+.valeibol-drawer__head { min-height: 65px; display: flex; justify-content: space-between; align-items: center; }
+.valeibol-drawer__head .brand-logo__image { width: 115px; max-height: 48px; object-fit: contain; }
+.valeibol-drawer__head button { width: 44px; height: 44px; border: 0; background: transparent; color: #fff; font-size: 28px; }
+.valeibol-drawer > a { display: flex; align-items: center; justify-content: space-between; min-height: 52px; border-bottom: 1px solid #ffffff1f; color: #fff; text-decoration: none; }
+.valeibol-calendar .ss-booking-board { overflow: hidden; border: 1px solid #c9d4e0; border-radius: 18px; background: #fff; box-shadow: 0 16px 50px #122c4917; }
+.valeibol-calendar .ss-booking-board__top { background: #f1f5fa; border-color: #dce6f0; }
+.valeibol-calendar .ss-booking-board h3, .valeibol-calendar .ss-booking-board__choice legend, .valeibol-calendar .ss-booking-board__times-heading strong { color: #17324f; }
+.valeibol-calendar.tenant-reservation .ss-booking-board__button.is-selected, .valeibol-calendar.tenant-reservation .ss-booking-board__slot.is-selected { background: #173a64; border-color: #173a64; color: #fff; }
+.valeibol-calendar .ss-booking-board__summary { background: #102b4b; }
+.valeibol-calendar.tenant-reservation .ss-booking-board__cta { background: var(--brand-red, #c32136); color: #fff; }
+.valeibol-calendar.tenant-reservation .ss-booking-board__cta--disabled { background: #596c80; }
+.site-theme--caxas-child :is(#disponibilidad,#servicios,#precios,#ubicacion,#galeria) { scroll-margin-top: 72px; }
+.site-theme--caxas-child .hero-commercial__eyebrow,
+.site-theme--caxas-child .hero-commercial__copy h1 span { color: #ffbec5; }
+.site-theme--caxas-child .commercial-main .hero-commercial__actions .button--primary { background: var(--brand-red, #c32136); border-color: var(--brand-red, #c32136); color: #fff; }
+.site-theme--caxas-child .commercial-main .hero-commercial__actions .button--primary:hover { background: var(--brand-red-dark, #9d1e30); color: #fff; }
+.site-theme--caxas-child .feature-grid--commercial .service-card { border-radius: 14px; border-width: 1px; box-shadow: none; }
+@media (max-width: 900px) {
+  .valeibol-header__row { gap: 8px; }
+  .valeibol-header__menu { display: grid; place-items: center; flex: 0 0 40px; }
+  .valeibol-header__nav { display: none; }
+  .valeibol-header__brand { flex: 1; }
+}
 .platform-search-page .platform-search-modern { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
 .platform-search-page .platform-search-modern .platform-search-page__form { grid-column: 1; grid-row: auto; }
 .platform-search-page .platform-search-page__copy { max-width: 760px; }

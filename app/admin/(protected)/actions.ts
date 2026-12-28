@@ -102,6 +102,37 @@ export async function closeCashDayAction(countedCash: number, note?: string): Pr
   });
 }
 
+export async function voidCollectionAction(collectionId: string, reason: string): Promise<AdminActionResult> {
+  const cleanReason = reason.trim();
+  if (!isUuid(collectionId) || cleanReason.length < 2 || cleanReason.length > 500) return fail("validation", "Indica un motivo de entre 2 y 500 caracteres.");
+  return runAuthorized("void_collection", async (context) => {
+    if (isLocalDevAdminUserId(context.userId)) throw new AdminOperationsRepositoryError("validation", "La caja requiere la base de datos conectada.");
+    const supabase = await createServerSupabaseClient();
+    const result = await supabase.rpc("admin_void_reservation_collection", { p_collection_id: collectionId, p_reason: cleanReason });
+    if (result.error) {
+      if (result.error.message.includes("collection_not_voidable")) throw new AdminOperationsRepositoryError("conflict", "Solo se pueden anular cobros no anulados de una caja abierta.");
+      cashError(result.error);
+    }
+    return "Cobro anulado; se conservó su registro y motivo.";
+  });
+}
+
+export async function archiveCustomerAction(customerId: string, reason: string): Promise<AdminActionResult> {
+  const cleanReason = reason.trim();
+  if (!isUuid(customerId) || cleanReason.length < 2 || cleanReason.length > 500) return fail("validation", "Indica un motivo de entre 2 y 500 caracteres.");
+  return runAuthorized("archive_customer", async (context) => {
+    if (isLocalDevAdminUserId(context.userId)) throw new AdminOperationsRepositoryError("validation", "Esta acción requiere la base de datos conectada.");
+    const client = await createServerSupabaseClient();
+    const result = await client.rpc("admin_archive_customer", { p_customer_id: customerId, p_reason: cleanReason });
+    if (result.error) {
+      if (result.error.message.includes("customer_has_active_reservations")) throw new AdminOperationsRepositoryError("conflict", "Primero resuelve las reservas pendientes o confirmadas de este cliente.");
+      throw new AdminOperationsRepositoryError("unknown", "No se pudo archivar el cliente.");
+    }
+    revalidatePath("/admin/clientes");
+    return "Cliente archivado. Sus reservas y cobros se conservan.";
+  });
+}
+
 async function runAuthorized(
   operation: Parameters<typeof canPerformAdminOperation>[1],
   work: (context: AdminContext) => Promise<string>,
