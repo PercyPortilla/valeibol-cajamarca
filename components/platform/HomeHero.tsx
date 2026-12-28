@@ -75,7 +75,7 @@ export function HomeHero({ sports, catalog, sportSlug, onSportChange }: Props) {
         <div className="platform-home-hero__finder" id="buscar-canchas">
           <div className="platform-home-hero__finder-heading">
             <div><strong>Encuentra tu cancha</strong></div>
-            <small>Fecha y hora orientativas</small>
+            <small>Consulta disponibilidad para una hora</small>
           </div>
           <form className="platform-home-search" action="/buscar" method="get">
             <label>
@@ -94,12 +94,12 @@ export function HomeHero({ sports, catalog, sportSlug, onSportChange }: Props) {
 
             <label>
               <span><Icon name="calendar" size={14} /> Fecha</span>
-              <input name="fecha" type="date" min={minDate || undefined} value={selectedDate} onChange={(event) => setSelectedDate(event.target.value)} />
+              <input name="fecha" type="date" required min={minDate || undefined} value={selectedDate} onChange={(event) => setSelectedDate(event.target.value)} />
             </label>
 
             <label>
               <span><PlatformAssetIcon name="clock" size={14} /> Hora</span>
-              <input name="hora" type="time" value={selectedTime} onChange={(event) => setSelectedTime(event.target.value)} />
+              <input name="hora" type="time" required value={selectedTime} onChange={(event) => setSelectedTime(event.target.value)} />
             </label>
 
             <div className="platform-home-search__action">

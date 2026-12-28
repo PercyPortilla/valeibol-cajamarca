@@ -77,3 +77,27 @@ html { overflow-x: clip; }
 }
 @media (max-width: 380px) { .ss-cinema-world .ss-min-header__brand span { display: none; } }
 @media (prefers-reduced-motion: reduce) { .ss-cinema-world .ss-min-drawer { animation: none; } }
+
+/* Pantalla de carga y exploración alineadas con la identidad Caxas. */
+.caxas-route-loading { display: grid; min-height: 100dvh; place-items: center; padding: 24px; background: radial-gradient(circle at 50% 42%, #251534, #0d0b11 65%); }
+.caxas-route-loading__shell { display: grid; justify-items: center; gap: 26px; text-align: center; }
+.caxas-loading-mark { position: relative; display: grid; width: 180px; height: 180px; place-items: center; }
+.caxas-loading-mark__logo { position: relative; display: block; width: 125px; max-width: 70%; height: auto; }
+.caxas-loading-mark__ring { position: absolute; inset: 0; border: 2px solid rgba(202,166,235,.18); border-top-color: #c08af2; border-radius: 50%; animation: caxas-loading-spin 1s linear infinite; }
+.caxas-loading-caption { margin: 0; color: #d0c5dc; font-size: 13px; letter-spacing: .03em; }
+@keyframes caxas-loading-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .caxas-loading-mark__ring { animation: none; } }
+.platform-search-page .platform-search-modern { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.platform-search-page .platform-search-modern .platform-search-page__form { grid-column: 1; grid-row: auto; }
+.platform-search-page .platform-search-page__copy { max-width: 760px; }
+.platform-search-page .platform-search-page__hero { padding-block: clamp(36px, 6vw, 78px); }
+.ss-cinema-world .ss-cinema-sport-card { min-height: 180px; padding: 22px; display: flex; flex-direction: column; align-items: stretch; justify-content: space-between; background: #103421; border-color: rgba(180,229,64,.25); }
+.ss-cinema-world .ss-cinema-sport-card__top { position: static; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 0; border: 0; background: none; backdrop-filter: none; font-size: 20px; }
+.ss-cinema-world .ss-cinema-sport-card__bottom { padding: 0; align-items: center; }
+.ss-cinema-world .ss-cinema-sport-card__bottom i { width: 36px; height: 36px; font-size: 19px; }
+@media (max-width: 600px) {
+  .ss-cinema-world .platform-section--tenant-content .platform-service-grid { grid-template-columns: minmax(0,1fr); }
+  .ss-cinema-world .ss-service-item > div { min-width: 0; }
+  .ss-cinema-world .ss-service-item h3, .ss-cinema-world .ss-service-item p { overflow-wrap: anywhere; }
+  .ss-cinema-world .ss-cinema-sport-card { min-height: 150px; padding: 18px; }
+}

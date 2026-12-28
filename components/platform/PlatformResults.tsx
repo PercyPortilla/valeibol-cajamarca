@@ -10,17 +10,18 @@ type Props = {
   lightingRequired?: boolean;
   loadFailed?: boolean;
   filtered?: boolean;
+  availabilityFiltered?: boolean;
   retryHref?: string;
 };
 
-export function PlatformResults({ businesses, premium = false, lightingRequired = false, loadFailed = false, filtered = false, retryHref = "/buscar" }: Props) {
+export function PlatformResults({ businesses, premium = false, lightingRequired = false, loadFailed = false, filtered = false, availabilityFiltered = false, retryHref = "/buscar" }: Props) {
   if (loadFailed) {
     return <div className="platform-results-feedback"><ErrorState title="No pudimos cargar los complejos" /><Link className="button button--secondary" href={retryHref}>Volver a intentar</Link></div>;
   }
   if (businesses.length === 0) {
     return <div className="platform-results-feedback"><PlatformEmptyCatalog
-      title={filtered ? "No hay complejos para este deporte" : "Todavía no hay complejos publicados"}
-      detail={filtered ? "Prueba con otro deporte para explorar las canchas de Cajamarca." : "Los nuevos complejos aparecerán aquí cuando publiquen sus instalaciones."}
+      title={availabilityFiltered ? "No encontramos complejos disponibles" : filtered ? "No hay complejos para este deporte" : "Todavía no hay complejos publicados"}
+      detail={availabilityFiltered ? "Prueba otra fecha, hora o deporte. Solo mostramos canchas con horarios confirmados." : filtered ? "Prueba con otro deporte para explorar las canchas de Cajamarca." : "Los nuevos complejos aparecerán aquí cuando publiquen sus instalaciones."}
       filtered={filtered}
     /></div>;
   }

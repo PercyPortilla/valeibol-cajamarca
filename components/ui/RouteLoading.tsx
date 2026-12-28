@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { CaxasChromeBrand } from "@/components/brand/CaxasChromeBrand";
+import Image from "next/image";
 
 type LoadingContext = "auto" | "platform" | "tenant" | "admin";
 
@@ -17,29 +17,8 @@ export function RouteLoading({ context = "auto" }: { context?: LoadingContext })
   return (
     <main className={`caxas-route-loading caxas-route-loading--${variant}`} aria-label={label} role="status" aria-live="polite" aria-busy="true">
       <div className="caxas-route-loading__shell">
-        <div className="caxas-route-loading__brand">
-          {variant === "platform" ? <CaxasChromeBrand compact /> : (
-            <span className="caxas-route-loading__context">{variant === "tenant" ? "COMPLEJO DEPORTIVO" : "ÁREA PRIVADA"}</span>
-          )}
-          <small>{label}…</small>
-        </div>
-        <div className="caxas-route-loading__content" aria-hidden="true">
-          <div className="caxas-route-loading__copy">
-            <span className="caxas-route-loading__line caxas-route-loading__line--short" />
-            <span className="caxas-route-loading__line caxas-route-loading__line--headline" />
-            <span className="caxas-route-loading__line caxas-route-loading__line--headline-small" />
-            <span className="caxas-route-loading__line caxas-route-loading__line--medium" />
-            <span className="caxas-route-loading__line caxas-route-loading__line--long" />
-          </div>
-          <div className="caxas-route-loading__scene">
-            <span className="caxas-route-loading__scene-ring" />
-            <span className="caxas-route-loading__scene-mark" />
-            <span className="caxas-route-loading__scene-track" />
-          </div>
-        </div>
-        <div className="caxas-route-loading__bottom" aria-hidden="true">
-          <span /><span /><span />
-        </div>
+        <div className="caxas-loading-mark"><span className="caxas-loading-mark__ring" aria-hidden="true" /><Image src="/images/caxas-chrome-violet-wordmark-transparent.webp" alt="Caxas" width={2007} height={298} className="caxas-loading-mark__logo" /></div>
+        <p className="caxas-loading-caption">{label}…</p>
       </div>
     </main>
   );

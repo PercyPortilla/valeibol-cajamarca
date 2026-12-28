@@ -2,9 +2,9 @@ import { PlatformFooter } from "@/components/platform/PlatformFooter";
 import { PlatformHeader } from "@/components/platform/PlatformHeader";
 import { PlatformResults } from "@/components/platform/PlatformResults";
 import { PlatformSearchForm } from "@/components/platform/PlatformSearchForm";
-import { PlatformLocationExplorer } from "@/components/platform/PlatformLocationExplorer";
+import { filterAvailableCatalog } from "@/lib/data/searchAvailability";
 import { getPublicPlatformCatalogResult, getPublicSportBySlug } from "@/lib/data/platformService";
-import { buildPlatformLocationPoints, groupCatalogByBusiness } from "@/lib/data/repositories/platformRepository";
+import { groupCatalogByBusiness } from "@/lib/data/repositories/platformRepository";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { StructuredData } from "@/components/platform/StructuredData";
@@ -12,7 +12,6 @@ import { buildBreadcrumbJsonLd } from "@/lib/platform/seo";
 import { platformConfig } from "@/config/platform";
 import { normalizeSearchDate, normalizeSearchTime } from "@/lib/platform/searchFilters";
 import { getHomeSportTheme, isNightSlot } from "@/lib/platform/homeHeroTheme";
-import { SportLandingVisual } from "@/components/platform/SportLandingVisual";
 import type { CSSProperties } from "react";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
@@ -49,10 +48,19 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
   const city = platformConfig.city;
   const sportName = sport ? (await getPublicSportBySlug(sport))?.name ?? sport : "";
   const catalogResult = await getPublicPlatformCatalogResult({ sportSlug: sport || null, city: city || null });
-  const { catalog } = catalogResult;
+  let catalog = catalogResult.catalog;
+  let availabilityFailed = false;
+  const incompleteTime = Boolean(date) !== Boolean(time);
+  if (date && time && !catalogResult.failed) {
+    try {
+      catalog = await filterAvailableCatalog(catalog, date, time);
+    } catch {
+      catalog = [];
+      availabilityFailed = true;
+    }
+  }
   const fullCatalog = sport && !catalogResult.failed ? await getPublicPlatformCatalogResult({ city }) : catalogResult;
   const businesses = groupCatalogByBusiness(catalog, fullCatalog.failed ? catalog : fullCatalog.catalog);
-  const locations = buildPlatformLocationPoints(catalog);
   const hasFilters = Boolean(sport || date || time);
   const lightingRequired = Boolean(time && isNightSlot(time));
   const theme = getHomeSportTheme(sport);
@@ -67,19 +75,12 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
       <PlatformHeader premium />
       <main id="platform-main" tabIndex={-1}>
         <section className="platform-search-page__hero">
-          <div className="shell platform-search-page__hero-grid">
+          <div className="shell platform-search-page__hero-grid platform-search-modern">
             <div className="platform-search-page__copy">
               <nav className="platform-breadcrumbs" aria-label="Migas de pan"><ol><li><Link href="/">Inicio</Link></li><li aria-hidden="true">/</li><li aria-current="page">Buscar canchas</li></ol></nav>
               <span className="platform-search-page__eyebrow"><i aria-hidden="true" /> CAJAMARCA · COBERTURA ACTUAL</span>
-              <h1>{sportName ? `${sportName} en Cajamarca` : "Encuentra dónde jugar en Cajamarca"}</h1>
-              <p>Busca complejos por deporte y revisa sus canchas. La fecha y hora son orientativas: confirma disponibilidad y precios directamente con cada negocio por WhatsApp.</p>
-              <div className="platform-search-page__context">
-                <span>{theme.label}</span>
-                <small>{lightingRequired ? "Horario nocturno: confirma iluminación con el negocio" : "Exploración deportiva en Cajamarca"}</small>
-              </div>
-            </div>
-            <div className="platform-search-page__visual">
-              <SportLandingVisual sportSlug={sport} />
+              <h1>{sportName ? `${sportName} en Cajamarca` : "Explora dónde jugar"}</h1>
+              <p>Encuentra complejos deportivos y revisa sus canchas en Cajamarca.</p>
             </div>
             <div className="platform-search-page__form">
               <PlatformSearchForm sport={sport} city={city} date={date} time={time} />
@@ -89,7 +90,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
         <section className="platform-section platform-search-page__results">
           <div className="shell">
             <div className="platform-search-summary platform-search-page__summary">
-              <div><span className="eyebrow">RESULTADOS</span><h2>{catalogResult.failed ? "Catálogo temporalmente no disponible" : `${businesses.length} ${businesses.length === 1 ? "complejo encontrado" : "complejos encontrados"}`}</h2></div>
+              <div><span className="eyebrow">RESULTADOS</span><h2>{catalogResult.failed || availabilityFailed ? "Consulta temporalmente no disponible" : `${businesses.length} ${businesses.length === 1 ? "complejo encontrado" : "complejos encontrados"}`}</h2></div>
               <div className="platform-active-filters" aria-label="Filtros activos">
                 {sport ? <span>Deporte: <strong>{sportName}</strong></span> : null}
                 <span>Ciudad: <strong>{city}</strong></span>
@@ -98,9 +99,8 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
                 {sport ? <Link href="/buscar">Limpiar deporte</Link> : null}
               </div>
             </div>
-            {(date || time) ? <p className="platform-search-page__timing-note" role="status">La fecha y hora todavía no filtran la disponibilidad de cada complejo. Consulta el horario específico dentro de cada cancha y confírmalo por WhatsApp.</p> : null}
-            {!catalogResult.failed ? <PlatformLocationExplorer points={locations} /> : null}
-            <PlatformResults businesses={businesses} premium lightingRequired={lightingRequired} loadFailed={catalogResult.failed} filtered={Boolean(sport)} retryHref="/buscar" />
+            {incompleteTime ? <p className="platform-search-page__timing-note" role="status">Elige una fecha y una hora para consultar la disponibilidad.</p> : date && time && !availabilityFailed ? <p className="platform-search-page__timing-note" role="status">Disponibilidad consultada para una hora. Puede cambiar antes de confirmar tu reserva.</p> : null}
+            <PlatformResults businesses={businesses} premium lightingRequired={lightingRequired} loadFailed={catalogResult.failed || availabilityFailed} filtered={Boolean(sport || (date && time))} availabilityFiltered={Boolean(date && time)} retryHref="/buscar" />
           </div>
         </section>
       </main>
