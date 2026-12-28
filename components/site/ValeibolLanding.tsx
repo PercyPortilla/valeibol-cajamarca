@@ -33,9 +33,9 @@ export async function ValeibolLanding() {
   const reviewCount = catalog[0]?.reviewCount ?? 0;
   const courtSports = groupSportsByCourt(catalog);
   if (catalog.length === 0) courtSports[demoCourt.id] = [{ slug: "voley", name: "Vóley" }];
-  const services = siteContent.services.filter((service) => service.isVisible);
+  const services = siteContent.theme.showServices === false ? [] : siteContent.services.filter((service) => service.isVisible);
   const configuredGalleryItems = siteContent.gallery.filter((item) => item.isVisible && item.imageUrl);
-  const galleryItems = siteContent.source === "default" ? [
+  const galleryItems = siteContent.theme.showGallery === false ? [] : siteContent.source === "default" ? [
     {
       id: "valeibol-wide",
       title: "Vista de la cancha",
@@ -70,9 +70,9 @@ export async function ValeibolLanding() {
           <div className="shell hero-commercial__inner">
             <div className="hero-commercial__copy">
               <span className="hero-commercial__eyebrow"><Icon name="location" size={16} /> Vóley en Cajamarca</span>
-              <h1>Tu próxima partida <span>de vóley</span> empieza aquí</h1>
+              <h1>{siteContent.theme.pageHeadline || <>Tu próxima partida <span>de vóley</span> empieza aquí</>}</h1>
               <p>
-                Revisa horarios y tarifas, y consulta tu reserva directamente por WhatsApp. No necesitas registrarte.
+                {siteContent.theme.pageIntro || "Revisa horarios y tarifas, y consulta tu reserva directamente por WhatsApp. No necesitas registrarte."}
               </p>
               <div className="hero__actions hero-commercial__actions">
                 <a className="button button--primary" href="#disponibilidad">
@@ -140,7 +140,7 @@ export async function ValeibolLanding() {
             <div className="section-heading section-heading--commercial">
               <div>
                 
-                <h2>Servicios incluidos</h2>
+                <h2>{siteContent.theme.servicesHeading || "Servicios incluidos"}</h2>
                 <p>Más comodidad, mejor ambiente y todo lo necesario para disfrutar tu turno.</p>
               </div>
             </div>
@@ -209,7 +209,7 @@ export async function ValeibolLanding() {
             <div className="section-heading section-heading--commercial gallery-heading">
               <div>
                 
-                <h2>Conoce nuestras instalaciones</h2>
+                <h2>{siteContent.theme.galleryHeading || "Conoce nuestras instalaciones"}</h2>
                 <p>Mira algunos espacios y detalles reales de la cancha.</p>
               </div>
               <a href="#ubicacion" className="text-link">Ver ubicación <span aria-hidden="true">→</span></a>

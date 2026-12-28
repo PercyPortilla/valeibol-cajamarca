@@ -65,6 +65,7 @@ export function ValeibolAvailability({ businessSlug, businessName, businessTimez
   if (!snapshot || !today || !week || loadedWeek !== week) return <LoadingState label="Cargando disponibilidad…" />;
   if (!snapshot.courts.length) return <p role="status">Aún no hay horarios publicados para esta cancha.</p>;
   return <div className="tenant-reservation valeibol-calendar" data-business-slug={businessSlug}>
+    {snapshot.isProvisional ? <p role="status">Algunos horarios son referenciales y deben confirmarse directamente con el complejo por WhatsApp.</p> : null}
     <ValeibolBookingBoard businessName={businessName} businessTimezone={businessTimezone} snapshot={snapshot}
       showcaseCourts={[]} activeCourtId={courtId} onCourtChange={setCourtId}
       courtSports={courtSports} selectedSportSlug={sport} onSportChange={setSport} contactPhoneE164={contactPhoneE164}

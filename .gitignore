@@ -10,3 +10,5 @@ out
 *.tsbuildinfo
 public/uploads/local-gallery/
 supabase/.temp/
+.vercel
+.env*

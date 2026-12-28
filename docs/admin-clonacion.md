@@ -1,0 +1,5 @@
+- Colores: configurar el tema del complejo y comprobar contraste de texto y botones.
+- Logo: sustituir la identidad gráfica y el texto alternativo correspondientes.
+- Sedes: registrar el complejo, sus sedes, canchas y horarios.
+- Tarifas: configurar precios por cancha y modalidad de iluminación.
+- WhatsApp: actualizar el número de contacto público del complejo.

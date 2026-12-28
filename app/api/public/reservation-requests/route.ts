@@ -16,6 +16,8 @@ const ALLOWED_KEYS = new Set([
   "phoneE164",
   "marketingOptIn",
   "requestToken",
+  "sport",
+  "notes",
 ]);
 
 type PublicRequestBody = {
@@ -29,6 +31,8 @@ type PublicRequestBody = {
   phoneE164: string;
   marketingOptIn: boolean;
   requestToken: string;
+  sport?: string;
+  notes?: string;
 };
 
 function jsonError(code: string, status: number) {
@@ -51,7 +55,7 @@ function parseBody(value: unknown): PublicRequestBody | null {
 
   const {
     businessSlug, courtId, date, start, end, netHeightCm,
-    customerName, phoneE164, marketingOptIn, requestToken,
+    customerName, phoneE164, marketingOptIn, requestToken, sport, notes,
   } = record;
 
   if (
@@ -69,7 +73,9 @@ function parseBody(value: unknown): PublicRequestBody | null {
     typeof customerName !== "string" ||
     typeof phoneE164 !== "string" ||
     typeof marketingOptIn !== "boolean" ||
-    typeof requestToken !== "string"
+    typeof requestToken !== "string" ||
+    (sport !== undefined && (typeof sport !== "string" || !/^[a-z0-9-]{1,50}$/.test(sport))) ||
+    (notes !== undefined && (typeof notes !== "string" || notes.length > 500))
   ) return null;
 
   if (
@@ -96,13 +102,12 @@ function parseBody(value: unknown): PublicRequestBody | null {
     phoneE164: phoneE164.trim(),
     marketingOptIn,
     requestToken,
+    ...(typeof sport === "string" ? { sport } : {}),
+    ...(typeof notes === "string" ? { notes: notes.trim() } : {}),
   };
 }
 
 export async function POST(request: NextRequest) {
-  if (PUBLIC_WHATSAPP_ONLY) {
-    return jsonError("reservations_via_whatsapp", 410);
-  }
   let body: unknown;
   try {
     body = await request.json();
@@ -112,9 +117,10 @@ export async function POST(request: NextRequest) {
 
   const parsed = parseBody(body);
   if (!parsed) return jsonError("invalid_payload", 400);
+  if (PUBLIC_WHATSAPP_ONLY && (parsed.businessSlug !== "polideportivo-san-sebastian" || !parsed.sport)) return jsonError("reservations_via_whatsapp", 410);
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
-  const serverToken = process.env.PUBLIC_BOOKING_RATE_LIMIT_SECRET?.trim();
+  const serverToken = (process.env.BOOKING_RATE_LIMIT_SECRET ?? process.env.PUBLIC_BOOKING_RATE_LIMIT_SECRET)?.trim();
   if (!supabaseUrl || !serverToken) return jsonError("configuration", 503);
 
   const endpoint = `${supabaseUrl.replace(/\/$/, "")}/functions/v1/public-reservation-request`;

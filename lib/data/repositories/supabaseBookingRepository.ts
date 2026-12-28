@@ -178,6 +178,7 @@ export class SupabaseBookingRepository implements BookingRepository {
           phoneE164: request.phoneE164,
           marketingOptIn: request.marketingOptIn,
           requestToken: request.requestToken,
+          ...(request.sport ? { sport: request.sport, notes: request.notes ?? "" } : {}),
         }),
       });
     } catch {

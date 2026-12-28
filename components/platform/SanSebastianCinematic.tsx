@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
+import { PlatformAssetIcon, sportAssetIconName } from "@/components/platform/PlatformAssetIcon";
 import { courtIsMultiuse, courtSportLabel } from "@/lib/platform/courtLabels";
 
 type Sport = { slug: string; name: string };
@@ -128,10 +129,10 @@ export function SanSebastianCinematic({
 
     <section className="ss-cinema-proof" aria-label="Información principal">
       <div className="shell ss-cinema-proof__grid">
-        <div><span><Icon name="court" size={25} /></span><p><strong>{courts.length} {courts.length === 1 ? "campo" : "campos"}{allMultiuse ? " multiuso" : ""}</strong><small>{allMultiuse ? "Una agenda por campo físico" : "Elige tu campo"}</small></p></div>
-        <div><span><Icon name="ball" size={25} /></span><p><strong>Fútbol y vóley</strong><small>Organiza el deporte que prefieras</small></p></div>
-        <div><span><Icon name="clock" size={25} /></span><p><strong>De 08:00 a 23:00</strong><small>Atención de lunes a domingo</small></p></div>
-        <div><span><Icon name="whatsapp" size={25} /></span><p><strong>Consulta directa</strong><small>Coordina tu turno por WhatsApp</small></p></div>
+        <div><span><PlatformAssetIcon name="stadium" size={25} /></span><p><strong>{courts.length} {courts.length === 1 ? "campo" : "campos"}{allMultiuse ? " multiuso" : ""}</strong><small>{allMultiuse ? "Una agenda por campo físico" : "Elige tu campo"}</small></p></div>
+        <div><span><PlatformAssetIcon name="football" size={25} /></span><p><strong>Fútbol y vóley</strong><small>Organiza el deporte que prefieras</small></p></div>
+        <div><span><PlatformAssetIcon name="clock" size={25} /></span><p><strong>De 08:00 a 23:00</strong><small>Atención de lunes a domingo</small></p></div>
+        <div><span><PlatformAssetIcon name="whatsapp" size={25} /></span><p><strong>Consulta directa</strong><small>Coordina tu turno por WhatsApp</small></p></div>
       </div>
     </section>
 
@@ -145,16 +146,13 @@ export function SanSebastianCinematic({
         <div className="ss-cinema-sports__cards" data-ss-reveal>
           {sportChoices.map((option) => {
             const sportName = option.label;
-            const imageSrc = option.slug === "voley" ? "/images/san-sebastian-voley-real.webp" : coverImageUrl;
             const matchingCourt = courts.find((court) => court.sports.some((entry) => entry.slug === option.slug));
             const href = matchingCourt
               ? `${reservationRoot}&cancha=${encodeURIComponent(matchingCourt.id)}&deporte=${encodeURIComponent(option.slug)}`
               : `${reservationRoot}&deporte=${encodeURIComponent(option.slug)}`;
             return <Link className="ss-cinema-sport-card" href={href} key={option.slug}>
-              <Image src={imageSrc} alt={`${matchingCourt && courtIsMultiuse(matchingCourt.sports) ? "Campo multiuso para" : "Cancha de"} ${sportName} en ${businessName}`} fill sizes="(max-width: 700px) 100vw, 50vw" />
-              <span className="ss-cinema-sport-card__shade" aria-hidden="true" />
-              <span className="ss-cinema-sport-card__top"><Icon name={option.slug === "futbol" ? "ball" : "court"} size={25} /> {sportName}</span>
-              <span className="ss-cinema-sport-card__bottom"><span><b>Desde S/30</b><small>Ver horarios</small></span><i aria-hidden="true">→</i></span>
+              <span className="ss-cinema-sport-card__top"><PlatformAssetIcon name={sportAssetIconName(option.slug)} size={38} /> <strong>{sportName}</strong></span>
+              <span className="ss-cinema-sport-card__bottom"><small>Ver horarios</small><i aria-hidden="true">→</i></span>
             </Link>;
           })}
         </div>
@@ -214,9 +212,9 @@ export function SanSebastianCinematic({
           <h2 id="ss-cinema-visit-title">Ven a jugar con tu equipo</h2>
           <p className="ss-cinema-visit__intro">Revisa los horarios de los dos campos y coordina tu turno directamente con el polideportivo.</p>
           <div className="ss-cinema-visit__facts">
-            <div><span aria-hidden="true"><Icon name="location" size={20} /></span><p><small>Ubicación</small><strong>{address ?? "Dirección por confirmar"}{city ? `, ${city}` : ""}</strong></p></div>
-            {contactPhone ? <a href={`tel:${contactPhone}`}><span aria-hidden="true"><Icon name="phone" size={20} /></span><p><small>Teléfono</small><strong>{contactPhone}</strong></p></a> : null}
-            {whatsappHref ? <a href={whatsappHref} target="_blank" rel="noopener noreferrer"><span aria-hidden="true"><Icon name="whatsapp" size={20} /></span><p><small>WhatsApp</small><strong>Consulta disponibilidad</strong></p></a> : null}
+            <div><span aria-hidden="true"><PlatformAssetIcon name="map" size={20} /></span><p><small>Ubicación</small><strong>{address ?? "Dirección por confirmar"}{city ? `, ${city}` : ""}</strong></p></div>
+            {contactPhone ? <a href={`tel:${contactPhone}`}><span aria-hidden="true"><PlatformAssetIcon name="phone" size={20} /></span><p><small>Teléfono</small><strong>{contactPhone}</strong></p></a> : null}
+            {whatsappHref ? <a href={whatsappHref} target="_blank" rel="noopener noreferrer"><span aria-hidden="true"><PlatformAssetIcon name="whatsapp" size={20} /></span><p><small>WhatsApp</small><strong>Consulta disponibilidad</strong></p></a> : null}
           </div>
           <div className="ss-cinema-visit__actions">
             <a className="ss-cinema-button ss-cinema-button--dark" href="#canchas">Ver horarios <span aria-hidden="true">→</span></a>

@@ -50,10 +50,13 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
   const catalogResult = await getPublicPlatformCatalogResult({ sportSlug: sport || null, city: city || null });
   let catalog = catalogResult.catalog;
   let availabilityFailed = false;
+  let unavailableBusinesses = 0;
   const incompleteTime = Boolean(date) !== Boolean(time);
   if (date && time && !catalogResult.failed) {
     try {
-      catalog = await filterAvailableCatalog(catalog, date, time);
+      const availability = await filterAvailableCatalog(catalog, date, time);
+      catalog = availability.catalog;
+      unavailableBusinesses = availability.failedCount;
     } catch {
       catalog = [];
       availabilityFailed = true;
@@ -100,6 +103,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
               </div>
             </div>
             {incompleteTime ? <p className="platform-search-page__timing-note" role="status">Elige una fecha y una hora para consultar la disponibilidad.</p> : date && time && !availabilityFailed ? <p className="platform-search-page__timing-note" role="status">Disponibilidad consultada para una hora. Puede cambiar antes de confirmar tu reserva.</p> : null}
+            {unavailableBusinesses ? <p className="platform-search-page__timing-note" role="status">No pudimos consultar la disponibilidad de {unavailableBusinesses === 1 ? "un complejo" : `${unavailableBusinesses} complejos`}; no aparecen en estos resultados. Inténtalo de nuevo.</p> : null}
             <PlatformResults businesses={businesses} premium lightingRequired={lightingRequired} loadFailed={catalogResult.failed || availabilityFailed} filtered={Boolean(sport || (date && time))} availabilityFiltered={Boolean(date && time)} retryHref="/buscar" />
           </div>
         </section>

@@ -277,7 +277,7 @@ export function AvailabilityCalendar({
 
   if (mode === "san-sebastian" && snapshot && today && weekReference) {
     return <SanSebastianBookingBoard
-      businessName={businessName} businessTimezone={businessTimezone}
+      businessSlug={businessSlug} businessName={businessName} businessTimezone={businessTimezone}
       snapshot={snapshot} showcaseCourts={showcaseCourts}
       activeCourtId={activeCourtId} onCourtChange={setActiveCourtId}
       courtSports={courtSports} selectedSportSlug={selectedSportSlug} onSportChange={setSelectedSportSlug}

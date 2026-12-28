@@ -59,7 +59,9 @@ test("pizarra hija usa identidad propia, un selector por campo/deporte/duración
   assert.match(css, /prefers-reduced-motion/);
   assert.match(board, /buildPublicInquiryMessage/);
   assert.match(buildPublicInquiryMessage({ businessName: "Complejo", courtName: "Campo 2", durationHours: 2, pending: true }), /Me interesan 2 horas/);
-  assert.match(board, /Esta consulta no bloquea el campo/);
+  assert.match(board, /La solicitud queda pendiente de confirmación/);
+  assert.match(board, /if \(!result\.persisted \|\| !result\.requestId\)/);
+  assert.match(board, /Coordinar adelanto por WhatsApp/);
   assert.match(board, /data-contact-ready/);
   assert.match(board, /Contacto del negocio por configurar/);
   assert.match(css, /background: #fff; color: #163c26/);

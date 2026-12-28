@@ -7,6 +7,10 @@ import { unstable_cache } from "next/cache";
 import { cache } from "react";
 
 async function readPublicPlatformCatalog(query: PlatformCatalogQuery = {}) {
+  if (!hasPublicSupabaseServerConfig() && process.env.NODE_ENV === "production") {
+    console.error("[platform-catalog] Supabase público no está configurado.");
+    return { catalog: [], failed: true };
+  }
   const repository = hasPublicSupabaseServerConfig()
     ? new SupabasePlatformRepository()
     : new MockPlatformRepository();
@@ -41,6 +45,7 @@ export async function getPublicPlatformCatalog(query: PlatformCatalogQuery = {})
   return result.catalog;
 }
 const getCachedPublicSports = unstable_cache(async () => {
+  if (!hasPublicSupabaseServerConfig() && process.env.NODE_ENV === "production") return [];
   const repository = hasPublicSupabaseServerConfig()
     ? new SupabasePlatformRepository()
     : new MockPlatformRepository();

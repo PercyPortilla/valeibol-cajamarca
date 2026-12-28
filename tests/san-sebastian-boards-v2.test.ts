@@ -63,14 +63,17 @@ test("centro profesional no mezcla agendas, no duplica valor y cuenta bloqueos r
   assert.equal(days.find((day) => day.date === "2026-11-12")?.occupancyPercent, 10);
 });
 
-test("nueva presentación mantiene las mutaciones seguras y no habilita pago/reserva pública automática", () => {
+test("la pizarra registra solicitud pendiente antes de coordinar y mantiene mutaciones administrativas", () => {
   const board = readFileSync("components/availability/SanSebastianBookingBoard.tsx", "utf8");
   const admin = readFileSync("components/admin/AdminScheduleBoard.tsx", "utf8");
   const page = readFileSync("app/admin/(protected)/disponibilidad/page.tsx", "utf8");
   const metrics = readFileSync("lib/admin/weeklyCommand.ts", "utf8");
   assert.match(board, /consecutiveAvailableEnd/);
   assert.match(board, /buildWhatsAppChatHref/);
-  assert.match(board, /no bloquea el campo ni crea una reserva o pago automático/);
+  assert.match(board, /sport: request\.sport, notes/);
+  assert.match(board, /!result\.persisted \|\| !result\.requestId/);
+  assert.match(board, /solicitud \$\{requestId\}/);
+  assert.match(board, /no se realiza ningún pago automático/);
   assert.match(board, /ss-booking-board__progress/);
   assert.match(board, /freeStartsForDate/);
   assert.match(admin, /confirmReservationAction/);

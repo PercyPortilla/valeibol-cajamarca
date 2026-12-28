@@ -12,6 +12,8 @@ type PublicRequestBody = {
   marketingOptIn: boolean;
   requestToken: string;
   authenticatedUserId: string | null;
+  sport?: string;
+  notes?: string;
 };
 
 const ALLOWED_KEYS = new Set([
@@ -26,6 +28,8 @@ const ALLOWED_KEYS = new Set([
   "marketingOptIn",
   "requestToken",
   "authenticatedUserId",
+  "sport",
+  "notes",
 ]);
 
 const json = (body: unknown, status = 200) =>
@@ -54,6 +58,8 @@ function parseBody(value: unknown): PublicRequestBody | null {
     marketingOptIn,
     requestToken,
     authenticatedUserId,
+    sport,
+    notes,
   } = record;
 
   if (
@@ -72,7 +78,9 @@ function parseBody(value: unknown): PublicRequestBody | null {
     typeof phoneE164 !== "string" ||
     typeof marketingOptIn !== "boolean" ||
     typeof requestToken !== "string" ||
-    (authenticatedUserId !== null && typeof authenticatedUserId !== "string")
+    (authenticatedUserId !== null && typeof authenticatedUserId !== "string") ||
+    (sport !== undefined && (typeof sport !== "string" || !/^[a-z0-9-]{1,50}$/.test(sport))) ||
+    (notes !== undefined && (typeof notes !== "string" || notes.length > 500))
   ) return null;
 
   if (
@@ -101,6 +109,8 @@ function parseBody(value: unknown): PublicRequestBody | null {
     marketingOptIn,
     requestToken,
     authenticatedUserId,
+    ...(typeof sport === "string" ? { sport } : {}),
+    ...(typeof notes === "string" ? { notes: notes.trim() } : {}),
   };
 }
 
@@ -180,7 +190,14 @@ Deno.serve(async (request) => {
   );
 
   if (authError) return json({ ok: false, code: "service_unavailable" }, 503);
-  if (authorized !== true) return json({ ok: false, code: "unauthorized" }, 401);
+  if (authorized !== true) {
+    const { data: nextAuthorized, error: nextError } = await admin.rpc(
+      "validate_server_integration_secret",
+      { p_name: "public_booking_edge_next", p_secret_hash: tokenHash },
+    );
+    if (nextError) return json({ ok: false, code: "service_unavailable" }, 503);
+    if (nextAuthorized !== true) return json({ ok: false, code: "unauthorized" }, 401);
+  }
 
   let rawBody: unknown;
   try {
@@ -205,7 +222,7 @@ Deno.serve(async (request) => {
   if (limitError) return json({ ok: false, code: "service_unavailable" }, 503);
   if (allowed !== true) return json({ ok: false, code: "rate_limited" }, 429);
 
-  const { data, error } = await admin.rpc("create_public_reservation_request", {
+  const { data, error } = await admin.rpc(body.sport ? "create_public_reservation_request_with_details" : "create_public_reservation_request", {
     p_business_slug: body.businessSlug,
     p_court_id: body.courtId,
     p_date: body.date,
@@ -216,6 +233,7 @@ Deno.serve(async (request) => {
     p_phone_e164: body.phoneE164,
     p_marketing_opt_in: body.marketingOptIn,
     p_request_token: body.requestToken,
+    ...(body.sport ? { p_sport: body.sport, p_notes: body.notes ?? "" } : {}),
   });
 
   if (error) {

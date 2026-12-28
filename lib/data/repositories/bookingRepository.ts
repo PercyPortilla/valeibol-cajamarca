@@ -45,6 +45,8 @@ export type PublicBookingRequest = {
   phoneE164: string;
   marketingOptIn: boolean;
   requestToken: string;
+  sport?: string;
+  notes?: string;
 };
 
 export type PublicBookingResult = {

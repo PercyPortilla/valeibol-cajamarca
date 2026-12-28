@@ -6,11 +6,14 @@ import { buildWhatsAppChatHref } from "../lib/whatsapp/links.ts";
 
 const read = (path: string) => readFileSync(path, "utf8");
 
-test("los visitantes coordinan por WhatsApp, sin cuenta ni reserva automática", () => {
+test("San Sebastián registra solicitud con deporte y comentario antes de coordinar por WhatsApp", () => {
   assert.equal(PUBLIC_WHATSAPP_ONLY, true);
 
   const calendar = read("components/availability/AvailabilityCalendar.tsx");
   const api = read("app/api/public/reservation-requests/route.ts");
+  const board = read("components/availability/SanSebastianBookingBoard.tsx");
+  const edge = read("supabase/functions/public-reservation-request/index.ts");
+  const migration = read("supabase/migrations/20261226210414_public_booking_sport_notes.sql");
   const header = read("components/platform/PlatformHeader.tsx");
   const account = read("app/mi-cuenta/page.tsx");
   const proxy = read("proxy.ts");
@@ -18,7 +21,13 @@ test("los visitantes coordinan por WhatsApp, sin cuenta ni reserva automática",
   assert.match(calendar, /whatsappForSlot/);
   assert.match(calendar, /buildWhatsAppChatHref/);
   assert.doesNotMatch(calendar, /<ReservationDialog/);
-  assert.match(api, /if \(PUBLIC_WHATSAPP_ONLY\)[\s\S]*?jsonError\("reservations_via_whatsapp", 410\)/);
+  assert.match(api, /PUBLIC_WHATSAPP_ONLY && \(parsed\.businessSlug !== "polideportivo-san-sebastian" \|\| !parsed\.sport\)/);
+  assert.match(board, /sport: request\.sport, notes/);
+  assert.match(edge, /p_sport: body\.sport, p_notes: body\.notes/);
+  assert.match(migration, /'pending',[\s\S]*?'public_web', p_request_token, v_sport_slug/);
+  assert.match(board, /!result\.persisted \|\| !result\.requestId/);
+  assert.match(board, /Coordinar adelanto por WhatsApp/);
+  assert.match(board, /solicitud \$\{requestId\}/);
   assert.doesNotMatch(header, /href="\/mi-cuenta"/);
   assert.match(account, /if \(PUBLIC_WHATSAPP_ONLY\) redirect\("\/buscar"\)/);
   assert.match(proxy, /if \(PUBLIC_WHATSAPP_ONLY && isCustomerAccountPath\(pathname\)\)/);

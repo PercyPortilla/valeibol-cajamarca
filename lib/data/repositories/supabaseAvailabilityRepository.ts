@@ -2,36 +2,15 @@ import {
   buildCalendarDaysFromOperatingDays,
   getWeekDateKeys,
   type AvailabilityWeekSnapshot,
-  type PublicBusyInterval,
   type PublicOperatingDay,
 } from "@/lib/availability";
 import { createPublicBrowserSupabaseClient } from "@/lib/data/supabase/browser";
-import type { Database, Json } from "@/lib/data/supabase/database.types";
+import type { Database } from "@/lib/data/supabase/database.types";
+import { parsePublicBusyIntervals } from "@/lib/data/parsePublicBusyIntervals";
 import type {
   AvailabilityRepository,
   AvailabilityWeekQuery,
 } from "./availabilityRepository";
-
-function parseBusyIntervals(value: Json): PublicBusyInterval[] {
-  if (!Array.isArray(value)) return [];
-
-  return value.flatMap((entry) => {
-    if (!entry || Array.isArray(entry) || typeof entry !== "object") return [];
-    const startAt = entry.startAt;
-    const endAt = entry.endAt;
-    const kind = entry.kind;
-
-    if (
-      typeof startAt !== "string" ||
-      typeof endAt !== "string" ||
-      (kind !== "reservation" && kind !== "block")
-    ) {
-      return [];
-    }
-
-    return [{ startAt, endAt, kind } satisfies PublicBusyInterval];
-  });
-}
 
 export class SupabaseAvailabilityRepository implements AvailabilityRepository {
   async getWeek(query: AvailabilityWeekQuery): Promise<AvailabilityWeekSnapshot> {
@@ -92,7 +71,7 @@ export class SupabaseAvailabilityRepository implements AvailabilityRepository {
         opensAt: row.opens_at?.slice(0, 5) ?? null,
         closesAt: row.closes_at?.slice(0, 5) ?? null,
         scheduleStatus: row.schedule_status,
-        busyIntervals: parseBusyIntervals(row.busy_intervals),
+        busyIntervals: parsePublicBusyIntervals(row.busy_intervals),
       });
 
       grouped.set(row.court_id, current);

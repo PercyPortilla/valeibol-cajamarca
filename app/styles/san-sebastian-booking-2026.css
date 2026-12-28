@@ -1,4 +1,13 @@
 /* Pizarra propia de San Sebastián: formato claro inspirado en Valeibol, paleta real del escudo. */
+.ss-request-dialog { display: grid; gap: 14px; padding: 24px; color: #173824; }
+.ss-request-dialog form { display: grid; gap: 12px; }
+.ss-request-dialog p { margin: 0; overflow-wrap: anywhere; }
+.ss-request-dialog .button { justify-self: start; }
+.site-theme .ss-request-dialog .field__label { color: #344d3b; }
+.site-theme .ss-request-dialog .field__control { background: #fff; color: #142b1d; border: 1px solid #8fa894; }
+.site-theme .ss-request-dialog .field__control:focus-visible { outline: 3px solid #659b40; outline-offset: 2px; }
+.site-theme .ss-request-dialog .button--primary { background: #235d36; border-color: #235d36; color: #fff; }
+.site-theme .ss-request-dialog .button--secondary { background: #fff; color: #21432c; border: 1px solid #819887; }
 .tenant-reservation[data-business-slug="polideportivo-san-sebastian"] {
   --public-premium-text: #163c26;
   --public-premium-muted: #496651;

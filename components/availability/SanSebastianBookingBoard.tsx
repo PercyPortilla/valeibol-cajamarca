@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { isPastLocalStart } from "@/lib/booking";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { NET_HEIGHT_PRESETS, isPastLocalStart, isValidCustomerName, normalizeCustomerName, normalizePeruWhatsApp } from "@/lib/booking";
+import { SupabaseBookingRepository } from "@/lib/data/repositories/supabaseBookingRepository";
 import { consecutiveAvailableEnd } from "@/lib/availabilitySelection";
 import { buildUnconfiguredCalendarDays, formatWeekRange, startOfWeekMonday, type AvailabilityWeekSnapshot } from "@/lib/availability";
 import { buildWhatsAppChatHref, buildPublicInquiryMessage } from "@/lib/whatsapp/links";
@@ -10,6 +11,7 @@ import { courtIsMultiuse, courtSportLabel } from "@/lib/platform/courtLabels";
 export type ShowcaseBookingCourt = { courtId: string; courtName: string; bookable: boolean };
 
 type Props = {
+  businessSlug: string;
   businessName: string;
   businessTimezone: string;
   snapshot: AvailabilityWeekSnapshot;
@@ -29,13 +31,44 @@ type Props = {
 };
 
 export function SanSebastianBookingBoard({
-  businessName, businessTimezone, snapshot, showcaseCourts, activeCourtId, onCourtChange,
+  businessSlug, businessName, businessTimezone, snapshot, showcaseCourts, activeCourtId, onCourtChange,
   courtSports, selectedSportSlug, onSportChange, contactPhoneE164, selectedDate, onDateChange,
   today, weekReference, onWeekChange, onToday,
 }: Props) {
   const [durationHours, setDurationHours] = useState(1);
   const [selectedStart, setSelectedStart] = useState<string | null>(null);
   const [preferredDate, setPreferredDate] = useState<string | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [request, setRequest] = useState<{ courtId: string; courtName: string; sport: string; sportName: string; date: string; start: string; end: string; token: string } | null>(null);
+  const [customerName, setCustomerName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [notes, setNotes] = useState("");
+  const [netHeight, setNetHeight] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [requestId, setRequestId] = useState<string | null>(null);
+  useEffect(() => { if (request && !dialogRef.current?.open) dialogRef.current?.showModal(); }, [request]);
+
+  function openRequest() {
+    if (!validSelection || !chosenCourt || !sport || !selectedStart || !selectedEnd || snapshot.source !== "supabase") return;
+    setCustomerName(""); setPhone(""); setNotes(""); setNetHeight(""); setRequestId(null); setError(null);
+    setRequest({ courtId: chosenCourt.courtId, courtName: chosenCourt.courtName, sport: sport.slug, sportName: sport.name, date: day.date, start: selectedStart, end: selectedEnd, token: crypto.randomUUID() });
+  }
+
+  async function submitRequest(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!request || saving || requestId) return;
+    const name = normalizeCustomerName(customerName);
+    const normalizedPhone = normalizePeruWhatsApp(phone);
+    if (!isValidCustomerName(name) || !normalizedPhone) { setError("Ingresa tu nombre y un WhatsApp peruano válido."); return; }
+    setSaving(true); setError(null);
+    try {
+      const result = await new SupabaseBookingRepository().submit({ businessSlug, courtId: request.courtId, sport: request.sport, notes, date: request.date, start: request.start, end: request.end, netHeightCm: request.sport === "voley" ? NET_HEIGHT_PRESETS.find((preset) => preset.id === netHeight)?.cm ?? null : null, customerName: name, phoneE164: normalizedPhone, marketingOptIn: false, requestToken: request.token });
+      if (!result.persisted || !result.requestId) throw new Error("No se recibió la confirmación de la solicitud.");
+      setRequestId(result.requestId);
+    } catch (caught) { setError(caught instanceof Error ? caught.message : "No pudimos registrar la solicitud."); }
+    finally { setSaving(false); }
+  }
 
   const courts = useMemo(() => {
     const known = showcaseCourts.map((court) => ({ ...court }));
@@ -202,10 +235,15 @@ export function SanSebastianBookingBoard({
       <div className="ss-booking-board__summary" aria-live="polite">
         <div><span>Tu consulta</span><strong>{chosenCourt?.courtName} · {sport?.name ?? "Elige deporte"} · {durationHours} {durationHours === 1 ? "hora" : "horas"}</strong>
           <small>{pendingCourt ? `Horarios por confirmar${preferredDate ? ` · Prefieres ${preferredDate}` : ""}` : validSelection ? `${day.date} · ${selectedStart} a ${selectedEnd}` : "Selecciona una hora libre para continuar"}</small></div>
-        {(validSelection || pendingCourt) && chatHref ? <a className="ss-booking-board__cta" href={chatHref} target="_blank" rel="noopener noreferrer">{pendingCourt ? "Preguntar por este campo" : "Consultar este horario"}<span aria-hidden="true">↗</span></a>
-          : <span className="ss-booking-board__cta ss-booking-board__cta--disabled" aria-disabled="true">{!contactPhoneE164 ? "WhatsApp no configurado" : "Elige un horario libre"}</span>}
+        {validSelection && snapshot.source === "supabase" ? <button type="button" className="ss-booking-board__cta" onClick={openRequest}>Solicitar reserva →</button> : <span className="ss-booking-board__cta ss-booking-board__cta--disabled" aria-disabled="true">Elige un horario disponible</span>}
       </div>
     </>
-    <p className="ss-booking-board__disclaimer">Los horarios están sujetos a confirmación del negocio. Esta consulta no bloquea el campo ni crea una reserva o pago automático.</p>
+    {chatHref ? <p><a href={chatHref} target="_blank" rel="noopener noreferrer">Coordinación directa por WhatsApp</a></p> : null}
+    <p className="ss-booking-board__disclaimer">La solicitud queda pendiente de confirmación del negocio; no se realiza ningún pago automático.</p>
+    <dialog ref={dialogRef} className="booking-dialog" aria-label="Solicitar reserva" onCancel={(event) => { if (saving) event.preventDefault(); }} onClose={() => { if (!saving) setRequest(null); }}>
+      {request ? <div className="ss-request-dialog"><h2>{requestId ? "Solicitud registrada" : "Solicitar reserva"}</h2><p>{request.courtName} · {request.sportName} · {request.date} · {request.start}–{request.end}</p>
+        {requestId ? <><p>Tu solicitud está pendiente de confirmación.</p><p>Código: <strong>{requestId}</strong></p>{contactPhoneE164 ? <a className="button button--primary" href={buildWhatsAppChatHref(contactPhoneE164, `Hola, deseo coordinar el adelanto de mi solicitud ${requestId}. ${request.courtName}, ${request.sportName}, ${request.date}, ${request.start} a ${request.end}.`) ?? undefined} target="_blank" rel="noopener noreferrer">Coordinar adelanto por WhatsApp</a> : <p>El número de contacto aún no está configurado.</p>}</> : <form onSubmit={submitRequest}>{request.sport === "voley" ? <label className="field"><span className="field__label">Altura de malla (cm)</span><select className="field__control" value={netHeight} onChange={(event) => setNetHeight(event.target.value)} required><option value="">Selecciona una altura</option>{NET_HEIGHT_PRESETS.map((preset) => <option key={preset.id} value={preset.id}>{preset.label}</option>)}</select></label> : null}<label className="field"><span className="field__label">Nombre</span><input className="field__control" value={customerName} onChange={(event) => setCustomerName(event.target.value)} maxLength={120} required /></label><label className="field"><span className="field__label">WhatsApp</span><input className="field__control" type="tel" value={phone} onChange={(event) => setPhone(event.target.value)} required /></label><label className="field"><span className="field__label">Comentario opcional</span><textarea className="field__control" value={notes} onChange={(event) => setNotes(event.target.value)} maxLength={500} /></label>{error ? <p role="alert">{error}</p> : null}<button className="button button--primary" disabled={saving}>{saving ? "Guardando…" : "Enviar solicitud"}</button></form>}
+        <button className="button button--secondary" type="button" disabled={saving} onClick={() => dialogRef.current?.close()}>Cerrar</button></div> : null}
+    </dialog>
   </div>;
 }

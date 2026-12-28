@@ -20,7 +20,7 @@ function emptyTenantSiteContent(): SiteContent {
 export async function getPublicSiteContent(businessSlug: string = businessConfig.slug): Promise<SiteContent> {
   const normalizedSlug = businessSlug.trim();
   const isLegacyBusiness = normalizedSlug === businessConfig.slug;
-  const fallback = isLegacyBusiness ? defaultSiteContent() : emptyTenantSiteContent();
+  const fallback = process.env.NODE_ENV !== "production" && isLegacyBusiness ? defaultSiteContent() : emptyTenantSiteContent();
 
   if (process.env.NODE_ENV !== "production" && isLegacyBusiness) {
     const headerStore = await headers();

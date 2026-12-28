@@ -60,7 +60,7 @@ test("confirmed solo puede completarse después de end_at y habilita reseña", (
   assert.match(complete, /v_reservation\.end_at > now\(\)/i);
   assert.match(complete, /set status = 'completed'/i);
   assert.match(adminActions, /completeReservationAction/);
-  assert.match(adminActions, /Marcar completada/);
+  assert.match(adminActions, /Finalizar turno/);
 });
 
 test("el catálogo público no exige cuenta para navegar; favoritos antiguos se preservan fuera de la vista pública", () => {

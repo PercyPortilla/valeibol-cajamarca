@@ -11,7 +11,7 @@ test("B29 carga contenido público por slug sin inyectar defaults de Valeibol en
   assert.match(contentService, /getPublicSiteContent\(businessSlug: string = businessConfig\.slug\)/);
   assert.match(contentService, /p_business_slug: normalizedSlug/);
   assert.match(contentService, /const isLegacyBusiness = normalizedSlug === businessConfig\.slug/);
-  assert.match(contentService, /const fallback = isLegacyBusiness \? defaultSiteContent\(\) : emptyTenantSiteContent\(\)/);
+  assert.match(contentService, /process\.env\.NODE_ENV !== "production" && isLegacyBusiness \? defaultSiteContent\(\) : emptyTenantSiteContent\(\)/);
   assert.match(contentService, /services: \[\]/);
   assert.match(contentService, /gallery: \[\]/);
 });
