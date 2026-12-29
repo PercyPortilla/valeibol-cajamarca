@@ -1,0 +1,35 @@
+/* Movimiento ligero para la portada y San Sebastián. */
+@media (prefers-reduced-motion: no-preference) {
+  .platform-home .platform-home-sports.is-revealed .platform-sport-card,
+  .platform-home .platform-home-featured.is-revealed .platform-business-card,
+  .ss-cinema-world .ss-cinema-sports__cards.ss-is-visible .ss-cinema-sport-card {
+    animation: caxas-card-arrive 500ms cubic-bezier(.2,.75,.2,1) backwards;
+  }
+  .platform-home .platform-sport-card:nth-child(2),
+  .platform-home .platform-business-card:nth-child(2),
+  .ss-cinema-world .ss-cinema-sport-card:nth-child(2) { animation-delay: 70ms; }
+  .platform-home .platform-sport-card:nth-child(3),
+  .platform-home .platform-business-card:nth-child(3) { animation-delay: 140ms; }
+  .ss-cinema-world .ss-cinema-hero__copy > h1 { animation: caxas-soft-rise 650ms cubic-bezier(.2,.75,.2,1) both; }
+  .ss-cinema-world .ss-cinema-hero__visual .ss-cinema-hero__photo { animation: caxas-photo-arrive 900ms cubic-bezier(.2,.75,.2,1) both; }
+  .platform-home .platform-home-search__submit,
+  .ss-cinema-world .ss-cinema-button,
+  .ss-cinema-world .ss-cinema-fields__controls button { transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease; }
+  .platform-home .platform-home-search__submit:active,
+  .ss-cinema-world .ss-cinema-button:active,
+  .ss-cinema-world .ss-cinema-fields__controls button:active { transform: scale(.98); }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .platform-home .platform-sport-card,
+  .platform-home .platform-business-card,
+  .ss-cinema-world .ss-cinema-sport-card { transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease; }
+  .platform-home .platform-sport-card:hover,
+  .platform-home .platform-business-card:hover,
+  .ss-cinema-world .ss-cinema-sport-card:hover { transform: translateY(-4px); }
+}
+
+.ss-cinema-world.ss-motion-ready [data-ss-reveal]:focus-within { opacity: 1; transform: none; }
+@keyframes caxas-card-arrive { from { opacity: .65; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes caxas-soft-rise { from { transform: translateY(12px); } to { transform: translateY(0); } }
+@keyframes caxas-photo-arrive { from { transform: scale(1.025); } to { transform: scale(1); } }

@@ -38,8 +38,8 @@
 .platform-page .platform-header--premium.is-compact .platform-header__inner { min-height: 70px; }
 .platform-page .platform-header--premium.is-compact .platform-brand { transform: scale(.86); }
 
-[data-caxas-reveal] { opacity: 0; transform: translateY(30px); transition: opacity .7s cubic-bezier(.2,.75,.2,1),transform .7s cubic-bezier(.2,.75,.2,1); }
-[data-caxas-reveal].is-revealed { opacity: 1; transform: translateY(0); }
+.platform-home [data-caxas-reveal] { transition: opacity .65s cubic-bezier(.2,.75,.2,1),transform .65s cubic-bezier(.2,.75,.2,1); }
+.platform-home[data-caxas-motion-ready] [data-caxas-reveal]:not(.is-revealed):not(:focus-within) { opacity: 0; transform: translateY(22px); }
 .platform-home-hero__copy { animation: caxas-hero-rise .7s .08s both cubic-bezier(.2,.75,.2,1); }
 .platform-home .caxas-home-map { animation: caxas-map-rise .82s .18s both cubic-bezier(.2,.75,.2,1); }
 .platform-home-hero__finder { animation: caxas-hero-rise .7s .28s both cubic-bezier(.2,.75,.2,1); }

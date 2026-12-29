@@ -11,7 +11,7 @@ export function CaxasInterfaceMotion() {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const candidates = Array.from(document.querySelectorAll<HTMLElement>(
       ".platform-page main > section, .platform-public-premium main > section, .platform-sport-landing main > section",
-    )).filter((element) => !element.closest(".ss-cinema-world"));
+    )).filter((element) => !element.closest(".ss-cinema-world, .platform-home"));
 
     if (reduceMotion || !("IntersectionObserver" in window)) {
       candidates.forEach((element) => element.classList.add("caxas-entered"));
