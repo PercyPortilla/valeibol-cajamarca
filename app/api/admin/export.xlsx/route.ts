@@ -115,14 +115,16 @@ async function loadAllProductionReservations(from: string, to: string) {
 
 async function loadProductionExport(from: string, to: string) {
   const client = await createServerSupabaseClient();
-  const [reservations, metricsResult, pricingResult] = await Promise.all([
+  const [reservations, metricsResult, pricingResult, cashResult] = await Promise.all([
     loadAllProductionReservations(from, to),
     client.rpc("get_admin_operational_metrics", { p_from: from, p_to: to }),
     client.rpc("get_admin_pricing_rules"),
+    client.rpc("get_admin_cash_period",{p_from:from,p_to:to}),
   ]);
 
   if (metricsResult.error) throw metricsResult.error;
   if (pricingResult.error) throw pricingResult.error;
+  if (cashResult.error) throw cashResult.error;
 
   type MetricsRow = Database["public"]["Functions"]["get_admin_operational_metrics"]["Returns"][number];
   type PricingRow = Database["public"]["Functions"]["get_admin_pricing_rules"]["Returns"][number];
@@ -131,6 +133,7 @@ async function loadProductionExport(from: string, to: string) {
     reservations,
     metrics: ((metricsResult.data ?? []) as MetricsRow[])[0] ?? null,
     pricing: (pricingResult.data ?? []) as PricingRow[],
+    cash: cashResult.data ?? [],
   };
 }
 
@@ -183,7 +186,7 @@ async function loadLocalExport(from: string, to: string, timezone: string) {
     phase7Repo.getOperationalMetrics(from, to),
     phase7Repo.listPricingRules(),
   ]);
-  return { reservations, metrics, pricing };
+  return { reservations, metrics, pricing, cash: [] };
 }
 
 export async function GET(request: NextRequest) {
@@ -222,7 +225,8 @@ export async function GET(request: NextRequest) {
       ["Reporte operativo", sanitizeExcelText(context.businessName)],
       ["Periodo", `${from} a ${to}`],
       ["Zona horaria", context.timezone],
-      ["Nota financiera", "Los importes son valores de reservas; no acreditan cobros recibidos."],
+      ["Nota financiera", "Los valores de reservas no acreditan cobros; la hoja Caja contiene cobros reales no anulados."],
+      ["Cobros reales del periodo", data.cash.reduce((sum,row)=>sum+Number(row.total_collected),0)],
     ];
 
     if (data.metrics) {
@@ -313,8 +317,18 @@ export async function GET(request: NextRequest) {
       ]);
     }
 
+    const courtData = new Map<string, {name:string; count:number; hours:number; value:number; completed:number}>();
+    for (const item of data.reservations) {
+      const row = courtData.get(item.courtId) ?? {name:item.courtName,count:0,hours:0,value:0,completed:0};
+      row.count++;
+      if (item.status === "confirmed" || item.status === "completed") { row.hours += (Date.parse(item.endAt) - Date.parse(item.startAt))/3600000; row.value += item.totalAmount; }
+      if (item.status === "completed") row.completed++;
+      courtData.set(item.courtId,row);
+    }
+    const performanceRows: XlsxCell[][] = [["Cancha","Solicitudes y reservas","Horas confirmadas/completadas","Valor de reservas (no cobro)","Completadas"], ...Array.from(courtData.values(), row => [sanitizeExcelText(row.name),row.count,row.hours,row.value,row.completed])];
+    const cashRows: XlsxCell[][] = [["Fecha de caja","Efectivo","Yape","Plin","Total cobrado"],...data.cash.map(row=>[row.business_date,Number(row.cash_total),Number(row.yape_total),Number(row.plin_total),Number(row.total_collected)])];
     const body = buildXlsxWorkbook([
-      { name: "Resumen", rows: summaryRows, widths: [34, 24], boldFirstColumn: true },
+      { name: "Resumen", rows: summaryRows, widths: [40, 70], boldFirstColumn: true },
       {
         name: "Reservas",
         rows: reservationRows,
@@ -329,6 +343,8 @@ export async function GET(request: NextRequest) {
         freezeHeader: true,
         autoFilter: true,
       },
+      { name: "Rendimiento por cancha", rows: performanceRows, widths: [30,25,32,32,20], freezeHeader: true, autoFilter: true },
+      { name: "Caja", rows: cashRows, widths: [22,18,18,18,20], freezeHeader:true, autoFilter:true },
       {
         name: "Precios",
         rows: pricingRows,
@@ -336,8 +352,9 @@ export async function GET(request: NextRequest) {
         freezeHeader: true,
         autoFilter: true,
       },
-    ]);
-    const filename = `valeibol-reporte-${from}-a-${to}.xlsx`;
+    ], context.businessName);
+    const businessFileName = context.businessName.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]+/g, "-").replace(/^-|-$/g, "").toLowerCase() || "complejo";
+    const filename = `${businessFileName}-reporte-${from}-a-${to}.xlsx`;
     return new NextResponse(body, {
       status: 200,
       headers: {

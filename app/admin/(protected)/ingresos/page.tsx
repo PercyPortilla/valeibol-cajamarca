@@ -6,7 +6,7 @@ import { requireAdminContext } from "@/lib/auth/server";
 import { isLocalDevAdminUserId } from "@/lib/auth/localDev";
 import { METRIC_DEFINITIONS } from "@/lib/admin/phase7";
 import { formatMoney } from "@/lib/admin/reservations";
-import { businessTodayDateKey } from "@/lib/availability";
+import { businessTodayDateKey, startOfWeekMonday } from "@/lib/availability";
 import { createPhase7Repository } from "@/lib/data/phase7Service";
 import { Phase7RepositoryError } from "@/lib/data/repositories/phase7Repository";
 
@@ -21,9 +21,13 @@ export default async function AdminIncomePage({ searchParams }: { searchParams: 
   const to = validDate(params.to) ?? today;
 
   try {
-    const metrics = await createPhase7Repository({ local: isLocalDevAdminUserId(context.userId) }).getOperationalMetrics(from, to);
-    const cash = !isLocalDevAdminUserId(context.userId) ? await (await createServerSupabaseClient()).rpc("get_admin_cash_day") : null;
-    const cashDay = cash?.error ? null : cash?.data?.[0];
+    const local = isLocalDevAdminUserId(context.userId);
+    const [metrics,cash] = await Promise.all([
+      createPhase7Repository({ local }).getOperationalMetrics(from, to),
+      local ? Promise.resolve(null) : createServerSupabaseClient().then(client=>client.rpc("get_admin_cash_period",{p_from:from,p_to:to})),
+    ]);
+    const cashRows = cash?.error ? null : cash?.data;
+    const cashDay = cashRows?.reduce((total,row)=>({total_collected:total.total_collected+Number(row.total_collected),cash_total:total.cash_total+Number(row.cash_total),yape_total:total.yape_total+Number(row.yape_total),plin_total:total.plin_total+Number(row.plin_total)}),{total_collected:0,cash_total:0,yape_total:0,plin_total:0});
     const states = [{label:"Confirmadas",value:metrics.confirmedCount,color:"#80b83a"},{label:"Completadas",value:metrics.completedCount,color:"#327d64"},{label:"Pendientes",value:metrics.pendingCount,color:"#e4a94d"},{label:"Canceladas",value:metrics.cancelledCount,color:"#c66c70"}];
     const total = Math.max(1, metrics.reservationCount);
     return (
@@ -37,6 +41,9 @@ export default async function AdminIncomePage({ searchParams }: { searchParams: 
           <Badge tone="info">Periodo seleccionado</Badge>
         </header>
 
+        <nav className="ss-period-presets" aria-label="Periodos de análisis">
+          {[["Día",today],["Semana",startOfWeekMonday(today)],["Mes",monthStart(today)]].map(([label,start]) => <a key={label} className={from === start && to === today ? "is-current" : ""} href={`?from=${start}&to=${today}`}>{label}</a>)}
+        </nav>
         <form className="phase7-period-filter" method="get">
           <label className="field"><span className="field__label">Desde</span><input className="field__control" type="date" name="from" defaultValue={from} /></label>
           <label className="field"><span className="field__label">Hasta</span><input className="field__control" type="date" name="to" defaultValue={to} /></label>
@@ -57,8 +64,9 @@ export default async function AdminIncomePage({ searchParams }: { searchParams: 
         <div className="ss-performance-grid">
           <Card><h2>Distribución de reservas</h2><strong>{metrics.reservationCount} reservas en el periodo</strong>{states.map(s => <div className="ss-stat-row" key={s.label}><span>{s.label}</span><strong>{s.value}</strong><div className="ss-stat-track"><i style={{width: (s.value / total * 100) + "%", background: s.color}}/></div></div>)}</Card>
           <Card><h2>Ocupación</h2><div className="ss-occupancy-ring" style={{background: `conic-gradient(#93c348 ${Math.max(0, Math.min(100,metrics.occupancyPercent))}%, #a3b7a22e 0)`}}><span>{metrics.occupancyPercent.toFixed(1)}%</span></div><div className="ss-stat-row"><span>Capacidad abierta</span><strong>{metrics.openCapacityHours.toFixed(1)} h</strong></div><div className="ss-stat-row"><span>Agenda ocupada</span><strong>{metrics.agendaOccupiedHours.toFixed(1)} h</strong></div></Card>
-          <Card><h2>Cobros de hoy</h2><small>{today} · caja real, independiente del filtro de reservas</small>{cashDay ? <><strong>{formatMoney(Number(cashDay.total_collected),metrics.currency)}</strong>{[{label:"Efectivo",value:Number(cashDay.cash_total),color:"#75a53e"},{label:"Yape",value:Number(cashDay.yape_total),color:"#8156ac"},{label:"Plin",value:Number(cashDay.plin_total),color:"#24a7a8"}].map(s => <div className="ss-stat-row" key={s.label}><span>{s.label}</span><strong>{formatMoney(s.value,metrics.currency)}</strong><div className="ss-stat-track"><i style={{width:(s.value/Math.max(1,Number(cashDay.total_collected))*100)+"%",background:s.color}}/></div></div>)}</> : <p>{cash?.error ? "No pudimos consultar la caja." : "No hay caja abierta o registrada para hoy."}</p>}</Card>
+          <Card><h2>Cobros del periodo</h2><small>{from} a {to} · caja real, sin anulaciones</small>{cashDay ? <><strong>{formatMoney(Number(cashDay.total_collected),metrics.currency)}</strong>{[{label:"Efectivo",value:Number(cashDay.cash_total),color:"#75a53e"},{label:"Yape",value:Number(cashDay.yape_total),color:"#8156ac"},{label:"Plin",value:Number(cashDay.plin_total),color:"#24a7a8"}].map(s => <div className="ss-stat-row" key={s.label}><span>{s.label}</span><strong>{formatMoney(s.value,metrics.currency)}</strong><div className="ss-stat-track"><i style={{width:(s.value/Math.max(1,Number(cashDay.total_collected))*100)+"%",background:s.color}}/></div></div>)}</> : <p>{cash?.error ? "No pudimos consultar la caja." : "No hay caja registrada para el periodo."}</p>}</Card>
         </div>
+        {cashRows?.length ? <Card className="ss-cash-trend"><h2>Evolución de cobros</h2><div className="ss-cash-trend__rows">{cashRows.map(row=><div key={row.business_date} className="ss-stat-row"><span>{row.business_date}</span><strong>{formatMoney(Number(row.total_collected),metrics.currency)}</strong><div className="ss-stat-track"><i style={{width:`${Number(row.total_collected)/Math.max(1,...cashRows.map(r=>Number(r.total_collected)))*100}%`}}/></div></div>)}</div></Card> : null}
         <div className="phase7-activity-grid">
           <Card>
             <h2>Reservas por estado</h2>

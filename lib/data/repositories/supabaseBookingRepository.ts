@@ -85,7 +85,7 @@ function mapError(message: string, code?: string): BookingRepositoryError {
     userMessage = "No existe una tarifa vigente para esa opción.";
   } else if (normalized.includes("rate_limited")) {
     mapped = "rate_limited";
-    userMessage = "Recibimos demasiados intentos seguidos. Espera unos minutos antes de volver a solicitar.";
+    userMessage = "Ya existe una solicitud para ese turno o alcanzaste el límite de solicitudes. Revisa tus solicitudes pendientes e inténtalo más tarde.";
   } else if (
     normalized.includes("unauthorized")
     || normalized.includes("configuration")

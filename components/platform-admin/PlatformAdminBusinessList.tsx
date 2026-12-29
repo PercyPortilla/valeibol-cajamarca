@@ -188,7 +188,7 @@ export function PlatformAdminBusinessList({ businesses, totalBusinesses, current
   return (
     <section className="global-admin-board">
       <div className="global-admin-board__heading">
-        <div><span className="eyebrow">NEGOCIOS</span><h2>Tenants de la plataforma</h2></div>
+        <div><span className="eyebrow">NEGOCIOS</span><h2>Complejos de la plataforma</h2></div>
         <span>{totalBusinesses === 0 ? "0 registrados" : `Mostrando ${firstVisible}–${lastVisible} de ${totalBusinesses}`}</span>
       </div>
       {feedback ? <div className={feedback.kind === "error" ? "auth-error" : "global-admin-notice"} role={feedback.kind === "error" ? "alert" : "status"}>{feedback.message}</div> : null}
@@ -207,18 +207,17 @@ export function PlatformAdminBusinessList({ businesses, totalBusinesses, current
             <div className="global-admin-business-row__actions">
               <form action="/api/admin-global/select-business" method="post" className="global-admin-business-row__selection">
                 <input type="hidden" name="businessId" value={business.businessId} />
-                <input type="hidden" name="destination" value="workspace" />
                 <button type="submit" className="button button--primary global-admin-business-row__design">
-                  ✦ Centro completo · configurar y diseñar
+                  Administrar negocio
                 </button>
               </form>
               <details className="global-admin-business-row__advanced">
-                <summary>Opciones avanzadas · funciones anteriores</summary>
+                <summary>Permisos y configuración del complejo</summary>
                 <div className="global-admin-business-row__advanced-actions">
-                  <Link href={`/admin-global/disenar/${business.businessId}`} className="button button--secondary">Diseñar página · solo visual</Link>
                   <form action="/api/admin-global/select-business" method="post" className="global-admin-business-row__selection">
                     <input type="hidden" name="businessId" value={business.businessId} />
-                    <button type="submit" className="button button--secondary">Administrar negocio</button>
+                    <input type="hidden" name="destination" value="workspace" />
+                    <button type="submit" className="button button--secondary">Centro completo · configurar y diseñar</button>
                   </form>
                   <button type="button" className="button button--secondary"
                     onClick={() => setTeamId((current)=>current===business.businessId?null:business.businessId)}>
@@ -270,9 +269,9 @@ export function PlatformAdminBusinessList({ businesses, totalBusinesses, current
       </div>
       {totalPages > 1 ? (
         <nav className="global-admin-pagination" aria-label="Paginación de negocios">
-          <div>{currentPage > 1 ? <Link className="button button--secondary" href={`/admin-global?page=${currentPage - 1}`}>← Anterior</Link> : null}</div>
+          <div>{currentPage > 1 ? <Link className="button button--secondary" href={`/admin-global?page=${currentPage - 1}#admin-negocios`}>← Anterior</Link> : null}</div>
           <span className="global-admin-pagination__status">Página {currentPage} de {totalPages}</span>
-          <div>{currentPage < totalPages ? <Link className="button button--secondary" href={`/admin-global?page=${currentPage + 1}`}>Siguiente →</Link> : null}</div>
+          <div>{currentPage < totalPages ? <Link className="button button--secondary" href={`/admin-global?page=${currentPage + 1}#admin-negocios`}>Siguiente →</Link> : null}</div>
         </nav>
       ) : null}
     </section>

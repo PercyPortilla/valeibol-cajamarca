@@ -44,6 +44,7 @@ export function SanSebastianBookingBoard({
   const [phone, setPhone] = useState("");
   const [notes, setNotes] = useState("");
   const [netHeight, setNetHeight] = useState("");
+  const submitting = useRef(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [requestId, setRequestId] = useState<string | null>(null);
@@ -57,17 +58,17 @@ export function SanSebastianBookingBoard({
 
   async function submitRequest(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!request || saving || requestId) return;
+    if (!request || submitting.current || saving || requestId) return;
     const name = normalizeCustomerName(customerName);
     const normalizedPhone = normalizePeruWhatsApp(phone);
     if (!isValidCustomerName(name) || !normalizedPhone) { setError("Ingresa tu nombre y un WhatsApp peruano válido."); return; }
-    setSaving(true); setError(null);
+    submitting.current = true; setSaving(true); setError(null);
     try {
       const result = await new SupabaseBookingRepository().submit({ businessSlug, courtId: request.courtId, sport: request.sport, notes, date: request.date, start: request.start, end: request.end, netHeightCm: request.sport === "voley" ? NET_HEIGHT_PRESETS.find((preset) => preset.id === netHeight)?.cm ?? null : null, customerName: name, phoneE164: normalizedPhone, marketingOptIn: false, requestToken: request.token });
       if (!result.persisted || !result.requestId) throw new Error("No se recibió la confirmación de la solicitud.");
       setRequestId(result.requestId);
     } catch (caught) { setError(caught instanceof Error ? caught.message : "No pudimos registrar la solicitud."); }
-    finally { setSaving(false); }
+    finally { submitting.current = false; setSaving(false); }
   }
 
   const courts = useMemo(() => {
@@ -242,7 +243,7 @@ export function SanSebastianBookingBoard({
     <p className="ss-booking-board__disclaimer">La solicitud queda pendiente de confirmación del negocio; no se realiza ningún pago automático.</p>
     <dialog ref={dialogRef} className="booking-dialog" aria-label="Solicitar reserva" onCancel={(event) => { if (saving) event.preventDefault(); }} onClose={() => { if (!saving) setRequest(null); }}>
       {request ? <div className="ss-request-dialog"><h2>{requestId ? "Solicitud registrada" : "Solicitar reserva"}</h2><p>{request.courtName} · {request.sportName} · {request.date} · {request.start}–{request.end}</p>
-        {requestId ? <><p>Tu solicitud está pendiente de confirmación.</p><p>Código: <strong>{requestId}</strong></p>{contactPhoneE164 ? <a className="button button--primary" href={buildWhatsAppChatHref(contactPhoneE164, `Hola, deseo coordinar el adelanto de mi solicitud ${requestId}. ${request.courtName}, ${request.sportName}, ${request.date}, ${request.start} a ${request.end}.`) ?? undefined} target="_blank" rel="noopener noreferrer">Coordinar adelanto por WhatsApp</a> : <p>El número de contacto aún no está configurado.</p>}</> : <form onSubmit={submitRequest}>{request.sport === "voley" ? <label className="field"><span className="field__label">Altura de malla (cm)</span><select className="field__control" value={netHeight} onChange={(event) => setNetHeight(event.target.value)} required><option value="">Selecciona una altura</option>{NET_HEIGHT_PRESETS.map((preset) => <option key={preset.id} value={preset.id}>{preset.label}</option>)}</select></label> : null}<label className="field"><span className="field__label">Nombre</span><input className="field__control" value={customerName} onChange={(event) => setCustomerName(event.target.value)} maxLength={120} required /></label><label className="field"><span className="field__label">WhatsApp</span><input className="field__control" type="tel" value={phone} onChange={(event) => setPhone(event.target.value)} required /></label><label className="field"><span className="field__label">Comentario opcional</span><textarea className="field__control" value={notes} onChange={(event) => setNotes(event.target.value)} maxLength={500} /></label>{error ? <p role="alert">{error}</p> : null}<button className="button button--primary" disabled={saving}>{saving ? "Guardando…" : "Enviar solicitud"}</button></form>}
+        {requestId ? <><p>Tu solicitud está pendiente de confirmación.</p><p>Código: <strong>{requestId}</strong></p>{contactPhoneE164 ? <a className="button button--primary" href={buildWhatsAppChatHref(contactPhoneE164, `Hola, deseo coordinar el adelanto de mi solicitud ${requestId}. ${request.courtName}, ${request.sportName}, ${request.date}, ${request.start} a ${request.end}.`) ?? undefined} target="_blank" rel="noopener noreferrer">Coordinar adelanto por WhatsApp</a> : <p>El número de contacto aún no está configurado.</p>}</> : <form onSubmit={submitRequest}><label className="field"><span className="field__label">Nombre</span><input className="field__control" autoComplete="name" value={customerName} onChange={(event) => setCustomerName(event.target.value)} maxLength={120} required /></label><label className="field"><span className="field__label">WhatsApp</span><input className="field__control" type="tel" autoComplete="tel" inputMode="tel" value={phone} onChange={(event) => setPhone(event.target.value)} required /></label>{request.sport === "voley" ? <label className="field"><span className="field__label">Altura de malla (cm)</span><select className="field__control" value={netHeight} onChange={(event) => setNetHeight(event.target.value)} required><option value="">Selecciona una altura</option>{NET_HEIGHT_PRESETS.map((preset) => <option key={preset.id} value={preset.id}>{preset.label}</option>)}</select></label> : null}<label className="field"><span className="field__label">Comentario opcional</span><textarea className="field__control" value={notes} onChange={(event) => setNotes(event.target.value)} maxLength={500} /></label>{error ? <p role="alert">{error}</p> : null}<button className="button button--primary" disabled={saving}>{saving ? "Guardando…" : "Enviar solicitud"}</button></form>}
         <button className="button button--secondary" type="button" disabled={saving} onClick={() => dialogRef.current?.close()}>Cerrar</button></div> : null}
     </dialog>
   </div>;

@@ -332,7 +332,10 @@ export function AdminScheduleBoard({
     return (
       <div className="admin-slot__details">
         <small>{entry.customerPhoneE164 ?? "Sin teléfono"}</small>
-        <small>Red: {netHeightLabel(entry.netHeightCm)} · {sourceLabel(entry.source)}</small>
+        <small><b>Deporte:</b> {entry.sport ? ({voley: "Vóley", futbol: "Fútbol", futsal: "Futsal", basquet: "Básquet"}[entry.sport] ?? entry.sport) : entry.netHeightCm != null ? "Vóley" : "Sin registrar"}</small>
+        {entry.sport === "voley" || entry.netHeightCm != null ? <small><b>Altura de red:</b> {netHeightLabel(entry.netHeightCm)}</small> : null}
+        <small><b>Origen:</b> {entry.source === "public_web" ? (entry.status === "pending" ? "Solicitud web" : entry.status === "cancelled" ? "Solicitud web cancelada" : "Solicitud web aceptada") : `Creada por administración · ${sourceLabel(entry.source)}`}</small>
+        {entry.notes ? <small><b>Comentario:</b> {entry.notes}</small> : null}
         <div className="admin-slot__actions">
           {entry.status === "pending" && new Date(entry.startAt).getTime() > new Date(nowIso).getTime() && canPerformAdminOperation(role, "confirm_reservation") ? (
             <button className="admin-mini-action" type="button" disabled={pending} onClick={() => confirmReservation(entry.id)}>Confirmar</button>

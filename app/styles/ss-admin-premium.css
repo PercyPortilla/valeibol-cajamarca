@@ -55,3 +55,17 @@
 .updated-asset-icon {object-fit:contain;flex-shrink:0;}
 .admin-sidebar .updated-asset-icon {filter:brightness(0) invert(1);}
 .admin-sidebar .admin-nav-item--active .updated-asset-icon,.admin-sidebar .admin-nav-item:hover .updated-asset-icon {filter:brightness(0);}
+
+/* Theme parity: all operational controls remain readable in both modes. */
+.ss-stat-track{background:#81968a45}.ss-performance-grid .card>strong{font-size:clamp(18px,2vw,26px);font-variant-numeric:tabular-nums}
+.ss-period-presets{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}.ss-period-presets a{border:1px solid var(--brand-border,#c5d4c7);border-radius:10px;padding:9px 18px;text-decoration:none;color:inherit;font-weight:700}.ss-period-presets a.is-current{background:#b9e951;color:#102b1c;border-color:#a6d043}
+.admin-shell.ss-premium .ss-panel-frame[data-theme=dark] .admin-content :is(.admin-reservation-details,.admin-reservation-details>div,.phase7-state-breakdown>div,.admin-status-card,.admin-readonly-callout){background:#24372b!important;color:#e4f0e8!important;border-color:#506455!important}
+.admin-shell.ss-premium .ss-panel-frame[data-theme=dark] .admin-content :is(.admin-reservation-details dt,.admin-reservation-details dd,.admin-reservation-details a,.admin-reservation-card h2,.admin-reservation-card h3,.admin-reservation-card p,.admin-reservation-card small,.eyebrow,.field__label){color:#d5e8d8!important}
+.admin-shell.ss-premium .ss-panel-frame[data-theme=dark] .admin-content .button--primary{background:#b9e951!important;color:#102b1c!important;border-color:#a6d043!important}
+.admin-shell.ss-premium .ss-panel-frame[data-theme=dark] .admin-content :is(.button--secondary,.button--ghost){background:#2a4133!important;color:#e6f3e8!important;border-color:#688474!important}
+.admin-shell.ss-premium .ss-panel-frame[data-theme=dark] .admin-content :is(.button--danger,.admin-mini-action--danger){background:#542e34!important;color:#ffe3e5!important;border-color:#9c6770!important}
+.admin-shell.ss-premium .ss-panel-frame[data-theme=dark] .admin-content .card{border-color:#506455}
+.admin-shell.ss-premium .ss-panel-frame[data-theme=dark] .admin-content .admin-command__agenda{background:#26392d;color:#e4f0e8;--brand-text:#e4f0e8;--brand-muted:#bdcfc0;--brand-surface:#26392d;--admin-neutral-surface:#26392d;color-scheme:dark}
+.admin-shell.ss-premium .ss-panel-frame[data-theme=dark] .admin-content .admin-command__agenda :is(strong,small,time,a){color:#e4f0e8}
+
+.ss-cash-trend{padding:22px;margin:18px 0}.ss-cash-trend__rows{display:grid;gap:12px;max-height:420px;overflow:auto}

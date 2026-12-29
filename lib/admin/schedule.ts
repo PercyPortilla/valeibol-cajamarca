@@ -21,6 +21,8 @@ export type AdminReservationScheduleEntry = {
   customerPhoneE164: string | null;
   lighting: AdminLightingMode;
   netHeightCm: number | null;
+  sport?: string | null;
+  notes?: string | null;
   hourlyRate: number;
   totalAmount: number;
   currency: string;

@@ -22,7 +22,7 @@ function reviewHref(status: ReviewModerationStatus, reviewPage: number, business
   if (businessPage > 1) params.set("page", String(businessPage));
   params.set("reviewStatus", status);
   if (reviewPage > 1) params.set("reviewPage", String(reviewPage));
-  return `/admin-global?${params.toString()}`;
+  return `/admin-global?${params.toString()}#admin-resenas`;
 }
 
 export function PlatformAdminReviewModeration({

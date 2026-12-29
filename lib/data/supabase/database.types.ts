@@ -1032,6 +1032,10 @@ export type Database = {
       };
       admin_void_reservation_collection: { Args: { p_collection_id: string; p_reason: string }; Returns: boolean };
       admin_close_cash_day: { Args: { p_counted_cash: number; p_closing_note?: string | null }; Returns: boolean };
+      get_admin_cash_period: {
+        Args: { p_from: string; p_to: string };
+        Returns: Array<{ business_date: string; cash_total: number | string; yape_total: number | string; plin_total: number | string; total_collected: number | string }>;
+      };
       get_admin_cash_day: {
         Args: { p_day?: string | null };
         Returns: Array<{
@@ -1049,6 +1053,8 @@ export type Database = {
           note: string | null; voided_at: string | null;
         }>;
       };
+      record_platform_click: { Args: { p_business_slug: string; p_action: string }; Returns: boolean };
+      get_platform_click_heatmap: { Args: Record<string, never>; Returns: Array<{business_id:string;business_name:string;hour:number;action:string;clicks:number|string}> };
       get_platform_admin_context: {
         Args: Record<string, never>;
         Returns: Array<{

@@ -39,7 +39,7 @@ export default async function PlatformAdminPage({ searchParams }: { searchParams
   const params = await searchParams;
   const reviewStatus = toReviewStatus(params.reviewStatus);
   const reviewPage = toPage(params.reviewPage);
-  const [summaryResult, reviewsResult, sportsResult] = await Promise.all([
+  const [summaryResult, reviewsResult, sportsResult, initialBusinessesResult, clickResult] = await Promise.all([
     client.rpc("get_platform_admin_summary"),
     client.rpc("get_platform_admin_reviews_page", {
       p_status: reviewStatus,
@@ -47,6 +47,8 @@ export default async function PlatformAdminPage({ searchParams }: { searchParams
       p_offset: (reviewPage - 1) * REVIEW_PAGE_SIZE,
     }),
     client.rpc("get_platform_admin_sports"),
+    client.rpc("get_platform_admin_businesses_page", { p_limit: PAGE_SIZE, p_offset: (toPage(params.page)-1)*PAGE_SIZE }),
+    client.rpc("get_platform_click_heatmap"),
   ]);
 
   if (summaryResult.error) {
@@ -58,7 +60,7 @@ export default async function PlatformAdminPage({ searchParams }: { searchParams
   const totalBusinesses = summary ? toNumber(summary.businesses_total) : 0;
   const totalPages = Math.max(1, Math.ceil(totalBusinesses / PAGE_SIZE));
   const page = Math.min(toPage(params.page), totalPages);
-  const businessesResult = await client.rpc("get_platform_admin_businesses_page", {
+  const businessesResult = page === toPage(params.page) ? initialBusinessesResult : await client.rpc("get_platform_admin_businesses_page", {
     p_limit: PAGE_SIZE,
     p_offset: (page - 1) * PAGE_SIZE,
   });
@@ -103,6 +105,8 @@ export default async function PlatformAdminPage({ searchParams }: { searchParams
     .sort((a, b) => b.activeCourtCount - a.activeCourtCount)
     .slice(0, 5);
   const sportBarMaximum = Math.max(1, ...sportsByCourts.map((item) => item.activeCourtCount));
+  const clickRows = clickResult.data ?? [];
+  const clickMax = Math.max(1,...clickRows.map(row=>Number(row.clicks)));
 
   return (
     <main className="global-admin-page">
@@ -118,7 +122,6 @@ export default async function PlatformAdminPage({ searchParams }: { searchParams
             <div className="global-admin-header__actions">
               <a href="#admin-negocios" className="global-admin-header__cta">Explorar negocios <span aria-hidden="true">↗</span></a>
               <a href="#admin-alta-negocio" className="global-admin-header__cta global-admin-header__cta--secondary">Crear negocio <span aria-hidden="true">+</span></a>
-              <a href="#admin-negocios" className="global-admin-header__cta global-admin-header__cta--secondary">✦ Centros de gestión por negocio</a>
             </div>
           </div>
           <div className="global-admin-account">
@@ -130,7 +133,7 @@ export default async function PlatformAdminPage({ searchParams }: { searchParams
         <nav className="global-admin-links" aria-label="Navegación global">
           <a href="#admin-overview" aria-label="Ir al resumen global">Resumen <span aria-hidden="true">↗</span></a>
           <a href="#admin-negocios">Negocios <span aria-hidden="true">↗</span></a>
-          <a href="#admin-negocios">Configurar y diseñar <span aria-hidden="true">✦</span></a>
+          <a href="#admin-analitica">Analítica <span aria-hidden="true">↗</span></a>
           <a href="#admin-deportes">Deportes <span aria-hidden="true">↗</span></a>
           <a href="#admin-resenas">Reseñas <span aria-hidden="true">↗</span></a>
           <a href="#admin-alta-negocio">Nuevo negocio <span aria-hidden="true">+</span></a>
@@ -211,6 +214,11 @@ export default async function PlatformAdminPage({ searchParams }: { searchParams
               <a href="#admin-deportes"><span>04</span><strong>Editar deportes</strong><b aria-hidden="true">↗</b></a>
             </section>
           </div>
+          <section className="global-admin-command-panel global-admin-complex-chart">
+            <h3>Actividad por complejo</h3>
+            <p>Reservas históricas · negocios de la página actual</p>
+            <div className="global-admin-sport-bars">{businesses.map(b => <div className="global-admin-sport-bar" key={b.businessId}><div><span>{b.name}</span><strong>{b.reservationCount}</strong></div><div className="global-admin-sport-bar__track"><span style={{width: `${b.reservationCount / Math.max(1,...businesses.map(x=>x.reservationCount))*100}%`}}/></div><small>{b.courtCount} canchas · {b.venueCount} sedes</small></div>)}</div>
+          </section>
         </section>
 
         <div className="global-admin-section-anchor" id="admin-negocios">
@@ -227,6 +235,15 @@ export default async function PlatformAdminPage({ searchParams }: { searchParams
             totalPages={totalPages}
             pageSize={PAGE_SIZE}
           />
+        </div>
+        <div className="global-admin-section-anchor" id="admin-analitica">
+          <section className="global-admin-board"><div className="global-admin-board__heading"><div><h2>Mapa de calor de interacción</h2><p>Últimos 30 días · hora de Lima · interacciones con el mapa público, sin datos personales</p></div></div>
+          {clickResult.error ? <p>No se pudo consultar la analítica.</p> : !clickRows.length ? <p>La medición empieza con esta publicación. Los clics aparecerán cuando los visitantes interactúen con el mapa.</p> : <div className="global-click-heatmap"><div className="global-click-heatmap__axis"><span>Complejo / acción</span>{Array.from({length:24},(_,h)=><span key={h}>{String(h).padStart(2,"0")}</span>)}</div>{[...new Set(clickRows.map(r=>r.business_id))].flatMap(id=>["map_open","complex_visit"].map(action=>{
+            const rows=clickRows.filter(r=>r.business_id===id&&r.action===action);
+            const name=clickRows.find(r=>r.business_id===id)?.business_name;
+            return <div className="global-click-heatmap__row" key={id+action}><span>{name} · {action==="map_open"?"Escudo":"Ver complejo"}</span>{Array.from({length:24},(_,hour)=>{const count=Number(rows.find(r=>r.hour===hour)?.clicks??0);return <div key={hour} title={`${hour}:00 · ${count} clics`} aria-label={`${hour}:00, ${count} clics`} style={{background:count?`rgba(192,128,255,${0.2+0.8*count/clickMax})`:"#272333"}}>{count||""}</div>})}</div>
+          }))}</div>}
+          <p>Los clics son indicadores de interés, no usuarios únicos ni reservas confirmadas.</p></section>
         </div>
         <div className="global-admin-section-anchor" id="admin-alta-negocio"><PlatformAdminBusinessOnboarding /></div>
         <div className="global-admin-section-anchor" id="admin-deportes"><PlatformAdminSportManagement sports={platformSports} loadFailed={Boolean(sportsResult.error)} /></div>

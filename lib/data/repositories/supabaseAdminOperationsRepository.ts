@@ -182,6 +182,18 @@ export class SupabaseAdminOperationsRepository implements AdminOperationsReposit
       entries: parseScheduleEntries(row.entries),
     }));
 
+    const entries = days.flatMap(day => day.entries).filter(entry => entry.entryKind === "reservation");
+    const ids = [...new Set(entries.map(entry => entry.id))];
+    if (ids.length) {
+      const details = await client.rpc("get_admin_reservation_details", { p_reservation_ids: ids });
+      if (!details.error) {
+        const byId = new Map((details.data ?? []).map(row => [row.reservation_id, row]));
+        for (const entry of entries) {
+          const detail = byId.get(entry.id);
+          if (detail) { entry.sport = detail.sport; entry.notes = detail.notes; }
+        }
+      }
+    }
     return groupAdminScheduleDays(days, from, to, timezone);
   }
 

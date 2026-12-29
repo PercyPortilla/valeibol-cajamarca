@@ -32,9 +32,9 @@ function columnName(index: number) {
   return result;
 }
 
-function cellXml(value: XlsxCell, row: number, column: number, bold: boolean) {
+function cellXml(value: XlsxCell, row: number, column: number, styleIndex: number) {
   const reference = `${columnName(column)}${row}`;
-  const style = bold ? ' s="1"' : "";
+  const style = styleIndex ? ` s="${styleIndex}"` : "";
   if (typeof value === "number" && Number.isFinite(value)) {
     return `<c r="${reference}"${style}><v>${value}</v></c>`;
   }
@@ -55,13 +55,13 @@ function sheetXml(sheet: XlsxSheet) {
   const rows = sheet.rows.map((values, rowIndex) => {
     const rowNumber = rowIndex + 1;
     const cells = values.map((value, columnIndex) =>
-      cellXml(value, rowNumber, columnIndex, rowIndex === 0 || Boolean(sheet.boldFirstColumn && columnIndex === 0)),
+      cellXml(value, rowNumber, columnIndex, rowIndex === 0 ? 2 : sheet.boldFirstColumn && columnIndex === 0 ? 1 : rowIndex % 2 === 0 ? 3 : 0),
     ).join("");
-    return `<row r="${rowNumber}">${cells}</row>`;
+    return `<row r="${rowNumber}" ht="${rowIndex === 0 ? 32 : 20}" customHeight="1">${cells}</row>`;
   }).join("");
   const pane = sheet.freezeHeader
-    ? '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>'
-    : '<sheetViews><sheetView workbookViewId="0"/></sheetViews>';
+    ? '<sheetViews><sheetView workbookViewId="0" showGridLines="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>'
+    : '<sheetViews><sheetView workbookViewId="0" showGridLines="0"/></sheetViews>';
   const filter = sheet.autoFilter && sheet.rows.length
     ? `<autoFilter ref="A1:${columnName(columnCount - 1)}${rowCount}"/>`
     : "";
@@ -134,7 +134,7 @@ function zipStore(files: Array<{ name: string; content: string }>) {
   return concat([...localParts, central, end]);
 }
 
-export function buildXlsxWorkbook(sheets: XlsxSheet[], creator = "mi valeibol") {
+export function buildXlsxWorkbook(sheets: XlsxSheet[], creator = "Caxas SportCenter") {
   if (sheets.length < 1 || sheets.length > 20) throw new Error("invalid_sheet_count");
   const safeSheets = sheets.map((sheet, index) => ({
     ...sheet,
@@ -174,7 +174,7 @@ export function buildXlsxWorkbook(sheets: XlsxSheet[], creator = "mi valeibol") 
     },
     {
       name: "xl/styles.xml",
-      content: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="11"/><name val="Calibri"/><family val="2"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>',
+      content: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="3"><font><sz val="11"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="11"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="12"/><color rgb="FFFFFFFF"/><name val="Calibri"/><family val="2"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1B4936"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFEAF3EC"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="2" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="0" fillId="3" borderId="0" xfId="0" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>',
     },
   ];
   safeSheets.forEach((sheet, index) => files.push({ name: `xl/worksheets/sheet${index + 1}.xml`, content: sheetXml(sheet) }));

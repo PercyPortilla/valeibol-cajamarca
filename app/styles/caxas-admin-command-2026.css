@@ -559,3 +559,17 @@
   .global-team-one-time__actions { display: grid; grid-template-columns: minmax(0,1fr); }
   .tenant-builder-shell .studio-workspace { padding: 0 12px 15px; }
 }
+
+.global-admin-complex-chart{margin-top:18px;padding:22px;border-radius:18px;border:1px solid var(--command-line);background:var(--command-surface)}
+.global-admin-complex-chart .global-admin-sport-bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.global-admin-complex-chart small{color:var(--command-muted)}
+.global-admin-links{position:sticky;top:0;z-index:25;backdrop-filter:blur(15px)}
+.global-admin-shell:has(.global-admin-section-anchor:target) #admin-overview{display:none}
+.global-admin-shell:has(.global-admin-section-anchor:target) .global-admin-section-anchor:not(:target){display:none}
+.global-admin-shell:not(:has(.global-admin-section-anchor:target)) .global-admin-section-anchor:not(#admin-negocios){display:none}
+.global-admin-section-anchor{scroll-margin-top:76px}
+.global-click-heatmap{overflow-x:auto;padding:12px 0}
+.global-click-heatmap__row,.global-click-heatmap__axis{display:grid;grid-template-columns:190px repeat(24,minmax(28px,1fr));min-width:920px;gap:3px;align-items:center;margin:4px 0}
+.global-click-heatmap__row>div{height:30px;border-radius:5px;display:grid;place-items:center;font-size:10px;color:#fff;font-variant-numeric:tabular-nums}
+.global-click-heatmap__row>span,.global-click-heatmap__axis{font-size:11px;color:#c6b7d5}
+.global-click-heatmap__axis>span:not(:first-child){text-align:center}
