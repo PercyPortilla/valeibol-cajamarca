@@ -22,6 +22,7 @@ export function AdminNavigation({ unreadNotifications = 0, role }: { unreadNotif
     { heading: "NEGOCIO", items: [
       ...(role !== "staff" ? [{ label: "Canchas y horarios", href: "/admin/centro", icon: "court" as IconKey }] : []),
       { label: "Precios", href: "/admin/precios", icon: "price" },
+      { label: "Historias", href: "/admin/publicaciones", icon: "design" },
       ...(role !== "staff" ? [{ label: "Diseño de página", href: "/admin/disenar", icon: "design" as IconKey }] : []),
     ] },
     { heading: "ANÁLISIS", items: [
