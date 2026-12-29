@@ -1,0 +1,57 @@
+/* San Sebastián: business identity, focused navigation and responsive layout. */
+.admin-shell.ss-premium {display:block;background:#eef2ed;}
+.ss-panel-frame {display:grid;grid-template-columns:252px minmax(0,1fr);min-height:100dvh;--ss-accent:#b9e951;}
+.admin-shell.ss-premium .ss-drawer {position:sticky;top:0;height:100dvh;max-height:100dvh;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;padding:22px 14px;background:linear-gradient(160deg,#173828,#0b2016 74%);border:0;box-shadow:none;color:#e6f0e8;gap:9px;}
+.admin-shell.ss-premium .ss-business-brand {display:flex;align-items:center;gap:12px;padding:4px 8px 15px;border-bottom:1px solid #355141;text-decoration:none;color:#fff;min-width:0;}
+.ss-business-brand img {border-radius:12px;object-fit:contain;background:#fff;}
+.ss-business-brand span {display:grid;gap:4px;min-width:0;}
+.ss-business-brand strong {font-size:15px;line-height:1.25;color:white;}
+.ss-business-brand small {color:#a4bfaa;font-size:11px;}
+.admin-shell.ss-premium .ss-drawer nav {display:grid;margin:0;gap:0;overflow:visible;}
+.admin-shell.ss-premium .ss-drawer .admin-nav-group {display:grid;gap:3px;margin-bottom:8px;}
+.admin-shell.ss-premium .ss-drawer .admin-nav-group__title {display:block;color:#a3bbaa;}
+.admin-shell.ss-premium .ss-drawer .admin-nav-item {justify-content:flex-start;min-width:0;font-size:13px;color:#e0ebe2;border-radius:9px;}
+.admin-shell.ss-premium .ss-drawer .admin-nav-item__icon {color:#c6e3ca;}
+.admin-shell.ss-premium .ss-drawer .admin-nav-item--active,.admin-shell.ss-premium .ss-drawer .admin-nav-item:hover {background:#b9e951;color:#122916;border-color:transparent;box-shadow:none;}
+.admin-shell.ss-premium .ss-drawer .admin-nav-item--active .admin-nav-item__icon,.admin-shell.ss-premium .ss-drawer .admin-nav-item:hover .admin-nav-item__icon {color:#122916;}
+.admin-shell.ss-premium .ss-drawer .admin-account {margin-top:auto;background:#1c3928;border-color:#395642;}
+.admin-shell.ss-premium .ss-drawer .admin-account__meta strong {color:#fff;}
+.admin-shell.ss-premium .ss-drawer .admin-account__meta small {color:#b5cabc;}
+.admin-shell.ss-premium .ss-drawer .admin-logout {display:block;background:transparent;border-color:#52755a;color:#fff;}
+.admin-shell.ss-premium .ss-drawer .admin-exit {display:block;font-size:12px;color:#cbded0;}
+.admin-shell.ss-premium .admin-content {background:#f0f3ef;min-width:0;padding:clamp(20px,3vw,42px);max-width:none;}
+.admin-shell.ss-premium .admin-topbar h1 {font-size:clamp(27px,3.4vw,44px);letter-spacing:-.055em;}
+.admin-shell.ss-premium .admin-topbar {margin-bottom:24px;}
+.admin-shell.ss-premium .admin-content .card {border-radius:16px;border-color:#dbe3db;box-shadow:0 4px 16px #12291608;}
+.admin-shell.ss-premium .admin-command__intro {background:linear-gradient(100deg,#102c20f5,#102c20b8),url('/images/san-sebastian-voley-real.webp') center/cover;}
+.ss-mobile-bar,.ss-drawer-close,.ss-drawer-backdrop {display:none;}
+.ss-preferences {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;}
+.ss-preferences .card {padding:24px;display:grid;gap:15px;align-content:start;}
+.ss-preference-row {display:flex;justify-content:space-between;align-items:center;gap:15px;border-block:1px solid #dbe3db;padding:15px 0;}
+.ss-preference-row span {display:grid;gap:5px;}.ss-preference-row input {width:24px;height:24px;accent-color:#58851c;}
+.ss-theme-options {display:flex;gap:12px;}.ss-theme-option {flex:1;display:grid;gap:10px;border:1px solid #a9b9a9;border-radius:12px;padding:12px;background:transparent;color:inherit;text-align:left;cursor:pointer;}.ss-theme-option[aria-pressed=true]{outline:2px solid #88b83d;}
+.ss-theme-sample {height:60px;border-radius:8px;background:linear-gradient(90deg,#1a3927 27%,#f0f3ef 27%);border:1px solid #a9b9a9;}.ss-theme-sample.is-dark {background:linear-gradient(90deg,#0b2016 27%,#25362d 27%);}
+.ss-panel-frame[data-theme=dark] .admin-content {background:#17251d;color:#e2eee4;--brand-text:#e2eee4;--brand-muted:#bdcfc0;--brand-surface:#24352a;--admin-neutral-surface:#24352a;--admin-neutral-canvas:#17251d;--brand-border:#506455;--brand-soft:#304738;--text:#e2eee4;--muted:#bdcfc0;--surface:#24352a;color-scheme:dark;}
+.ss-panel-frame[data-theme=dark] .admin-content :is(.card,.phase7-period-filter,.admin-reservation-card,.cash-register__workbench,.cash-register__history,.cash-register__metrics>div) {background:#24352a;border-color:#506455;color:#e2eee4;}
+.ss-panel-frame[data-theme=dark] .admin-content :is(.admin-topbar h1,.admin-subtitle,.metric-label,.admin-status-card strong,.phase7-metric-grid strong,.card h2,.card p,.card small,.phase7-state-breakdown dd,.phase7-state-breakdown dt) {color:#e2eee4;}
+.ss-panel-frame[data-theme=dark] .admin-content :is(.field__control,input[type=date],select) {background:#24352a;color:#e2eee4;border-color:#607162;}
+.ss-panel-frame[data-theme=dark] .admin-content :is(.admin-command__agenda,.ss-admin-schedule-v3,.admin-supervision-banner) {color-scheme:light;--brand-text:#20372a;--brand-muted:#5c6c60;--brand-surface:#fff;--admin-neutral-surface:#fff;}
+.ss-performance-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin:20px 0;}
+.ss-performance-grid .card {padding:24px;display:grid;gap:16px;align-content:start;}
+.ss-stat-row {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;}.ss-stat-track {grid-column:1/-1;height:10px;background:#a3b7a22e;border-radius:10px;overflow:hidden;}.ss-stat-track i {display:block;height:100%;background:var(--stat-color,#75a53e);border-radius:10px;}
+.ss-occupancy-ring {height:142px;width:142px;border-radius:50%;display:grid;place-items:center;margin:0 auto;background:conic-gradient(#93c348 var(--occupancy),#a3b7a22e 0);}.ss-occupancy-ring span {height:112px;width:112px;display:grid;place-items:center;border-radius:50%;background:var(--brand-surface,#fff);font-size:29px;font-weight:800;}
+@media(max-width:1060px) {
+.ss-panel-frame {display:block;}
+.ss-mobile-bar {position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:10px 16px;background:#102b1c;color:#fff;min-height:60px;}
+.ss-mobile-bar strong {min-width:0;font-size:13px;line-height:1.25;}.ss-mobile-bar img {border-radius:8px;background:#fff;}.ss-mobile-bar button,.ss-drawer-close {display:grid;place-items:center;width:42px;height:42px;border:1px solid #587561;border-radius:10px;background:#254633;color:#fff;font-size:23px;cursor:pointer;}
+.admin-shell.ss-premium .ss-drawer {display:none;position:fixed;inset:0 auto 0 0;width:min(85vw,300px);height:100dvh;z-index:42;padding:20px 14px;box-shadow:10px 0 50px #0006;}
+.admin-shell.ss-premium .ss-drawer.is-open {display:flex;}
+.ss-drawer-close {align-self:flex-end;flex-shrink:0;}
+.ss-drawer-backdrop {display:block;position:fixed;inset:0;z-index:41;background:#071b12aa;border:0;}
+.admin-shell.ss-premium .admin-content {padding:18px 12px 36px;}
+}
+@media(max-width:600px){.ss-performance-grid{grid-template-columns:minmax(0,1fr);}.ss-preferences .card{padding:16px;}.ss-premium .admin-topbar{gap:10px;}.ss-premium .phase7-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.ss-premium .phase7-metric-grid strong{font-size:clamp(18px,5vw,25px);overflow-wrap:anywhere;}}
+.admin-live-alert:not(.admin-live-alert--active) {padding:0;border:0;box-shadow:none;width:0;height:0;overflow:hidden;}
+.updated-asset-icon {object-fit:contain;flex-shrink:0;}
+.admin-sidebar .updated-asset-icon {filter:brightness(0) invert(1);}
+.admin-sidebar .admin-nav-item--active .updated-asset-icon,.admin-sidebar .admin-nav-item:hover .updated-asset-icon {filter:brightness(0);}

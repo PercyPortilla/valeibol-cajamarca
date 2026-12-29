@@ -18,6 +18,7 @@ export const metadata: Metadata = { title: "Centro de gestión · CAXAS", robots
 
 export default async function CaxasBusinessCenterPage() {
   const context = await requireAdminContext();
+  if (context.businessId === "73426eb7-4a4f-405b-b0bd-be06cd53aa3f" && !context.isPlatformAdmin) redirect("/admin");
   if (context.role === "staff") redirect("/admin");
   if (isLocalDevAdminUserId(context.userId)) {
     return <div className="state-box" role="note"><h1>Centro de gestión</h1>

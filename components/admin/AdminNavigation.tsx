@@ -6,7 +6,7 @@ import type { AdminRole } from "@/lib/auth";
 import { Icon } from "@/components/ui/Icon";
 import type { IconKey } from "@/lib/icons";
 
-export function AdminNavigation({ unreadNotifications = 0, role }: { unreadNotifications?: number; role?: AdminRole }) {
+export function AdminNavigation({ unreadNotifications = 0, role, simplified = false }: { unreadNotifications?: number; role?: AdminRole; simplified?: boolean }) {
   const pathname = usePathname();
   const sections: { heading: string; items: { label: string; href: string; icon: IconKey }[] }[] = [
     { heading: "HOY", items: [
@@ -20,10 +20,10 @@ export function AdminNavigation({ unreadNotifications = 0, role }: { unreadNotif
       { label: "Notificaciones", href: "/admin/notificaciones", icon: "bell" },
     ] },
     { heading: "NEGOCIO", items: [
-      ...(role !== "staff" ? [{ label: "Canchas y horarios", href: "/admin/centro", icon: "court" as IconKey }] : []),
+      ...(!simplified && role !== "staff" ? [{ label: "Canchas y horarios", href: "/admin/centro", icon: "court" as IconKey }] : []),
       { label: "Precios", href: "/admin/precios", icon: "price" },
       { label: "Historias", href: "/admin/publicaciones", icon: "design" },
-      ...(role !== "staff" ? [{ label: "Diseño de página", href: "/admin/disenar", icon: "design" as IconKey }] : []),
+      ...(!simplified && role !== "staff" ? [{ label: "Diseño de página", href: "/admin/disenar", icon: "design" as IconKey }] : []),
     ] },
     { heading: "ANÁLISIS", items: [
       { label: "Rendimiento", href: "/admin/ingresos", icon: "chart" },

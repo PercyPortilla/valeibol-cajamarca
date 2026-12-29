@@ -15,6 +15,7 @@ export const metadata: Metadata = { title: "Estudio de diseño · Mi negocio", r
 
 export default async function TenantPageBuilder() {
   const context = await requireAdminContext();
+  if (context.businessId === "73426eb7-4a4f-405b-b0bd-be06cd53aa3f" && !context.isPlatformAdmin) redirect("/admin/configuracion");
   if (context.role === "staff") redirect("/admin/configuracion");
   if (isLocalDevAdminUserId(context.userId)) {
     return <section className="state-box" role="note">

@@ -63,6 +63,8 @@ function glyph(name: IconKey): ReactNode {
 }
 
 export function Icon({ name, size = 24, className }: Props) {
+  const assets: Partial<Record<IconKey, string>> = { court: "court", clock: "clock", lighting: "lighting", calendar: "calendar", reservation: "calendar", location: "map", phone: "phone", whatsapp: "whatsapp", ball: "volleyball" };
+  if (assets[name]) return <img src={`/icons/${assets[name]}.webp`} className={`updated-asset-icon ${className ?? ""}`} width={size} height={size} alt="" aria-hidden="true" />;
   return (
     <svg
       className={className}

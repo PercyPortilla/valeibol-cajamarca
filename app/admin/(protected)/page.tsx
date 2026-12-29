@@ -74,7 +74,7 @@ export default async function AdminDashboardPage() {
           ))}</div> : <div className="admin-command__empty"><strong>La agenda está despejada.</strong><span>Crea una reserva manual o revisa los horarios publicados.</span></div>}
         </div>
       </section>
-      {setup?.configurationStatus === "provisional" && context.role !== "staff" ? (
+      {setup?.configurationStatus === "provisional" && context.role !== "staff" && context.businessId !== "73426eb7-4a4f-405b-b0bd-be06cd53aa3f" ? (
         <section className="admin-readiness-banner" aria-label="Configuración pendiente">
           <div><strong>Tu negocio todavía está en preparación.</strong><p>Para hacerlo visible debes tener una sede activa, una cancha con horarios y ambas tarifas vigentes. Todo se completa desde el Centro de gestión.</p></div>
           <Link className="button button--primary" href="/admin/centro">Completar configuración ↗</Link>

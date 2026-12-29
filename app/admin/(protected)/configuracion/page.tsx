@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AdminPreferences } from "@/components/admin/AdminPreferences";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { AdminAccessManagement } from "@/components/admin/AdminAccessManagement";
@@ -11,6 +12,7 @@ import { defaultSiteContent } from "@/lib/siteContent";
 
 export default async function AdminConfigurationPage() {
   const context = await requireAdminContext();
+  if (context.businessId === "73426eb7-4a4f-405b-b0bd-be06cd53aa3f") return <><header className="admin-topbar"><div><span className="eyebrow">PREFERENCIAS</span><h1>Configuración</h1><p className="admin-subtitle">Personaliza tu experiencia en San Sebastián.</p></div></header><AdminPreferences /></>;
   const localMode = isLocalDevAdminUserId(context.userId);
   let content = defaultSiteContent();
   let contentLoadFailed = false;

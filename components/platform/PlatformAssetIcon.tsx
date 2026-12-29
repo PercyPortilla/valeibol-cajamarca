@@ -16,7 +16,7 @@ const iconSources: Record<PlatformAssetIconName, string> = {
   stadium: "/icons/stadium.webp",
   clock: "/icons/clock.webp",
   handshake: "/icons/handshake.webp",
-  phone: "/icons/phone.png",
+  phone: "/icons/phone.webp",
   whatsapp: "/icons/whatsapp.webp",
   football: "/icons/football.webp",
   volleyball: "/icons/volleyball.webp",

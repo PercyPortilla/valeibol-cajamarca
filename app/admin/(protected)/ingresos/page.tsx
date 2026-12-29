@@ -1,3 +1,4 @@
+import { createServerSupabaseClient } from "@/lib/data/supabase/server";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { ErrorState } from "@/components/ui/States";
@@ -21,15 +22,19 @@ export default async function AdminIncomePage({ searchParams }: { searchParams: 
 
   try {
     const metrics = await createPhase7Repository({ local: isLocalDevAdminUserId(context.userId) }).getOperationalMetrics(from, to);
+    const cash = !isLocalDevAdminUserId(context.userId) ? await (await createServerSupabaseClient()).rpc("get_admin_cash_day") : null;
+    const cashDay = cash?.error ? null : cash?.data?.[0];
+    const states = [{label:"Confirmadas",value:metrics.confirmedCount,color:"#80b83a"},{label:"Completadas",value:metrics.completedCount,color:"#327d64"},{label:"Pendientes",value:metrics.pendingCount,color:"#e4a94d"},{label:"Canceladas",value:metrics.cancelledCount,color:"#c66c70"}];
+    const total = Math.max(1, metrics.reservationCount);
     return (
       <>
         <header className="admin-topbar">
           <div>
-            <span className="eyebrow">ACTIVIDAD · NO CONTABILIDAD DE PAGOS</span>
-            <h1>Valor de reservas y actividad</h1>
-            <p className="admin-subtitle">Sin módulo de pagos, estos importes representan valor autoritativo de reservas. No se presentan como dinero cobrado.</p>
+            <span className="eyebrow">ANÁLISIS DEL NEGOCIO</span>
+            <h1>Rendimiento</h1>
+            <p className="admin-subtitle">Ocupación, actividad de reservas y cobros registrados en caja.</p>
           </div>
-          <Badge tone="info">Cobros fuera de la plataforma</Badge>
+          <Badge tone="info">Periodo seleccionado</Badge>
         </header>
 
         <form className="phase7-period-filter" method="get">
@@ -49,6 +54,11 @@ export default async function AdminIncomePage({ searchParams }: { searchParams: 
           <Card><span className="metric-label">Ocupación de agenda</span><strong>{metrics.occupancyPercent.toFixed(1)}%</strong><small>{METRIC_DEFINITIONS.occupancyPercent}</small></Card>
         </div>
 
+        <div className="ss-performance-grid">
+          <Card><h2>Distribución de reservas</h2><strong>{metrics.reservationCount} reservas en el periodo</strong>{states.map(s => <div className="ss-stat-row" key={s.label}><span>{s.label}</span><strong>{s.value}</strong><div className="ss-stat-track"><i style={{width: (s.value / total * 100) + "%", background: s.color}}/></div></div>)}</Card>
+          <Card><h2>Ocupación</h2><div className="ss-occupancy-ring" style={{background: `conic-gradient(#93c348 ${Math.max(0, Math.min(100,metrics.occupancyPercent))}%, #a3b7a22e 0)`}}><span>{metrics.occupancyPercent.toFixed(1)}%</span></div><div className="ss-stat-row"><span>Capacidad abierta</span><strong>{metrics.openCapacityHours.toFixed(1)} h</strong></div><div className="ss-stat-row"><span>Agenda ocupada</span><strong>{metrics.agendaOccupiedHours.toFixed(1)} h</strong></div></Card>
+          <Card><h2>Cobros de hoy</h2><small>{today} · caja real, independiente del filtro de reservas</small>{cashDay ? <><strong>{formatMoney(Number(cashDay.total_collected),metrics.currency)}</strong>{[{label:"Efectivo",value:Number(cashDay.cash_total),color:"#75a53e"},{label:"Yape",value:Number(cashDay.yape_total),color:"#8156ac"},{label:"Plin",value:Number(cashDay.plin_total),color:"#24a7a8"}].map(s => <div className="ss-stat-row" key={s.label}><span>{s.label}</span><strong>{formatMoney(s.value,metrics.currency)}</strong><div className="ss-stat-track"><i style={{width:(s.value/Math.max(1,Number(cashDay.total_collected))*100)+"%",background:s.color}}/></div></div>)}</> : <p>{cash?.error ? "No pudimos consultar la caja." : "No hay caja abierta o registrada para hoy."}</p>}</Card>
+        </div>
         <div className="phase7-activity-grid">
           <Card>
             <h2>Reservas por estado</h2>
@@ -71,7 +81,7 @@ export default async function AdminIncomePage({ searchParams }: { searchParams: 
           </Card>
         </div>
 
-        <Card className="phase7-payments-pending"><Badge tone="neutral">WhatsApp</Badge><h2>Coordinación económica fuera de la web</h2><p>Cualquier adelanto o pago se acuerda directamente entre el negocio y el cliente por WhatsApp. Estas métricas no acreditan cobros.</p></Card>
+        <Card className="phase7-payments-pending"><h2>Valor de reservas y cobros</h2><p>El valor de reserva no equivale al dinero recibido. Consulta la caja para revisar adelantos y saldos pendientes.</p></Card>
       </>
     );
   } catch (error) {

@@ -179,6 +179,12 @@ export function AdminScheduleBoard({
     setPanel(null);
   }, [snapshot.from, initialSelectedDate]);
 
+  useEffect(() => {
+    if (!premiumCommand || panel || pending) return;
+    const timer = window.setInterval(() => { if (document.visibilityState === "visible") router.refresh(); }, 30000);
+    return () => window.clearInterval(timer);
+  }, [router, premiumCommand, panel, pending]);
+
   const indicators = useMemo(() => buildCourtWeekIndicators(snapshot, new Date(nowIso)), [snapshot, nowIso]);
   const weeklyTrend = useMemo(() => buildDailyWeekIndicators(snapshot, new Date(nowIso)), [snapshot, nowIso]);
   const summary = useMemo(() => {
